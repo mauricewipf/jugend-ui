@@ -394,7 +394,57 @@ function ShowcaseInner() {
 
         <Separator variant="canopy" />
 
-        {/* 2. Typography, Separator & Blockquote */}
+        {/* 2. Image Card Example */}
+        <section className="space-y-8" data-testid="showcase-image-card">
+          <SectionHeading
+            id="image-card"
+            eyebrow="Editorial & Media"
+            title="Card with Image"
+            description="Place an image directly above CardHeader — the organic frame wraps artwork and text cleanly like a passepartout."
+          />
+
+          <div className="grid items-start gap-8 md:grid-cols-2">
+            {(["default", "sm"] as const).map((cardSize) => (
+              <Card key={`img-card-${cardSize}`} variant="jugend" size={cardSize}>
+                <div className="overflow-hidden rounded-sm border border-[var(--jugend-ink)]/20">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/showcase-artwork.jpg"
+                    alt="Art Nouveau botanical iris lithograph"
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+                <CardHeader>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle>Botanical Iris Plate</CardTitle>
+                    <Badge variant="secondary">
+                      size=&quot;{cardSize}&quot;
+                    </Badge>
+                  </div>
+                  <CardDescription>
+                    Lithograph study · Vienna Secession, 1898
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm leading-relaxed">
+                  Place any image cleanly above <code>CardHeader</code> — the
+                  organic frame wraps artwork and editorial copy together like a
+                  passepartout.
+                </CardContent>
+                <CardFooter className="gap-3">
+                  <Button variant="jugend" emphasized>
+                    <SparklesIcon className="size-4" />
+                    Inspect Plate
+                  </Button>
+                  <Button variant="jugend">Save</Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <Separator variant="canopy" />
+
+        {/* 3. Typography, Separator & Blockquote */}
         <section className="space-y-10" data-testid="showcase-typography">
           <SectionHeading
             id="typography"

@@ -66,6 +66,7 @@ function Card({
         <JugendFrameOverlay
           frameStyle={frameStyle}
           scale={size === "sm" ? "tile" : "card"}
+          forceTopCrest={size === "sm" ? false : undefined}
         />
       )}
       {isTeaser ? (
@@ -105,7 +106,7 @@ function CardTitle({
       data-slot="card-title"
       data-align={align}
       className={cn(
-        "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm data-[align=left]:text-left data-[align=center]:text-center data-[align=right]:text-right group-data-[jugend=framed]/card:text-2xl group-data-[jugend=framed]/card:font-normal group-data-[jugend=framed]/card:tracking-wide group-data-[jugend=teaser]/card:text-2xl group-data-[jugend=teaser]/card:font-normal",
+        "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm data-[align=left]:text-left data-[align=center]:text-center data-[align=right]:text-right group-data-[jugend=framed]/card:text-2xl group-data-[jugend=framed]/card:group-data-[size=sm]/card:text-xl group-data-[jugend=framed]/card:font-normal group-data-[jugend=framed]/card:tracking-wide group-data-[jugend=teaser]/card:text-2xl group-data-[jugend=teaser]/card:font-normal",
         ambrosia.variable,
         "group-data-[jugend=framed]/card:[font-family:var(--font-ambrosia),serif] group-data-[jugend=teaser]/card:[font-family:var(--font-ambrosia),serif]",
         className
