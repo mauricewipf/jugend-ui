@@ -85,7 +85,7 @@ function DropdownMenuContent({
           )}
           {...props}
         >
-          {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="tile" />}
+          {isJugend && <JugendFrameOverlay frameStyle="panel" scale="tile" />}
           {children}
         </DropdownMenuPrimitive.Content>
       </DropdownMenuPrimitive.Portal>
@@ -354,7 +354,7 @@ function DropdownMenuSubContent({
       )}
       {...props}
     >
-      {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="tile" />}
+      {isJugend && <JugendFrameOverlay frameStyle="panel" scale="tile" />}
       {children}
     </DropdownMenuPrimitive.SubContent>
   )

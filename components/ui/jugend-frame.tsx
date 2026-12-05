@@ -101,7 +101,7 @@ function resolveColorToken(token?: ColorToken): string {
 
 export interface JugendFrameOverlayProps {
   /** Frame style ("jugend" is the default house style across all components) */
-  frameStyle?: JugendFrameStyle
+  frameStyle?: JugendFrameStyle | "panel"
   scale?: FrameScale
   emphasized?: boolean
   hovered?: boolean

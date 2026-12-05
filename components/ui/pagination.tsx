@@ -112,18 +112,53 @@ function PaginationLink({
   )
 }
 
+function OrganicArrow({ direction }: { direction: "left" | "right" }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 18 12"
+      className={cn(
+        "h-3 w-4.5 shrink-0 text-[var(--jugend-stem)]",
+        direction === "left" && "-scale-x-100"
+      )}
+      fill="none"
+    >
+      <path
+        d="M1 6 C4.5 3.5, 8 8.5, 13.5 6"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11.5 3.4 L16 6 L11.5 8.6"
+        stroke="var(--jugend-ink)"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function PaginationPrevious({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) {
+  const variant = React.useContext(PaginationVariantContext)
+  const isJugend = variant === "jugend"
+
   return (
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("pl-2.5", className)}
+      className={cn("gap-1.5 pl-2.5", className)}
       {...props}
     >
-      <ChevronLeftIcon className="size-4" />
+      {isJugend ? (
+        <OrganicArrow direction="left" />
+      ) : (
+        <ChevronLeftIcon className="size-4" />
+      )}
       <span className="hidden sm:inline">Previous</span>
     </PaginationLink>
   )
@@ -133,15 +168,22 @@ function PaginationNext({
   className,
   ...props
 }: React.ComponentProps<typeof PaginationLink>) {
+  const variant = React.useContext(PaginationVariantContext)
+  const isJugend = variant === "jugend"
+
   return (
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("pr-2.5", className)}
+      className={cn("gap-1.5 pr-2.5", className)}
       {...props}
     >
       <span className="hidden sm:inline">Next</span>
-      <ChevronRightIcon className="size-4" />
+      {isJugend ? (
+        <OrganicArrow direction="right" />
+      ) : (
+        <ChevronRightIcon className="size-4" />
+      )}
     </PaginationLink>
   )
 }

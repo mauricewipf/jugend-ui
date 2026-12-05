@@ -156,7 +156,6 @@ function BreadcrumbSeparator({
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="6.2" cy="5.2" r="1.2" fill="var(--jugend-petal-primary)" />
           </svg>
         ) : (
           <ChevronRightIcon className="size-3.5" />

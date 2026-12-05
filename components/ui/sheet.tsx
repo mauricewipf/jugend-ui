@@ -106,7 +106,7 @@ function SheetContent({
           )}
           {...props}
         >
-          {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="card" />}
+          {isJugend && <JugendFrameOverlay frameStyle="panel" scale="card" />}
           {children}
           <SheetPrimitive.Close
             data-slot="sheet-close-button"

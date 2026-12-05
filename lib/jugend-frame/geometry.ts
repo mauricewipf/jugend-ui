@@ -1131,8 +1131,88 @@ function buildDragonfly(opts: FrameBuildOptions): FramePaths {
   }
 }
 
+/**
+ * Dedicated "panel" overlay/drawer frame (used by Sheet, DropdownMenu, etc.):
+ * - TL & BR: crisp 90° dark corners with Jugend inner blue/teal volute ornament
+ * - TR: Whiplash top-left calligraphic brush swell mirrored to top-right (no flower)
+ * - BL: Whiplash small bottom-right calligraphic brush swell mirrored to bottom-left
+ * - Center top & bottom: clean straight edges, no crests
+ */
+function buildPanel(opts: FrameBuildOptions): FramePaths {
+  const { width: w, height: h } = opts
+  const m = 10
+  const x0 = m
+  const x1 = Math.max(x0 + 24, w - m)
+  const y0 = m
+  const y1 = Math.max(y0 + 18, h - m)
+  const innerW = x1 - x0
+  const innerH = y1 - y0
+
+  const rBig = Math.min(24, innerH * 0.16, innerW * 0.12)
+
+  // Crisp TL & BR corners; smooth rounded TR & BL corners matching Whiplash brush swells
+  const contour = [
+    `M ${f(x0)} ${f(y0)}`,
+    `L ${f(x1 - rBig)} ${f(y0)}`,
+    `C ${f(x1 - rBig * 0.24)} ${f(y0)}, ${f(x1)} ${f(y0 + rBig * 0.24)}, ${f(x1)} ${f(y0 + rBig)}`,
+    `L ${f(x1)} ${f(y1)}`,
+    `L ${f(x0 + rBig)} ${f(y1)}`,
+    `C ${f(x0 + rBig * 0.24)} ${f(y1)}, ${f(x0)} ${f(y1 - rBig * 0.24)}, ${f(x0)} ${f(y1 - rBig)}`,
+    `L ${f(x0)} ${f(y0)} Z`,
+  ].join(" ")
+
+  // Calligraphic brush swells (Whiplash small proportions)
+  const sw = Math.min(48, innerW * 0.24)
+  const sh = Math.min(34, innerH * 0.12)
+  const thick = 5.4
+
+  const solidFills: string[] = [
+    // TR: Whiplash TL brush swell mirrored horizontally (no flower)
+    [
+      `M ${f(x1 + 1.5)} ${f(y0 + sh)}`,
+      `C ${f(x1 + 2.5)} ${f(y0 + sh * 0.22)}, ${f(x1 - sw * 0.08)} ${f(y0 - 3)}, ${f(x1 - sw * 0.44)} ${f(y0 - 2)}`,
+      `C ${f(x1 - sw * 0.74)} ${f(y0 - 1.5)}, ${f(x1 - sw * 0.9)} ${f(y0)}, ${f(x1 - sw)} ${f(y0)}`,
+      `C ${f(x1 - sw * 0.7)} ${f(y0 + 2.5)}, ${f(x1 - sw * 0.45)} ${f(y0 + thick * 0.82)}, ${f(x1 - sw * 0.24)} ${f(y0 + thick * 1.05)}`,
+      `C ${f(x1 - thick * 1.05)} ${f(y0 + thick * 1.2)}, ${f(x1 - thick * 0.78)} ${f(y0 + sh * 0.42)}, ${f(x1 - 0.8)} ${f(y0 + sh)} Z`,
+    ].join(" "),
+    // BL: Whiplash small BR brush swell mirrored horizontally
+    [
+      `M ${f(x0 - 1.5)} ${f(y1 - sh * 0.9)}`,
+      `C ${f(x0 - 2.5)} ${f(y1 - sh * 0.2)}, ${f(x0 + sw * 0.08)} ${f(y1 + 3)}, ${f(x0 + sw * 0.44)} ${f(y1 + 2)}`,
+      `C ${f(x0 + sw * 0.74)} ${f(y1 + 1.5)}, ${f(x0 + sw * 0.9)} ${f(y1)}, ${f(x0 + sw)} ${f(y1)}`,
+      `C ${f(x0 + sw * 0.7)} ${f(y1 - 2.5)}, ${f(x0 + sw * 0.45)} ${f(y1 - thick * 0.82)}, ${f(x0 + sw * 0.24)} ${f(y1 - thick * 1.05)}`,
+      `C ${f(x0 + thick * 1.05)} ${f(y1 - thick * 1.2)}, ${f(x0 + thick * 0.78)} ${f(y1 - sh * 0.38)}, ${f(x0 + 0.8)} ${f(y1 - sh * 0.9)} Z`,
+    ].join(" "),
+  ]
+
+  // Jugend inner blue/teal volute ornament in TL and mirrored 180° in BR
+  const c = Math.min(24, innerH * 0.24, innerW * 0.16)
+  const vc = c * 0.82
+  const accentStrokes: string[] = [
+    // TL corner arc + volute
+    `M ${f(x0 + vc * 1.15)} ${f(y0 + 3.5)} C ${f(x0 + vc * 0.42)} ${f(y0 + 3.5)}, ${f(x0 + 3.5)} ${f(y0 + vc * 0.42)}, ${f(x0 + 3.5)} ${f(y0 + vc * 1.1)}`,
+    `M ${f(x0 + vc * 0.74)} ${f(y0 + vc * 0.3)} C ${f(x0 + vc * 0.3)} ${f(y0 + vc * 0.24)}, ${f(x0 + vc * 0.22)} ${f(y0 + vc * 0.72)}, ${f(x0 + vc * 0.56)} ${f(y0 + vc * 0.68)} C ${f(x0 + vc * 0.74)} ${f(y0 + vc * 0.64)}, ${f(x0 + vc * 0.68)} ${f(y0 + vc * 0.44)}, ${f(x0 + vc * 0.5)} ${f(y0 + vc * 0.48)}`,
+    // BR corner arc + volute (180° rotation of TL)
+    `M ${f(x1 - vc * 1.15)} ${f(y1 - 3.5)} C ${f(x1 - vc * 0.42)} ${f(y1 - 3.5)}, ${f(x1 - 3.5)} ${f(y1 - vc * 0.42)}, ${f(x1 - 3.5)} ${f(y1 - vc * 1.1)}`,
+    `M ${f(x1 - vc * 0.74)} ${f(y1 - vc * 0.3)} C ${f(x1 - vc * 0.3)} ${f(y1 - vc * 0.24)}, ${f(x1 - vc * 0.22)} ${f(y1 - vc * 0.72)}, ${f(x1 - vc * 0.56)} ${f(y1 - vc * 0.68)} C ${f(x1 - vc * 0.74)} ${f(y1 - vc * 0.64)}, ${f(x1 - vc * 0.68)} ${f(y1 - vc * 0.44)}, ${f(x1 - vc * 0.5)} ${f(y1 - vc * 0.48)}`,
+  ]
+
+  return {
+    fillPath: contour,
+    primaryStrokes: [contour],
+    accentStrokes,
+    accentFills: [],
+    solidFills,
+    strokeWidth: 1.95,
+    accentStrokeWidth: 1.25,
+    hasTopCrest: false,
+    hasSideFlourish: false,
+    hasBottomCrest: false,
+  }
+}
+
 export function buildJugendFramePaths(
-  style: JugendFrameStyle,
+  style: JugendFrameStyle | "panel",
   opts: FrameBuildOptions
 ): FramePaths {
   switch (style) {
@@ -1146,5 +1226,7 @@ export function buildJugendFramePaths(
       return buildIris(opts)
     case "dragonfly":
       return buildDragonfly(opts)
+    case "panel":
+      return buildPanel(opts)
   }
 }

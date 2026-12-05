@@ -102,7 +102,7 @@ function AlertDialogContent({
           )}
           {...props}
         >
-          {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="card" />}
+          {isJugend && <JugendFrameOverlay frameStyle="panel" scale="card" />}
           {children}
         </AlertDialogPrimitive.Content>
       </AlertDialogPortal>
