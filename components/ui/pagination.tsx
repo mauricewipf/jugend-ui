@@ -94,7 +94,7 @@ function PaginationLink({
       data-active={isActive ? "true" : undefined}
       className={cn(
         "relative isolate inline-flex cursor-pointer select-none items-center justify-center gap-1 text-sm font-medium transition-all outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jugend-stroke-accent)]",
-        size === "icon" ? "size-9" : "h-9 px-3.5",
+        size === "icon" ? "size-10" : "h-10 px-3.5",
         isJugend
           ? isActive
             ? "overflow-visible font-semibold text-[var(--jugend-text)]"
@@ -105,7 +105,7 @@ function PaginationLink({
       {...props}
     >
       {isJugend && isActive && (
-        <JugendFrameOverlay frameStyle="jugend" scale="badge" emphasized />
+        <JugendFrameOverlay frameStyle="whiplash" scale="button" emphasized />
       )}
       {children}
     </a>
