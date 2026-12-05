@@ -211,8 +211,9 @@ export function JugendFrameOverlay({
       )}
       <svg
         aria-hidden="true"
+        data-jugend-svg=""
         className={cn(
-          "pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-visible transition-opacity duration-150 motion-reduce:transition-none",
+          "pointer-events-none absolute inset-0 -z-10 size-full overflow-visible transition-opacity duration-150 motion-reduce:transition-none",
           isMeasured ? "opacity-100" : "opacity-0",
           className
         )}

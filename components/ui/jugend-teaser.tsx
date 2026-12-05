@@ -77,9 +77,10 @@ export function JugendTeaserGraphic({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
+      data-jugend-svg=""
       viewBox="0 0 150 218"
       className={cn(
-        "pointer-events-none absolute inset-0 -z-10 h-full w-full",
+        "pointer-events-none absolute inset-0 -z-10 size-full",
         className
       )}
       strokeLinecap="round"

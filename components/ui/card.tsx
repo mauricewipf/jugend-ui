@@ -1,88 +1,84 @@
+"use client"
+
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
+import { isJugendFrameStyle, type JugendFrameStyle } from "@/lib/jugend-frame"
 import { cn } from "@/lib/utils"
 
+import { JugendFrameOverlay } from "./jugend-frame"
+import { JugendTeaserGraphic } from "./jugend-teaser"
+
 const framedBase =
-  "relative isolate min-w-0 overflow-visible border-0 bg-transparent ring-0 rounded-none [&>*]:relative [&>*]:z-10 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:border-solid"
+  "relative isolate min-w-0 overflow-visible border-0 bg-transparent text-[var(--jugend-text)] ring-0 rounded-none [&>*:not(svg)]:relative [&>*:not(svg)]:z-10 px-8 py-8 sm:px-11 sm:py-10 data-[size=sm]:px-6 data-[size=sm]:py-5 has-data-[slot=card-footer]:pb-8 sm:has-data-[slot=card-footer]:pb-10 data-[size=sm]:has-data-[slot=card-footer]:pb-5"
 
 const cardVariants = cva(
   "ring-foreground/10 bg-card text-card-foreground min-w-0 gap-4 overflow-hidden rounded-xl py-4 text-sm ring-1 has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl group/card flex flex-col",
   {
     variants: {
       variant: {
+        jugend: framedBase,
+        whiplash: framedBase,
+        canopy: `${framedBase} pt-11 sm:pt-14 data-[size=sm]:pt-6`,
+        iris: `${framedBase} pb-10 sm:pb-12 data-[size=sm]:pb-6`,
+        dragonfly: `${framedBase} pt-10 sm:pt-12 data-[size=sm]:pt-6`,
+        teaser:
+          "relative isolate overflow-visible border-0 bg-transparent text-[var(--jugend-text)] ring-0 rounded-none aspect-[150/218] gap-0 py-0 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none",
         default: "",
-
-        // Version 1: Classic Whiplash Botanical Card (isotropic corner ratio 58/50 -> 54/46 & 88/76)
-        autumn: `${framedBase} text-[#2C1E0F] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/autumn/card-frame.svg')] px-8 pt-9 pb-8 sm:px-13 sm:pt-12 sm:pb-11 has-data-[slot=card-footer]:pb-8 sm:has-data-[slot=card-footer]:pb-11`,
-        winter: `${framedBase} text-[#14283D] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/winter/card-frame.svg')] px-8 pt-9 pb-8 sm:px-13 sm:pt-12 sm:pb-11 has-data-[slot=card-footer]:pb-8 sm:has-data-[slot=card-footer]:pb-11`,
-        spring: `${framedBase} text-[#1F3114] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/spring/card-frame.svg')] px-8 pt-9 pb-8 sm:px-13 sm:pt-12 sm:pb-11 has-data-[slot=card-footer]:pb-8 sm:has-data-[slot=card-footer]:pb-11`,
-        summer: `${framedBase} text-[#2E1E04] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/summer/card-frame.svg')] px-8 pt-9 pb-8 sm:px-13 sm:pt-12 sm:pb-11 has-data-[slot=card-footer]:pb-8 sm:has-data-[slot=card-footer]:pb-11`,
-
-        // Version 2: Salon Passe-Partout Lunette Card (duplicated & enhanced seasonal card-frame-v2.svg)
-        "autumn-salon": `${framedBase} text-[#2C1E0F] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/autumn/card-frame-v2.svg')] px-8 pt-10 pb-9 sm:px-14 sm:pt-14 sm:pb-12 has-data-[slot=card-footer]:pb-9 sm:has-data-[slot=card-footer]:pb-12`,
-        "winter-salon": `${framedBase} text-[#14283D] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/winter/card-frame-v2.svg')] px-8 pt-10 pb-9 sm:px-14 sm:pt-14 sm:pb-12 has-data-[slot=card-footer]:pb-9 sm:has-data-[slot=card-footer]:pb-12`,
-        "spring-salon": `${framedBase} text-[#1F3114] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/spring/card-frame-v2.svg')] px-8 pt-10 pb-9 sm:px-14 sm:pt-14 sm:pb-12 has-data-[slot=card-footer]:pb-9 sm:has-data-[slot=card-footer]:pb-12`,
-        "summer-salon": `${framedBase} text-[#2E1E04] before:border-y-[46px] before:border-x-[54px] sm:before:border-y-[76px] sm:before:border-x-[88px] before:[border-image-repeat:round_stretch] before:[border-image-slice:calc(50/211*100%)_calc(58/147.4*100%)_fill] before:[border-image-source:url('/summer/card-frame-v2.svg')] px-8 pt-10 pb-9 sm:px-14 sm:pt-14 sm:pb-12 has-data-[slot=card-footer]:pb-9 sm:has-data-[slot=card-footer]:pb-12`,
-
-        // Version 3: Vienna Secession Quadratstil Card (card-frame-secession.svg, 1.00 isotropic)
-        "autumn-secession": `${framedBase} text-[#2C1E0F] before:border-[28px] sm:before:border-[36px] before:[border-image-repeat:stretch] before:[border-image-slice:calc(40/180*100%)_calc(40/180*100%)_fill] before:[border-image-source:url('/autumn/card-frame-secession.svg')] p-7 sm:p-9 has-data-[slot=card-footer]:pb-7 sm:has-data-[slot=card-footer]:pb-9`,
-        "winter-secession": `${framedBase} text-[#14283D] before:border-[28px] sm:before:border-[36px] before:[border-image-repeat:stretch] before:[border-image-slice:calc(40/180*100%)_calc(40/180*100%)_fill] before:[border-image-source:url('/winter/card-frame-secession.svg')] p-7 sm:p-9 has-data-[slot=card-footer]:pb-7 sm:has-data-[slot=card-footer]:pb-9`,
-        "spring-secession": `${framedBase} text-[#1F3114] before:border-[28px] sm:before:border-[36px] before:[border-image-repeat:stretch] before:[border-image-slice:calc(40/180*100%)_calc(40/180*100%)_fill] before:[border-image-source:url('/spring/card-frame-secession.svg')] p-7 sm:p-9 has-data-[slot=card-footer]:pb-7 sm:has-data-[slot=card-footer]:pb-9`,
-        "summer-secession": `${framedBase} text-[#2E1E04] before:border-[28px] sm:before:border-[36px] before:[border-image-repeat:stretch] before:[border-image-slice:calc(40/180*100%)_calc(40/180*100%)_fill] before:[border-image-source:url('/summer/card-frame-secession.svg')] p-7 sm:p-9 has-data-[slot=card-footer]:pb-7 sm:has-data-[slot=card-footer]:pb-9`,
-
-        // Teaser poster cards
-        "autumn-teaser":
-          "relative isolate border-0 bg-transparent text-[#2C1E0F] ring-0 rounded-none aspect-[150/218] bg-[url('/autumn/card-teaser.svg')] bg-contain bg-center bg-no-repeat justify-center gap-0 py-0 pl-[12%] pr-[27%]",
-        "winter-teaser":
-          "relative isolate border-0 bg-transparent text-[#14283D] ring-0 rounded-none aspect-[150/218] bg-[url('/winter/card-teaser.svg')] bg-contain bg-center bg-no-repeat justify-center gap-0 py-0 pl-[12%] pr-[27%]",
-        "spring-teaser":
-          "relative isolate border-0 bg-transparent text-[#1F3114] ring-0 rounded-none aspect-[150/218] bg-[url('/spring/card-teaser.svg')] bg-contain bg-center bg-no-repeat justify-center gap-0 py-0 pl-[12%] pr-[27%]",
-        "summer-teaser":
-          "relative isolate border-0 bg-transparent text-[#2E1E04] ring-0 rounded-none aspect-[150/218] bg-[url('/summer/card-teaser.svg')] bg-contain bg-center bg-no-repeat justify-center gap-0 py-0 pl-[12%] pr-[27%]",
       },
       size: {
         default: "",
-        sm: "data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0",
+        sm: "data-[size=sm]:gap-3",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "jugend",
       size: "default",
     },
   }
 )
 
-function isTeaserVariant(variant: string | null | undefined) {
-  return Boolean(variant && variant.endsWith("-teaser"))
-}
-
-function isFramedJugendVariant(variant: string | null | undefined) {
-  return Boolean(variant && variant !== "default" && !isTeaserVariant(variant))
-}
-
 function Card({
   className,
   size = "default",
-  variant = "default",
+  variant = "jugend",
+  children,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
-  const jugendLayout = isTeaserVariant(variant)
-    ? "teaser"
-    : isFramedJugendVariant(variant)
-      ? "framed"
-      : undefined
+  const resolved = variant ?? "jugend"
+  const isTeaser = resolved === "teaser"
+  const frameStyle: JugendFrameStyle | null = isJugendFrameStyle(resolved)
+    ? resolved
+    : null
+  const jugendLayout = isTeaser ? "teaser" : frameStyle ? "framed" : undefined
 
   return (
     <div
       data-slot="card"
       data-size={size}
-      data-variant={variant}
+      data-variant={resolved}
       data-jugend={jugendLayout}
-      className={cn(cardVariants({ variant, size }), className)}
+      className={cn(cardVariants({ variant: resolved, size }), className)}
       {...props}
-    />
+    >
+      {frameStyle && (
+        <JugendFrameOverlay
+          frameStyle={frameStyle}
+          scale={size === "sm" ? "tile" : "card"}
+        />
+      )}
+      {isTeaser ? (
+        <>
+          <JugendTeaserGraphic />
+          <div className="relative z-10 flex h-full w-full flex-col justify-center pl-[14%] pr-[34%]">
+            {children}
+          </div>
+        </>
+      ) : (
+        children
+      )}
+    </div>
   )
 }
 
@@ -109,9 +105,9 @@ function CardTitle({
       data-slot="card-title"
       data-align={align}
       className={cn(
-        "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm data-[align=left]:text-left data-[align=center]:text-center data-[align=right]:text-right group-data-[jugend=framed]/card:text-2xl group-data-[jugend=framed]/card:tracking-wide",
+        "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm data-[align=left]:text-left data-[align=center]:text-center data-[align=right]:text-right group-data-[jugend=framed]/card:text-2xl group-data-[jugend=framed]/card:font-normal group-data-[jugend=framed]/card:tracking-wide group-data-[jugend=teaser]/card:text-2xl group-data-[jugend=teaser]/card:font-normal",
         ambrosia.variable,
-        "group-data-[jugend=framed]/card:[font-family:var(--font-ambrosia),serif]",
+        "group-data-[jugend=framed]/card:[font-family:var(--font-ambrosia),serif] group-data-[jugend=teaser]/card:[font-family:var(--font-ambrosia),serif]",
         className
       )}
       {...props}
@@ -124,7 +120,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-description"
       className={cn(
-        "text-muted-foreground text-sm group-data-[jugend=framed]/card:text-current/75",
+        "text-muted-foreground text-sm group-data-[jugend=framed]/card:text-[var(--jugend-muted)] group-data-[jugend=teaser]/card:text-[var(--jugend-muted)]",
         className
       )}
       {...props}
@@ -150,7 +146,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-content"
       className={cn(
-        "px-4 group-data-[size=sm]/card:px-3 group-data-[jugend=framed]/card:px-0",
+        "px-4 group-data-[size=sm]/card:px-3 group-data-[jugend=framed]/card:px-0 group-data-[jugend=teaser]/card:px-0",
         className
       )}
       {...props}
@@ -163,7 +159,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "rounded-b-xl border-t p-4 group-data-[size=sm]/card:p-3 flex flex-wrap items-center gap-2 group-data-[variant=default]/card:bg-muted/50 group-data-[jugend=framed]/card:rounded-none group-data-[jugend=framed]/card:border-0 group-data-[jugend=framed]/card:px-0 group-data-[jugend=framed]/card:pt-2 group-data-[jugend=framed]/card:pb-0",
+        "rounded-b-xl border-t p-4 group-data-[size=sm]/card:p-3 flex flex-wrap items-center gap-2 group-data-[variant=default]/card:bg-muted/50 group-data-[jugend=framed]/card:rounded-none group-data-[jugend=framed]/card:border-0 group-data-[jugend=framed]/card:px-0 group-data-[jugend=framed]/card:pt-2 group-data-[jugend=framed]/card:pb-0 group-data-[jugend=teaser]/card:rounded-none group-data-[jugend=teaser]/card:border-0 group-data-[jugend=teaser]/card:p-0",
         className
       )}
       {...props}
