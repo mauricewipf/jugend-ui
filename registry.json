@@ -267,7 +267,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Art Nouveau accordion enclosed in a unified outer procedural frame with botanical dividers.",
+      "description": "Art Nouveau accordion enclosed in a unified outer procedural frame (defaults to iris; supports all 5 organic frame styles).",
       "dependencies": ["radix-ui", "lucide-react"],
       "registryDependencies": ["jugend-frame"],
       "files": [

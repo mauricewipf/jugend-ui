@@ -6,37 +6,50 @@ import { Accordion as AccordionPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
+import type { JugendFrameStyle } from "@/lib/jugend-frame/types"
 import { cn } from "@/lib/utils"
 
 import { JugendFrameOverlay } from "./jugend-frame"
 
-type AccordionVariant = "jugend" | "default"
+type AccordionVariant = JugendFrameStyle | "default"
 
-const AccordionVariantContext = React.createContext<AccordionVariant>("jugend")
+const AccordionVariantContext = React.createContext<AccordionVariant>("iris")
+
+const organicAccordionBase =
+  "relative isolate overflow-visible px-8 py-6 sm:px-11 sm:py-8 text-[var(--jugend-text)] [&>*:not(svg)]:relative [&>*:not(svg)]:z-10"
+
+const organicItemBase =
+  "border-b border-[var(--jugend-ink)]/18 last:border-b-0 px-1.5 transition-colors data-[state=open]:bg-[var(--jugend-pill-bg)]/35"
 
 const accordionVariants = cva("w-full min-w-0", {
   variants: {
     variant: {
-      jugend:
-        "relative isolate overflow-visible px-7 py-6 sm:px-10 sm:py-8 text-[var(--jugend-text)] [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
+      jugend: organicAccordionBase,
+      whiplash: organicAccordionBase,
+      canopy: organicAccordionBase,
+      iris: organicAccordionBase,
+      dragonfly: organicAccordionBase,
       default: "divide-y divide-border",
     },
   },
   defaultVariants: {
-    variant: "jugend",
+    variant: "iris",
   },
 })
 
 const accordionItemVariants = cva("", {
   variants: {
     variant: {
-      jugend:
-        "border-b border-[var(--jugend-ink)]/18 last:border-b-0 px-1.5 transition-colors data-[state=open]:bg-[var(--jugend-pill-bg)]/35",
+      jugend: organicItemBase,
+      whiplash: organicItemBase,
+      canopy: organicItemBase,
+      iris: organicItemBase,
+      dragonfly: organicItemBase,
       default: "border-b last:border-b-0",
     },
   },
   defaultVariants: {
-    variant: "jugend",
+    variant: "iris",
   },
 })
 
@@ -78,13 +91,13 @@ function DisclosureOrnament({ variant }: { variant: AccordionVariant }) {
 
 function Accordion({
   className,
-  variant = "jugend",
+  variant = "iris",
   children,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root> &
   VariantProps<typeof accordionVariants>) {
-  const resolved = (variant ?? "jugend") as AccordionVariant
-  const isJugend = resolved === "jugend"
+  const resolved = (variant ?? "iris") as AccordionVariant
+  const isOrganic = resolved !== "default"
 
   return (
     <AccordionVariantContext.Provider value={resolved}>
@@ -94,7 +107,9 @@ function Accordion({
         className={cn(accordionVariants({ variant: resolved }), className)}
         {...props}
       >
-        {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="card" />}
+        {isOrganic && (
+          <JugendFrameOverlay frameStyle={resolved} scale="card" />
+        )}
         {children}
       </AccordionPrimitive.Root>
     </AccordionVariantContext.Provider>
@@ -123,7 +138,7 @@ function AccordionTrigger({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   const variant = React.useContext(AccordionVariantContext)
-  const isJugend = variant === "jugend"
+  const isOrganic = variant !== "default"
 
   return (
     <AccordionPrimitive.Header className="flex">
@@ -131,7 +146,7 @@ function AccordionTrigger({
         data-slot="accordion-trigger"
         className={cn(
           "group/accordion-trigger flex min-h-12 flex-1 cursor-pointer items-center justify-between gap-4 py-3 text-left transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jugend-stroke-accent)] disabled:pointer-events-none disabled:opacity-50",
-          isJugend
+          isOrganic
             ? cn(
                 ambrosia.className,
                 "text-xl sm:text-2xl tracking-wide hover:opacity-85"
@@ -154,7 +169,7 @@ function AccordionContent({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   const variant = React.useContext(AccordionVariantContext)
-  const isJugend = variant === "jugend"
+  const isOrganic = variant !== "default"
 
   return (
     <AccordionPrimitive.Content
@@ -165,7 +180,7 @@ function AccordionContent({
       <div
         className={cn(
           "pt-1 pb-4 leading-relaxed",
-          isJugend &&
+          isOrganic &&
             "border-t border-[var(--jugend-ink)]/15 pt-3 text-[var(--jugend-muted)]",
           className
         )}

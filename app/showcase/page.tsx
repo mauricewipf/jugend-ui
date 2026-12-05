@@ -264,76 +264,130 @@ function ShowcaseInner() {
             installName="card"
           />
 
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="space-y-8">
             {JUGEND_STYLES.map((style) => (
-              <Card key={style.id} variant={style.id}>
+              <div
+                key={style.id}
+                className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_280px]"
+              >
+                <Card variant={style.id}>
+                  <CardHeader>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CardTitle>{style.label}</CardTitle>
+                      <Badge variant="secondary">
+                        variant=&quot;{style.id}&quot;
+                      </Badge>
+                    </div>
+                    <CardDescription>{style.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-sm leading-relaxed">
+                    Between 1890 and 1910, Art Nouveau lithographs embraced
+                    whiplash curves, botanical rhythms, and airy compositions
+                    that frame content organically.
+                  </CardContent>
+                  <CardFooter className="gap-3">
+                    <Button variant={style.id} emphasized>
+                      <SparklesIcon className="size-4" />
+                      Primary
+                    </Button>
+                    <Button variant={style.id}>
+                      <CompassIcon className="size-4" />
+                      Explore
+                    </Button>
+                    <Button
+                      variant={style.id}
+                      size="icon"
+                      aria-label="Bookmark"
+                    >
+                      <BookmarkIcon className="size-4" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+
+                <Card variant={style.id} size="sm">
+                  <CardHeader>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CardTitle className="text-xl">{style.label}</CardTitle>
+                      <Badge variant="secondary">size=&quot;sm&quot;</Badge>
+                    </div>
+                    <CardDescription className="text-xs">
+                      Compact tile scale
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-xs leading-relaxed text-[var(--jugend-muted)]">
+                    Compact tile frame for dense grids and metric cards.
+                  </CardContent>
+                </Card>
+              </div>
+            ))}
+
+            {/* Special Teaser Card (no outer frame) */}
+            <div className="flex flex-col gap-4 pt-2">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Heading level={3} className="text-2xl">
+                    Teaser Poster Card
+                  </Heading>
+                  <Badge variant="secondary">variant=&quot;teaser&quot;</Badge>
+                </div>
+                <p className="text-sm text-[var(--jugend-muted)]">
+                  Dedicated 150:218 portrait inline-SVG butterfly illustration
+                  that automatically adapts to all 4 Light &amp; Dark themes.
+                </p>
+              </div>
+              <Card variant="teaser" className="w-[220px] shrink-0">
                 <CardHeader>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <CardTitle>{style.label}</CardTitle>
-                    <Badge variant="secondary">
-                      variant=&quot;{style.id}&quot;
-                    </Badge>
-                  </div>
-                  <CardDescription>{style.description}</CardDescription>
+                  <CardTitle className="text-3xl">Atelier</CardTitle>
+                  <CardDescription className="text-xs">
+                    1895 · Vienna
+                  </CardDescription>
                 </CardHeader>
-                <CardContent className="text-sm leading-relaxed">
-                  Between 1890 and 1910, Art Nouveau lithographs embraced
-                  whiplash curves, botanical rhythms, and airy compositions that
-                  frame content organically.
-                </CardContent>
-                <CardFooter className="gap-3">
+              </Card>
+            </div>
+          </div>
+
+          {/* Buttons overview */}
+          <div className="space-y-5 pt-4">
+            <Heading level={3} className="text-2xl">
+              Button
+            </Heading>
+            <div className="space-y-4">
+              {JUGEND_STYLES.map((style) => (
+                <div
+                  key={`btn-row-${style.id}`}
+                  className="flex flex-wrap items-center gap-3"
+                >
+                  <span className="w-36 text-xs text-[var(--jugend-muted)]">
+                    <code>variant=&quot;{style.id}&quot;</code>
+                  </span>
                   <Button variant={style.id} emphasized>
                     <SparklesIcon className="size-4" />
-                    Primary
+                    Emphasized
                   </Button>
                   <Button variant={style.id}>
                     <CompassIcon className="size-4" />
-                    Explore
+                    {style.label}
                   </Button>
-                  <Button variant={style.id} size="icon" aria-label="Bookmark">
+                  <Button
+                    variant={style.id}
+                    size="icon"
+                    aria-label={`${style.label} icon`}
+                  >
                     <BookmarkIcon className="size-4" />
                   </Button>
-                </CardFooter>
-              </Card>
-            ))}
-
-            {/* Special Teaser Card */}
-            <Card variant="jugend">
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle>Teaser Poster Card</CardTitle>
-                  <Badge variant="secondary">variant=&quot;teaser&quot;</Badge>
                 </div>
-                <CardDescription>
-                  Dedicated 150:218 portrait inline-SVG butterfly illustration
-                  that automatically adapts to all 4 Light &amp; Dark themes.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-wrap items-end justify-center gap-6 py-2">
-                <Card variant="teaser" className="w-[155px] shrink-0">
-                  <CardHeader>
-                    <CardTitle className="text-xl">Compact</CardTitle>
-                    <CardDescription className="text-[11px]">
-                      155px
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-                <Card variant="teaser" className="w-[210px] shrink-0">
-                  <CardHeader>
-                    <CardTitle className="text-3xl">Atelier</CardTitle>
-                    <CardDescription className="text-xs">
-                      1895 · Vienna
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-sm font-medium text-[var(--jugend-muted)]">
-              Install Button
-            </h3>
+              ))}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <span className="w-36 text-xs text-[var(--jugend-muted)]">
+                  <code>shadcn defaults</code>
+                </span>
+                <Button variant="default">Default</Button>
+                <Button variant="secondary">Secondary</Button>
+                <Button variant="outline">Outline</Button>
+                <Button variant="ghost">Ghost</Button>
+                <Button variant="destructive">Destructive</Button>
+              </div>
+            </div>
             <InstallSnippet name="button" />
           </div>
         </section>
