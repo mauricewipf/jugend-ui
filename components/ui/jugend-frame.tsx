@@ -107,6 +107,8 @@ export interface JugendFrameOverlayProps {
   hovered?: boolean
   /** Override automatic top/bottom crest visibility (false keeps the compact tile frame at any width) */
   forceTopCrest?: boolean
+  /** Render fill behind content (-z-10) and strokes/ornaments above content (z-20) so full-bleed CardMedia sits cleanly inside the frame */
+  splitLayers?: boolean
   /** Optional explicit width/height if caller already measures the container */
   width?: number
   height?: number
@@ -132,6 +134,7 @@ export function JugendFrameOverlay({
   emphasized = false,
   hovered = false,
   forceTopCrest,
+  splitLayers = false,
   width: propWidth,
   height: propHeight,
   measured: propMeasured,
@@ -204,6 +207,64 @@ export function JugendFrameOverlay({
   const safeW = Math.max(24, width)
   const safeH = Math.max(20, height)
 
+  const accentStrokeElements = paths.accentStrokes.map((d, i) => (
+    <path
+      key={`as-${i}`}
+      d={d}
+      fill="none"
+      stroke="var(--jugend-stroke-accent)"
+      strokeWidth={paths.accentStrokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ))
+
+  const foregroundElements = (
+    <>
+      {paths.accentFills.map((d, i) => (
+        <path
+          key={`af-${i}`}
+          d={d}
+          fill="var(--jugend-accent-fill)"
+          stroke="var(--jugend-ink)"
+          strokeWidth={Math.max(0.8, paths.accentStrokeWidth * 0.72)}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+
+      {paths.primaryStrokes.map((d, i) => (
+        <path
+          key={`ps-${i}`}
+          d={d}
+          fill="none"
+          stroke="var(--jugend-ink)"
+          strokeWidth={paths.strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+
+      {paths.solidFills?.map((d, i) => (
+        <path key={`sf-${i}`} d={d} fill="var(--jugend-ink)" />
+      ))}
+
+      {paths.colorLayers?.map((layer, i) => (
+        <path
+          key={`cl-${i}`}
+          d={layer.d}
+          fill={resolveColorToken(layer.fill)}
+          fillOpacity={layer.fillOpacity}
+          stroke={resolveColorToken(layer.stroke)}
+          strokeWidth={layer.strokeWidth}
+          strokeOpacity={layer.strokeOpacity}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+    </>
+  )
+
   return (
     <>
       {usesAutoMeasure && (
@@ -248,60 +309,24 @@ export function JugendFrameOverlay({
           className="transition-[fill] duration-200 motion-reduce:transition-none"
         />
 
-        {paths.accentFills.map((d, i) => (
-          <path
-            key={`af-${i}`}
-            d={d}
-            fill="var(--jugend-accent-fill)"
-            stroke="var(--jugend-ink)"
-            strokeWidth={Math.max(0.8, paths.accentStrokeWidth * 0.72)}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-
-        {paths.accentStrokes.map((d, i) => (
-          <path
-            key={`as-${i}`}
-            d={d}
-            fill="none"
-            stroke="var(--jugend-stroke-accent)"
-            strokeWidth={paths.accentStrokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-
-        {paths.primaryStrokes.map((d, i) => (
-          <path
-            key={`ps-${i}`}
-            d={d}
-            fill="none"
-            stroke="var(--jugend-ink)"
-            strokeWidth={paths.strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-
-        {paths.solidFills?.map((d, i) => (
-          <path key={`sf-${i}`} d={d} fill="var(--jugend-ink)" />
-        ))}
-
-        {paths.colorLayers?.map((layer, i) => (
-          <path
-            key={`cl-${i}`}
-            d={layer.d}
-            fill={resolveColorToken(layer.fill)}
-            fillOpacity={layer.fillOpacity}
-            stroke={resolveColorToken(layer.stroke)}
-            strokeWidth={layer.strokeWidth}
-            strokeOpacity={layer.strokeOpacity}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
+        {accentStrokeElements}
+        {!splitLayers && foregroundElements}
       </svg>
+      {splitLayers && (
+        <svg
+          aria-hidden="true"
+          data-jugend-svg=""
+          className={cn(
+            "pointer-events-none absolute inset-0 z-20 size-full overflow-visible transition-opacity duration-150 motion-reduce:transition-none",
+            isMeasured ? "opacity-100" : "opacity-0",
+            className
+          )}
+          viewBox={`0 0 ${safeW} ${safeH}`}
+          preserveAspectRatio="none"
+        >
+          {foregroundElements}
+        </svg>
+      )}
     </>
   )
 }

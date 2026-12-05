@@ -67,6 +67,7 @@ function Card({
           frameStyle={frameStyle}
           scale={size === "sm" ? "tile" : "card"}
           forceTopCrest={size === "sm" ? false : undefined}
+          splitLayers
         />
       )}
       {isTeaser ? (
@@ -80,6 +81,27 @@ function Card({
         children
       )}
     </div>
+  )
+}
+
+function CardMedia({
+  className,
+  inset = false,
+  ...props
+}: React.ComponentProps<"div"> & { inset?: boolean }) {
+  return (
+    <div
+      data-slot="card-media"
+      data-inset={inset ? "true" : undefined}
+      className={cn(
+        "overflow-hidden [&_img]:block [&_img]:w-full [&_img]:object-cover",
+        inset
+          ? "rounded-md border border-[var(--jugend-ink)]/20"
+          : "rounded-none -mt-4 group-data-[size=sm]/card:-mt-3 group-data-[jugend=framed]/card:-mx-5 group-data-[jugend=framed]/card:sm:-mx-8 group-data-[jugend=framed]/card:group-data-[size=sm]/card:-mx-3 group-data-[jugend=framed]/card:-mt-5 group-data-[jugend=framed]/card:sm:-mt-7 group-data-[jugend=framed]/card:group-data-[size=sm]/card:-mt-2 group-data-[variant=canopy]/card:-mt-8 group-data-[variant=canopy]/card:sm:-mt-11 group-data-[variant=canopy]/card:group-data-[size=sm]/card:-mt-3 group-data-[variant=dragonfly]/card:-mt-7 group-data-[variant=dragonfly]/card:sm:-mt-9 group-data-[variant=dragonfly]/card:group-data-[size=sm]/card:-mt-3 group-data-[jugend=framed]/card:border-b group-data-[jugend=framed]/card:border-[var(--jugend-ink)]/20",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -175,6 +197,7 @@ export {
   CardDescription,
   CardFooter,
   CardHeader,
+  CardMedia,
   CardTitle,
   cardVariants,
 }
