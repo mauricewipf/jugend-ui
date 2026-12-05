@@ -6,15 +6,25 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+const organicRuleBase =
+  "flex items-center gap-2 bg-transparent text-[var(--jugend-stem)] data-horizontal:h-5 data-vertical:flex-col data-vertical:w-5 data-vertical:h-full"
+
+const whiplashRuleBase =
+  "flex items-center gap-0 bg-transparent text-[var(--jugend-stem)] data-horizontal:h-4 data-vertical:flex-col data-vertical:w-4 data-vertical:h-full"
+
+const fleuronRuleBase =
+  "flex items-center gap-3 bg-transparent text-[var(--jugend-stem)] data-horizontal:h-6 data-vertical:flex-col data-vertical:w-6 data-vertical:h-full"
+
 const separatorVariants = cva(
   "shrink-0 data-horizontal:w-full data-vertical:self-stretch",
   {
     variants: {
       variant: {
-        jugend:
-          "flex items-center gap-2 bg-transparent text-[var(--jugend-stem)] data-horizontal:h-5 data-vertical:flex-col data-vertical:w-5 data-vertical:h-full",
-        "jugend-fleuron":
-          "flex items-center gap-3 bg-transparent text-[var(--jugend-stem)] data-horizontal:h-6 data-vertical:flex-col data-vertical:w-6 data-vertical:h-full",
+        jugend: organicRuleBase,
+        whiplash: whiplashRuleBase,
+        canopy: fleuronRuleBase,
+        iris: fleuronRuleBase,
+        dragonfly: fleuronRuleBase,
         default: "bg-border data-horizontal:h-px data-vertical:w-px",
       },
     },
@@ -87,6 +97,246 @@ function FleuronMedallion({ vertical }: { vertical: boolean }) {
   )
 }
 
+function WhiplashFlourishRule({ vertical }: { vertical: boolean }) {
+  if (vertical) {
+    return (
+      <>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 24"
+          className="h-6 w-4 shrink-0"
+          fill="none"
+        >
+          <path
+            d="M8 2 V24"
+            stroke="var(--jugend-ink)"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8 16 V24"
+            stroke="var(--jugend-stem)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <polygon
+            points="5,12 8,9 11,12 8,15"
+            fill="var(--jugend-petal-primary)"
+            stroke="var(--jugend-ink)"
+            strokeWidth="0.75"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 100"
+          preserveAspectRatio="none"
+          className="w-4 flex-1"
+          fill="none"
+        >
+          <path
+            d="M8 0 V100"
+            stroke="var(--jugend-ink)"
+            strokeWidth="1.15"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M8 0 C8 35 13.2 65 10.8 100"
+            stroke="var(--jugend-stem)"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 64"
+          className="h-16 w-4 shrink-0"
+          fill="none"
+        >
+          <path
+            d="M8 0 V10 C8 18 2.2 23 2.2 32 C2.2 41 8 46 8 54 V64"
+            stroke="var(--jugend-ink)"
+            strokeWidth="1.15"
+          />
+          <path
+            d="M10.8 0 C9.8 8 13.5 19 13.5 32 C13.5 45 9.8 56 10.8 64"
+            stroke="var(--jugend-stem)"
+            strokeWidth="1.5"
+          />
+          <polygon
+            points="2.2,32 8,26 13.8,32 8,38"
+            fill="var(--jugend-center)"
+            stroke="var(--jugend-ink)"
+            strokeWidth="0.9"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 100"
+          preserveAspectRatio="none"
+          className="w-4 flex-1"
+          fill="none"
+        >
+          <path
+            d="M8 0 V100"
+            stroke="var(--jugend-ink)"
+            strokeWidth="1.15"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M10.8 0 C13.2 35 8 65 8 100"
+            stroke="var(--jugend-stem)"
+            strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 24"
+          className="h-6 w-4 shrink-0"
+          fill="none"
+        >
+          <path
+            d="M8 0 V22"
+            stroke="var(--jugend-ink)"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8 0 V8"
+            stroke="var(--jugend-stem)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <polygon
+            points="5,12 8,9 11,12 8,15"
+            fill="var(--jugend-petal-primary)"
+            stroke="var(--jugend-ink)"
+            strokeWidth="0.75"
+          />
+        </svg>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 16"
+        className="h-4 w-6 shrink-0"
+        fill="none"
+      >
+        <path
+          d="M2 8 H24"
+          stroke="var(--jugend-ink)"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+        />
+        <path
+          d="M16 8 H24"
+          stroke="var(--jugend-stem)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <polygon
+          points="12,5 15,8 12,11 9,8"
+          fill="var(--jugend-petal-primary)"
+          stroke="var(--jugend-ink)"
+          strokeWidth="0.75"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 16"
+        preserveAspectRatio="none"
+        className="h-4 flex-1"
+        fill="none"
+      >
+        <path
+          d="M0 8 H100"
+          stroke="var(--jugend-ink)"
+          strokeWidth="1.15"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M0 8 C35 8 65 13.2 100 10.8"
+          stroke="var(--jugend-stem)"
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 64 16"
+        className="h-4 w-16 shrink-0"
+        fill="none"
+      >
+        <path
+          d="M0 8 H10 C18 8 23 2.2 32 2.2 C41 2.2 46 8 54 8 H64"
+          stroke="var(--jugend-ink)"
+          strokeWidth="1.15"
+        />
+        <path
+          d="M0 10.8 C8 9.8 19 13.5 32 13.5 C45 13.5 56 9.8 64 10.8"
+          stroke="var(--jugend-stem)"
+          strokeWidth="1.5"
+        />
+        <polygon
+          points="32,2.2 38,8 32,13.8 26,8"
+          fill="var(--jugend-center)"
+          stroke="var(--jugend-ink)"
+          strokeWidth="0.9"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 16"
+        preserveAspectRatio="none"
+        className="h-4 flex-1"
+        fill="none"
+      >
+        <path
+          d="M0 8 H100"
+          stroke="var(--jugend-ink)"
+          strokeWidth="1.15"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M0 10.8 C35 13.2 65 8 100 8"
+          stroke="var(--jugend-stem)"
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 16"
+        className="h-4 w-6 shrink-0"
+        fill="none"
+      >
+        <path
+          d="M0 8 H22"
+          stroke="var(--jugend-ink)"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+        />
+        <path
+          d="M0 8 H8"
+          stroke="var(--jugend-stem)"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <polygon
+          points="12,5 15,8 12,11 9,8"
+          fill="var(--jugend-petal-primary)"
+          stroke="var(--jugend-ink)"
+          strokeWidth="0.75"
+        />
+      </svg>
+    </>
+  )
+}
+
 function Separator({
   className,
   variant = "jugend",
@@ -97,8 +347,25 @@ function Separator({
   VariantProps<typeof separatorVariants>) {
   const resolved = variant ?? "jugend"
   const isVertical = orientation === "vertical"
+  const isFleuron =
+    resolved === "canopy" || resolved === "iris" || resolved === "dragonfly"
 
-  if (resolved === "jugend" || resolved === "jugend-fleuron") {
+  if (resolved === "whiplash") {
+    return (
+      <SeparatorPrimitive.Root
+        data-slot="separator"
+        data-variant={resolved}
+        decorative={decorative}
+        orientation={orientation}
+        className={cn(separatorVariants({ variant: resolved }), className)}
+        {...props}
+      >
+        <WhiplashFlourishRule vertical={isVertical} />
+      </SeparatorPrimitive.Root>
+    )
+  }
+
+  if (resolved !== "default") {
     return (
       <SeparatorPrimitive.Root
         data-slot="separator"
@@ -117,7 +384,7 @@ function Separator({
               : "h-[1.5px] bg-gradient-to-r from-transparent via-[var(--jugend-stem)] to-[var(--jugend-ink)]"
           )}
         />
-        {resolved === "jugend-fleuron" ? (
+        {isFleuron ? (
           <FleuronMedallion vertical={isVertical} />
         ) : (
           <FinialBud vertical={isVertical} />

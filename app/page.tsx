@@ -45,17 +45,8 @@ export function Example() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-14 px-4 py-12 sm:px-6 sm:py-16">
       {/* Top Bar */}
-      <div className="flex items-center justify-between gap-4">
-        <Badge emphasized>v0.2 · Procedural Inline-SVG Frames</Badge>
-        <div className="flex items-center gap-3">
-          <a
-            href="https://github.com/mauricewipf/jugend-ui"
-            className="text-xs font-medium text-[var(--jugend-muted)] underline-offset-4 hover:text-[var(--jugend-text)] hover:underline"
-          >
-            GitHub
-          </a>
-          <ModeToggleButton mode={mode} onToggle={toggleMode} />
-        </div>
+      <div className="flex items-center justify-end">
+        <ModeToggleButton mode={mode} onToggle={toggleMode} />
       </div>
 
       {/* Hero */}
@@ -132,7 +123,7 @@ export function Example() {
         </div>
       </section>
 
-      <Separator variant="jugend-fleuron" />
+      <Separator variant="canopy" />
 
       {/* 5 Organic Frame Styles Preview */}
       <section className="space-y-6">
@@ -171,45 +162,51 @@ export function Example() {
       <Separator />
 
       {/* Quick Start */}
-      <section className="grid gap-6 md:grid-cols-2">
-        <Card variant="jugend">
-          <CardHeader>
-            <CardTitle>Quick Install</CardTitle>
-            <CardDescription>
-              Install any component via the shadcn CLI. Theme tokens are
-              injected automatically into your CSS.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <CodeBlock code={installSnippet} />
-            <p className="text-xs text-[var(--jugend-muted)]">
-              Switch themes globally via{" "}
-              <code>data-jugend-theme=&quot;spring | summer | autumn | winter&quot;</code>{" "}
-              on <code>&lt;html&gt;</code> or locally with{" "}
-              <code>&lt;JugendTheme&gt;</code>.
-            </p>
-          </CardContent>
-          <CardFooter>
+      <section className="mx-auto w-full max-w-3xl space-y-10">
+        <div className="space-y-3">
+          <Heading level={2} className="text-3xl">
+            Quick Install
+          </Heading>
+          <p className="text-sm text-[var(--jugend-muted)]">
+            Install any component via the shadcn CLI. Theme tokens are injected
+            automatically into your CSS.
+          </p>
+          <CodeBlock code={installSnippet} />
+          <p className="text-xs text-[var(--jugend-muted)]">
+            Switch themes globally via{" "}
+            <code>data-jugend-theme=&quot;spring | summer | autumn | winter&quot;</code>{" "}
+            on <code>&lt;html&gt;</code> or locally with{" "}
+            <code>&lt;JugendTheme&gt;</code>.
+          </p>
+          <div className="pt-2">
             <Button variant="jugend" emphasized asChild>
-              <Link href="/showcase">
-                Browse all 22 components →
-              </Link>
+              <Link href="/showcase">Browse all 22 components →</Link>
             </Button>
-          </CardFooter>
-        </Card>
+          </div>
+        </div>
 
-        <Card variant="jugend">
-          <CardHeader>
-            <CardTitle>Usage</CardTitle>
-            <CardDescription>
-              <code>variant=&quot;jugend&quot;</code> is active by default — pass{" "}
-              <code>variant=&quot;default&quot;</code> for plain shadcn/ui.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <CodeBlock code={usageSnippet} />
-          </CardContent>
-        </Card>
+        <div className="space-y-4">
+          <Heading level={2} className="text-3xl">
+            Usage
+          </Heading>
+          <p className="text-sm text-[var(--jugend-muted)]">
+            <code>variant=&quot;jugend&quot;</code> is active by default — pass{" "}
+            <code>variant=&quot;default&quot;</code> for plain shadcn/ui.
+          </p>
+          <CodeBlock code={usageSnippet} />
+          <div className="pt-2">
+            <Card variant="dragonfly" className="max-w-md">
+              <CardHeader>
+                <CardTitle>Secession Pavilion</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Button variant="dragonfly" emphasized>
+                  Explore
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </section>
     </main>
   )

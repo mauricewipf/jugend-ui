@@ -208,7 +208,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Art Nouveau inline-SVG organic finial rule and centered fleuron medallion dividers.",
+      "description": "Art Nouveau inline-SVG dividers: jugend (finial bud), whiplash (flourish diamond rule), and canopy / iris / dragonfly (fleuron medallion).",
       "dependencies": ["radix-ui"],
       "registryDependencies": ["jugend-frame"],
       "files": [
@@ -281,7 +281,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Art Nouveau framed breadcrumb bar with organic stem-and-bud separators.",
+      "description": "Art Nouveau breadcrumb trail with organic stem-and-bud separators.",
       "dependencies": ["radix-ui", "lucide-react"],
       "registryDependencies": ["jugend-frame"],
       "files": [

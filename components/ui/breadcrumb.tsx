@@ -7,8 +7,6 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-import { JugendFrameOverlay } from "./jugend-frame"
-
 type BreadcrumbVariant = "jugend" | "default"
 
 const BreadcrumbVariantContext =
@@ -19,8 +17,7 @@ const breadcrumbListVariants = cva(
   {
     variants: {
       variant: {
-        jugend:
-          "relative isolate w-fit max-w-full overflow-visible gap-x-2 gap-y-1 px-5 py-2 text-[var(--jugend-text)] [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
+        jugend: "gap-x-2 gap-y-1 text-[var(--jugend-text)]",
         default: "text-muted-foreground gap-1.5 sm:gap-2.5",
       },
     },
@@ -54,7 +51,6 @@ function BreadcrumbList({
   ...props
 }: React.ComponentProps<"ol">) {
   const variant = React.useContext(BreadcrumbVariantContext)
-  const isJugend = variant === "jugend"
 
   return (
     <ol
@@ -62,7 +58,6 @@ function BreadcrumbList({
       className={cn(breadcrumbListVariants({ variant }), className)}
       {...props}
     >
-      {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="badge" />}
       {children}
     </ol>
   )

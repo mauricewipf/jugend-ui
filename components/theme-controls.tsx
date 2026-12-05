@@ -122,9 +122,6 @@ export function ThemeSwitcherBar({
   onModeToggle: () => void
   className?: string
 }) {
-  const activeMeta =
-    JUGEND_THEMES.find((t) => t.id === theme) ?? JUGEND_THEMES[0]
-
   return (
     <div
       className={cn("flex flex-wrap items-center gap-2", className)}
@@ -165,10 +162,6 @@ export function ThemeSwitcherBar({
       </div>
 
       <ModeToggleButton mode={mode} onToggle={onModeToggle} />
-
-      <span className="hidden text-xs text-[var(--jugend-muted)] lg:inline">
-        {mode === "dark" ? activeMeta.darkName : activeMeta.lightName}
-      </span>
     </div>
   )
 }

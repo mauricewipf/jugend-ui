@@ -338,7 +338,7 @@ function ShowcaseInner() {
           </div>
         </section>
 
-        <Separator variant="jugend-fleuron" />
+        <Separator variant="canopy" />
 
         {/* 2. Typography, Separator & Blockquote */}
         <section className="space-y-8" data-testid="showcase-typography">
@@ -378,27 +378,46 @@ function ShowcaseInner() {
               </CardContent>
             </Card>
 
-            <div className="space-y-6">
+            <div className="flex flex-col justify-between gap-4">
               <Blockquote author="Alphonse Mucha, 1898">
                 Art exists only to communicate a spiritual message — beauty and
                 craft belong in everyday objects, not behind museum glass.
               </Blockquote>
-              <div className="space-y-4 pt-2">
+              <InstallSnippet name="blockquote" />
+            </div>
+          </div>
+
+          <div className="space-y-5 pt-2">
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;jugend&quot;</code>
+                </span>
                 <Separator variant="jugend" />
-                <Separator variant="jugend-fleuron" />
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
-                <InstallSnippet name="blockquote" />
-                <InstallSnippet name="separator" />
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;whiplash&quot;</code>
+                </span>
+                <Separator variant="whiplash" />
+              </div>
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;canopy&quot;</code> ·{" "}
+                  <code>variant=&quot;iris&quot;</code> ·{" "}
+                  <code>variant=&quot;dragonfly&quot;</code>
+                </span>
+                <Separator variant="canopy" />
               </div>
             </div>
+            <InstallSnippet name="separator" />
           </div>
         </section>
 
         <Separator />
 
         {/* 3. Feedback & Status */}
-        <section className="space-y-8" data-testid="showcase-feedback">
+        <section className="space-y-10" data-testid="showcase-feedback">
           <SectionHeading
             id="feedback"
             eyebrow="Feedback & Status"
@@ -406,8 +425,12 @@ function ShowcaseInner() {
             description="Unified jugend framing across status indicators, loading states, and empty alcoves."
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="space-y-4">
+          {/* Alert */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Alert
+            </Heading>
+            <div className="grid gap-4 md:grid-cols-2">
               <Alert>
                 <InfoIcon />
                 <AlertTitle>Exhibition Opening</AlertTitle>
@@ -428,46 +451,75 @@ function ShowcaseInner() {
                   Fragile glass plates require curator approval before loan.
                 </AlertDescription>
               </Alert>
-              <InstallSnippet name="alert" />
             </div>
-
-            <div className="space-y-6">
-              <Card size="sm">
-                <CardHeader>
-                  <CardTitle>Badges &amp; Progress</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-5">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <Badge>Jugend Default</Badge>
-                    <Badge emphasized>
-                      <LeafIcon />
-                      Emphasized
-                    </Badge>
-                    <Badge variant="default">Plain Default</Badge>
-                    <Badge variant="outline">Outline</Badge>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-xs text-[var(--jugend-muted)]">
-                      <span>Catalogue Restoration</span>
-                      <span>72%</span>
-                    </div>
-                    <Progress value={72} />
-                  </div>
-                  <div className="space-y-2.5">
-                    <Skeleton variant="jugend-compact" className="h-8 w-2/3" />
-                    <Skeleton variant="jugend" className="h-24 w-full" />
-                  </div>
-                </CardContent>
-              </Card>
-              <div className="grid gap-2 sm:grid-cols-3">
-                <InstallSnippet name="badge" />
-                <InstallSnippet name="progress" />
-                <InstallSnippet name="skeleton" />
-              </div>
-            </div>
+            <InstallSnippet name="alert" />
           </div>
 
-          <div className="space-y-3">
+          {/* Badge */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Badge
+            </Heading>
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge>Jugend Default</Badge>
+              <Badge emphasized>
+                <LeafIcon />
+                Emphasized
+              </Badge>
+              <Badge variant="default">Plain Default</Badge>
+              <Badge variant="outline">Outline</Badge>
+            </div>
+            <InstallSnippet name="badge" />
+          </div>
+
+          {/* Progress */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Progress
+            </Heading>
+            <div className="max-w-xl space-y-2">
+              <div className="flex justify-between text-xs text-[var(--jugend-muted)]">
+                <span>Catalogue Restoration</span>
+                <span>72%</span>
+              </div>
+              <Progress value={72} />
+            </div>
+            <InstallSnippet name="progress" />
+          </div>
+
+          {/* Skeleton */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Skeleton
+            </Heading>
+            <div className="max-w-xl space-y-5">
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;jugend-compact&quot;</code>
+                </span>
+                <Skeleton variant="jugend-compact" className="h-8 w-2/3" />
+              </div>
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;jugend&quot;</code>
+                </span>
+                <Skeleton variant="jugend" className="h-24 w-full" />
+              </div>
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;default&quot;</code>
+                </span>
+                <Skeleton variant="default" className="h-8 w-2/3" />
+              </div>
+            </div>
+            <InstallSnippet name="skeleton" />
+          </div>
+
+          {/* Empty */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Empty
+            </Heading>
             <Empty>
               <EmptyMedia>
                 <ArchiveIcon />
@@ -489,7 +541,7 @@ function ShowcaseInner() {
         <Separator />
 
         {/* 4. Navigation & Data */}
-        <section className="space-y-8" data-testid="showcase-navigation">
+        <section className="space-y-10" data-testid="showcase-navigation">
           <SectionHeading
             id="navigation"
             eyebrow="Navigation & Structure"
@@ -497,124 +549,140 @@ function ShowcaseInner() {
             description="Only the active Tab and active Pagination page wear a frame, and Accordion uses a single unified outer frame to keep dense layouts calm."
           />
 
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="space-y-3">
-              <Tabs defaultValue="posters">
-                <TabsList>
-                  <TabsTrigger value="posters">Posters</TabsTrigger>
-                  <TabsTrigger value="glass">Stained Glass</TabsTrigger>
-                  <TabsTrigger value="jewelry">Jewelry</TabsTrigger>
-                </TabsList>
-                <TabsContent value="posters">
-                  <p className="leading-relaxed">
-                    Color lithography transformed Parisian boulevards into open
-                    galleries of sweeping botanical borders and luminous muted
-                    palettes.
-                  </p>
-                </TabsContent>
-                <TabsContent value="glass">
-                  <p className="leading-relaxed">
-                    Opalescent glassworks by Tiffany and Gallé layered organic
-                    veining and translucent floral silhouettes.
-                  </p>
-                </TabsContent>
-                <TabsContent value="jewelry">
-                  <p className="leading-relaxed">
-                    René Lalique pioneered plique-à-jour enamel dragonflies set
-                    with cabochon stones and delicate gold filigree.
-                  </p>
-                </TabsContent>
-              </Tabs>
-              <InstallSnippet name="tabs" />
-            </div>
-
-            <div className="space-y-3">
-              <Accordion type="single" collapsible defaultValue="item-1">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger>
-                    Why inline SVG instead of border-image?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    Procedural inline SVGs compute crisp geometry for any
-                    container aspect ratio, eliminate tiling seams, and respond
-                    instantly to Light &amp; Dark CSS tokens.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-2">
-                  <AccordionTrigger>
-                    How do themes work across Light &amp; Dark?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    All 4 themes use CSS <code>light-dark()</code> and{" "}
-                    <code>color-scheme</code>, so global and section-scoped
-                    themes inherit cleanly without extra runtime code.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="item-3">
-                  <AccordionTrigger>
-                    Can I opt back into plain shadcn/ui?
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    Yes — pass <code>variant=&quot;default&quot;</code> on any
-                    component to render the standard unframed shadcn/ui style
-                    using the mapped theme tokens.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-              <InstallSnippet name="accordion" />
-            </div>
+          {/* Tabs */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Tabs
+            </Heading>
+            <Tabs defaultValue="posters">
+              <TabsList>
+                <TabsTrigger value="posters">Posters</TabsTrigger>
+                <TabsTrigger value="glass">Stained Glass</TabsTrigger>
+                <TabsTrigger value="jewelry">Jewelry</TabsTrigger>
+              </TabsList>
+              <TabsContent value="posters">
+                <p className="leading-relaxed">
+                  Color lithography transformed Parisian boulevards into open
+                  galleries of sweeping botanical borders and luminous muted
+                  palettes.
+                </p>
+              </TabsContent>
+              <TabsContent value="glass">
+                <p className="leading-relaxed">
+                  Opalescent glassworks by Tiffany and Gallé layered organic
+                  veining and translucent floral silhouettes.
+                </p>
+              </TabsContent>
+              <TabsContent value="jewelry">
+                <p className="leading-relaxed">
+                  René Lalique pioneered plique-à-jour enamel dragonflies set
+                  with cabochon stones and delicate gold filigree.
+                </p>
+              </TabsContent>
+            </Tabs>
+            <InstallSnippet name="tabs" />
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="space-y-3">
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="#hero-frames">Atelier</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="#navigation">Collections</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>Vienna 1898</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <InstallSnippet name="breadcrumb" />
-            </div>
-
-            <div className="space-y-3">
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious href="#navigation" />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#navigation">1</PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#navigation" isActive>
-                      2
-                    </PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationLink href="#navigation">3</PaginationLink>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationEllipsis />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext href="#navigation" />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-              <InstallSnippet name="pagination" />
-            </div>
+          {/* Accordion */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Accordion
+            </Heading>
+            <Accordion type="single" collapsible defaultValue="item-1">
+              <AccordionItem value="item-1">
+                <AccordionTrigger>
+                  Why inline SVG instead of border-image?
+                </AccordionTrigger>
+                <AccordionContent>
+                  Procedural inline SVGs compute crisp geometry for any
+                  container aspect ratio, eliminate tiling seams, and respond
+                  instantly to Light &amp; Dark CSS tokens.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2">
+                <AccordionTrigger>
+                  How do themes work across Light &amp; Dark?
+                </AccordionTrigger>
+                <AccordionContent>
+                  All 4 themes use CSS <code>light-dark()</code> and{" "}
+                  <code>color-scheme</code>, so global and section-scoped
+                  themes inherit cleanly without extra runtime code.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3">
+                <AccordionTrigger>
+                  Can I opt back into plain shadcn/ui?
+                </AccordionTrigger>
+                <AccordionContent>
+                  Yes — pass <code>variant=&quot;default&quot;</code> on any
+                  component to render the standard unframed shadcn/ui style
+                  using the mapped theme tokens.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <InstallSnippet name="accordion" />
           </div>
 
-          <div className="space-y-3">
+          {/* Breadcrumb */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Breadcrumb
+            </Heading>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#hero-frames">Atelier</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#navigation">Collections</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Vienna 1898</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            <InstallSnippet name="breadcrumb" />
+          </div>
+
+          {/* Pagination */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Pagination
+            </Heading>
+            <Pagination className="justify-start">
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#navigation" />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="#navigation">1</PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="#navigation" isActive>
+                    2
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink href="#navigation">3</PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationEllipsis />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationNext href="#navigation" />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+            <InstallSnippet name="pagination" />
+          </div>
+
+          {/* Table */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Table
+            </Heading>
             <Table>
               <TableCaption>Selected works from the 1893–1898 catalogue.</TableCaption>
               <TableHeader>
@@ -643,7 +711,7 @@ function ShowcaseInner() {
         <Separator />
 
         {/* 5. Overlays & Menus */}
-        <section className="space-y-8" data-testid="showcase-overlays">
+        <section className="space-y-10" data-testid="showcase-overlays">
           <SectionHeading
             id="overlays"
             eyebrow="Overlays & Menus"
@@ -651,8 +719,12 @@ function ShowcaseInner() {
             description="Portal overlays automatically inherit the active global theme and Light/Dark mode."
           />
 
-          <Card>
-            <CardContent className="flex flex-wrap items-center gap-4 pt-2">
+          {/* Dialog */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Dialog
+            </Heading>
+            <div>
               <Dialog>
                 <DialogTrigger asChild>
                   <Button emphasized>Open Dialog</Button>
@@ -678,7 +750,16 @@ function ShowcaseInner() {
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
+            </div>
+            <InstallSnippet name="dialog" />
+          </div>
 
+          {/* AlertDialog */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              AlertDialog
+            </Heading>
+            <div>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button>Open AlertDialog</Button>
@@ -699,7 +780,16 @@ function ShowcaseInner() {
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
+            </div>
+            <InstallSnippet name="alert-dialog" />
+          </div>
 
+          {/* Sheet */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Sheet
+            </Heading>
+            <div>
               <Sheet>
                 <SheetTrigger asChild>
                   <Button>
@@ -725,7 +815,16 @@ function ShowcaseInner() {
                   </SheetFooter>
                 </SheetContent>
               </Sheet>
+            </div>
+            <InstallSnippet name="sheet" />
+          </div>
 
+          {/* Popover */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Popover
+            </Heading>
+            <div>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button>Open Popover</Button>
@@ -742,7 +841,16 @@ function ShowcaseInner() {
                   </p>
                 </PopoverContent>
               </Popover>
+            </div>
+            <InstallSnippet name="popover" />
+          </div>
 
+          {/* DropdownMenu */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              DropdownMenu
+            </Heading>
+            <div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button>
@@ -777,7 +885,16 @@ function ShowcaseInner() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+            </div>
+            <InstallSnippet name="dropdown-menu" />
+          </div>
 
+          {/* Tooltip */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Tooltip
+            </Heading>
+            <div>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button>Hover Tooltip</Button>
@@ -786,115 +903,109 @@ function ShowcaseInner() {
                   Procedural inline-SVG badge frame
                 </TooltipContent>
               </Tooltip>
-            </CardContent>
-          </Card>
-
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            <InstallSnippet name="dialog" />
-            <InstallSnippet name="alert-dialog" />
-            <InstallSnippet name="sheet" />
-            <InstallSnippet name="popover" />
-            <InstallSnippet name="dropdown-menu" />
+            </div>
             <InstallSnippet name="tooltip" />
           </div>
         </section>
 
         <Separator />
 
-        {/* 6. Avatar & Form Harmony (mapped shadcn tokens) */}
-        <section className="space-y-8" data-testid="showcase-avatar-forms">
+        {/* 6. Avatar */}
+        <section className="space-y-6" data-testid="showcase-avatar">
           <SectionHeading
-            id="avatar-forms"
-            eyebrow="Medallions & Theme Token Harmony"
-            title="Avatar & Form Controls"
-            description="Circular inline-SVG medallion avatars alongside standard shadcn form controls styled automatically by the mapped theme tokens."
-            installName="avatar"
+            id="avatar"
+            eyebrow="Medallions"
+            title="Avatar"
+            description="Circular inline-SVG medallion avatars with procedural botanical halo rings in 4 sizes."
           />
 
-          <div className="grid gap-8 md:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Medallion Avatars</CardTitle>
-                <CardDescription>
-                  Procedural botanical halo ring in 4 sizes.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex flex-wrap items-center gap-4">
-                  <Avatar size="sm">
-                    <AvatarFallback>AM</AvatarFallback>
-                  </Avatar>
-                  <Avatar size="default">
-                    <AvatarFallback>RL</AvatarFallback>
-                  </Avatar>
-                  <Avatar size="lg">
-                    <AvatarFallback>VH</AvatarFallback>
-                  </Avatar>
-                  <Avatar size="xl">
-                    <AvatarFallback>GK</AvatarFallback>
-                  </Avatar>
-                </div>
-                <AvatarGroup>
-                  <Avatar size="sm">
-                    <AvatarFallback>AM</AvatarFallback>
-                  </Avatar>
-                  <Avatar size="sm">
-                    <AvatarFallback>RL</AvatarFallback>
-                  </Avatar>
-                  <Avatar size="sm">
-                    <AvatarFallback>VH</AvatarFallback>
-                  </Avatar>
-                </AvatarGroup>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Atelier Inquiry</CardTitle>
-                <CardDescription>
-                  Standard shadcn Input, Select &amp; Textarea inheriting theme
-                  tokens.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-1.5">
-                  <Label htmlFor="curator-email">Curator Email</Label>
-                  <Input
-                    id="curator-email"
-                    type="email"
-                    placeholder="clara@atelier.example"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="artwork-medium">Medium</Label>
-                  <Select defaultValue="poster">
-                    <SelectTrigger id="artwork-medium">
-                      <SelectValue placeholder="Choose a medium" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {mediums.map((m) => (
-                        <SelectItem key={m.value} value={m.value}>
-                          {m.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="curator-notes">Notes</Label>
-                  <Textarea
-                    id="curator-notes"
-                    placeholder="Provenance or restoration details…"
-                    rows={2}
-                  />
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Button emphasized>Send Inquiry</Button>
-                <Button variant="default">Plain Default</Button>
-              </CardFooter>
-            </Card>
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center gap-4">
+              <Avatar size="sm">
+                <AvatarFallback>AM</AvatarFallback>
+              </Avatar>
+              <Avatar size="default">
+                <AvatarFallback>RL</AvatarFallback>
+              </Avatar>
+              <Avatar size="lg">
+                <AvatarFallback>VH</AvatarFallback>
+              </Avatar>
+              <Avatar size="xl">
+                <AvatarFallback>GK</AvatarFallback>
+              </Avatar>
+            </div>
+            <AvatarGroup>
+              <Avatar size="sm">
+                <AvatarFallback>AM</AvatarFallback>
+              </Avatar>
+              <Avatar size="sm">
+                <AvatarFallback>RL</AvatarFallback>
+              </Avatar>
+              <Avatar size="sm">
+                <AvatarFallback>VH</AvatarFallback>
+              </Avatar>
+            </AvatarGroup>
+            <InstallSnippet name="avatar" />
           </div>
+        </section>
+
+        <Separator />
+
+        {/* 7. Form Controls (mapped shadcn tokens) */}
+        <section className="space-y-6" data-testid="showcase-forms">
+          <SectionHeading
+            id="forms"
+            eyebrow="Theme Token Harmony"
+            title="Form Controls"
+            description="Standard shadcn/ui Input, Select, Textarea & Label inherit the mapped theme tokens automatically."
+          />
+
+          <Card className="max-w-xl">
+            <CardHeader>
+              <CardTitle>Atelier Inquiry</CardTitle>
+              <CardDescription>
+                Standard shadcn Input, Select &amp; Textarea inheriting theme
+                tokens.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="curator-email">Curator Email</Label>
+                <Input
+                  id="curator-email"
+                  type="email"
+                  placeholder="clara@atelier.example"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="artwork-medium">Medium</Label>
+                <Select defaultValue="poster">
+                  <SelectTrigger id="artwork-medium">
+                    <SelectValue placeholder="Choose a medium" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {mediums.map((m) => (
+                      <SelectItem key={m.value} value={m.value}>
+                        {m.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="curator-notes">Notes</Label>
+                <Textarea
+                  id="curator-notes"
+                  placeholder="Provenance or restoration details…"
+                  rows={2}
+                />
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button emphasized>Send Inquiry</Button>
+              <Button variant="default">Plain Default</Button>
+            </CardFooter>
+          </Card>
         </section>
       </main>
     </div>

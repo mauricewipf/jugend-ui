@@ -18,7 +18,7 @@ const accordionVariants = cva("w-full min-w-0", {
   variants: {
     variant: {
       jugend:
-        "relative isolate overflow-visible px-7 py-6 sm:px-10 sm:py-8 divide-y divide-[var(--jugend-ink)]/18 text-[var(--jugend-text)] [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
+        "relative isolate overflow-visible px-7 py-6 sm:px-10 sm:py-8 text-[var(--jugend-text)] [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
       default: "divide-y divide-border",
     },
   },
@@ -31,7 +31,7 @@ const accordionItemVariants = cva("", {
   variants: {
     variant: {
       jugend:
-        "px-1.5 transition-colors data-[state=open]:bg-[var(--jugend-pill-bg)]/35",
+        "border-b border-[var(--jugend-ink)]/18 last:border-b-0 px-1.5 transition-colors data-[state=open]:bg-[var(--jugend-pill-bg)]/35",
       default: "border-b last:border-b-0",
     },
   },
@@ -66,13 +66,12 @@ function DisclosureOrnament({ variant }: { variant: AccordionVariant }) {
         strokeWidth="1.15"
       />
       <path
-        d="M6.5 9.2 C8.5 9.5 9.8 11.2 11 14 C12.2 11.2 13.5 9.5 15.5 9.2"
+        d="M6.5 8.8 C8.5 9.1 9.8 10.8 11 13.6 C12.2 10.8 13.5 9.1 15.5 8.8"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="11" cy="7.5" r="1.2" fill="var(--jugend-petal-primary)" />
     </svg>
   )
 }

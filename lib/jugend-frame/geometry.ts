@@ -538,8 +538,10 @@ function buildCanopy(opts: FrameBuildOptions): FramePaths {
       stroke: "ink",
       strokeWidth: 1.55,
     })
-    pushBlossom(colorLayers, x0 + 5, y0 + 4, 5.5, 5, "petalPrimary", 0.2, false)
-    pushBlossom(colorLayers, x1 - 5, y0 + 4, 5.5, 5, "petalPrimary", -0.2, false)
+    if (innerW >= 56) {
+      pushBlossom(colorLayers, x0 + 5, y0 + 4, 5.5, 5, "petalPrimary", 0.2, false)
+      pushBlossom(colorLayers, x1 - 5, y0 + 4, 5.5, 5, "petalPrimary", -0.2, false)
+    }
     return {
       fillPath: buttonFillPath,
       fadeDirection: "bottom",
