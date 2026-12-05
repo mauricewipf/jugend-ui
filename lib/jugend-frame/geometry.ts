@@ -509,16 +509,23 @@ function buildCanopy(opts: FrameBuildOptions): FramePaths {
 
   if (compact) {
     const r = Math.min(10, innerH * 0.32, Math.max(4, innerW * 0.16))
-    const topSpan = Math.min(r + 8, innerW * 0.42)
+    const topSpan = Math.min(r * 2.2, innerW * 0.44)
+    const domeY = y0 - 2.2
     const foot = 6
     const footRise = Math.min(10, innerH * 0.38)
     const footTopY = Math.max(y0 + r, y1 - footRise)
 
+    const topArchSegs = [
+      `C ${f(x0)} ${f(y0 + r * 0.2)}, ${f(x0 + r * 0.25)} ${f(domeY)}, ${f(x0 + r * 0.9)} ${f(domeY)}`,
+      `C ${f(x0 + r * 1.4)} ${f(domeY)}, ${f(x0 + topSpan - r * 0.45)} ${f(y0)}, ${f(x0 + topSpan)} ${f(y0)}`,
+      `L ${f(x1 - topSpan)} ${f(y0)}`,
+      `C ${f(x1 - topSpan + r * 0.45)} ${f(y0)}, ${f(x1 - r * 1.4)} ${f(domeY)}, ${f(x1 - r * 0.9)} ${f(domeY)}`,
+      `C ${f(x1 - r * 0.25)} ${f(domeY)}, ${f(x1)} ${f(y0 + r * 0.2)}, ${f(x1)} ${f(y0 + r)}`,
+    ]
+
     const buttonFillPath = [
       `M ${f(x0)} ${f(y0 + r)}`,
-      `C ${f(x0)} ${f(y0 - 4)}, ${f(x0 + r + 4)} ${f(y0 - 4)}, ${f(x0 + topSpan)} ${f(y0)}`,
-      `L ${f(x1 - topSpan)} ${f(y0)}`,
-      `C ${f(x1 - r - 4)} ${f(y0 - 4)}, ${f(x1)} ${f(y0 - 4)}, ${f(x1)} ${f(y0 + r)}`,
+      ...topArchSegs,
       `L ${f(x1)} ${f(y1 - 4)}`,
       `L ${f(x0)} ${f(y1 - 4)} Z`,
     ].join(" ")
@@ -528,9 +535,7 @@ function buildCanopy(opts: FrameBuildOptions): FramePaths {
         `M ${f(x0 - foot * 0.65)} ${f(y1 + 2)}`,
         `C ${f(x0 - foot * 0.12)} ${f(y1 + 5)}, ${f(x0)} ${f(y1 - (y1 - footTopY) * 0.5)}, ${f(x0)} ${f(footTopY)}`,
         `L ${f(x0)} ${f(y0 + r)}`,
-        `C ${f(x0)} ${f(y0 - 4)}, ${f(x0 + r + 4)} ${f(y0 - 4)}, ${f(x0 + topSpan)} ${f(y0)}`,
-        `L ${f(x1 - topSpan)} ${f(y0)}`,
-        `C ${f(x1 - r - 4)} ${f(y0 - 4)}, ${f(x1)} ${f(y0 - 4)}, ${f(x1)} ${f(y0 + r)}`,
+        ...topArchSegs,
         `L ${f(x1)} ${f(footTopY)}`,
         `C ${f(x1)} ${f(y1 - (y1 - footTopY) * 0.5)}, ${f(x1 + foot * 0.12)} ${f(y1 + 5)}, ${f(x1 + foot * 0.65)} ${f(y1 + 2)}`,
       ].join(" "),
@@ -539,8 +544,10 @@ function buildCanopy(opts: FrameBuildOptions): FramePaths {
       strokeWidth: 1.55,
     })
     if (innerW >= 56) {
-      pushBlossom(colorLayers, x0 + 5, y0 + 4, 5.5, 5, "petalPrimary", 0.2, false)
-      pushBlossom(colorLayers, x1 - 5, y0 + 4, 5.5, 5, "petalPrimary", -0.2, false)
+      const bx = Math.min(8, r * 0.8)
+      const by = Math.min(5, r * 0.5)
+      pushBlossom(colorLayers, x0 + bx, y0 + by, 4.4, 5, "petalPrimary", 0.2, false)
+      pushBlossom(colorLayers, x1 - bx, y0 + by, 4.4, 5, "petalPrimary", -0.2, false)
     }
     return {
       fillPath: buttonFillPath,
