@@ -53,7 +53,7 @@ export function Example() {
       <header className="space-y-6 text-center">
         <Heading
           level={1}
-          variant="jugend-flourish"
+          variant="whiplash"
           className="text-5xl sm:text-7xl"
         >
           Jugend UI

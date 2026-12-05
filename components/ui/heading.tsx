@@ -12,8 +12,8 @@ const headingVariants = cva("", {
   variants: {
     variant: {
       jugend: "",
-      "jugend-flourish": "",
-      "jugend-plaque":
+      whiplash: "",
+      dragonfly:
         "relative isolate inline-flex max-w-full items-center justify-center overflow-visible border-0 bg-transparent px-8 py-3 text-center text-[var(--jugend-text)] sm:px-11 sm:py-3.5",
       default: "",
     },
@@ -59,12 +59,12 @@ function Heading({
     )
   }
 
-  if (resolved === "jugend-flourish") {
+  if (resolved === "whiplash") {
     return (
       <JugendHeading
         level={level}
         ornament="flourish"
-        dataVariant="jugend-flourish"
+        dataVariant="whiplash"
         className={className}
         {...props}
       >
@@ -73,15 +73,15 @@ function Heading({
     )
   }
 
-  if (resolved === "jugend-plaque") {
+  if (resolved === "dragonfly") {
     return (
       <JugendHeading
         level={level}
-        dataVariant="jugend-plaque"
-        className={cn(headingVariants({ variant: "jugend-plaque" }), className)}
+        dataVariant="dragonfly"
+        className={cn(headingVariants({ variant: "dragonfly" }), className)}
         {...props}
       >
-        <JugendFrameOverlay frameStyle="jugend" scale="button" />
+        <JugendFrameOverlay frameStyle="dragonfly" scale="button" />
         <span className="relative z-10">{children}</span>
       </JugendHeading>
     )

@@ -19,6 +19,15 @@ const headingTags = {
   6: "h6",
 } as const satisfies Record<HeadingLevel, `h${HeadingLevel}`>
 
+const levelSizeClasses: Record<HeadingLevel, string> = {
+  1: "text-5xl",
+  2: "text-4xl",
+  3: "text-3xl",
+  4: "text-2xl",
+  5: "text-xl",
+  6: "text-lg",
+}
+
 type JugendHeadingProps = {
   level: HeadingLevel
   ornament?: "none" | "flourish"
@@ -40,9 +49,10 @@ function JugendHeading({
       <Tag
         data-slot="heading"
         data-level={level}
-        data-variant={dataVariant ?? "jugend-flourish"}
+        data-variant={dataVariant ?? "whiplash"}
         className={cn(
           ambrosia.className,
+          levelSizeClasses[level],
           "inline-flex max-w-full flex-col items-center gap-1.5 tracking-wide",
           className
         )}
@@ -101,7 +111,12 @@ function JugendHeading({
       data-slot="heading"
       data-level={level}
       data-variant={dataVariant ?? "jugend"}
-      className={cn(ambrosia.className, "tracking-wide", className)}
+      className={cn(
+        ambrosia.className,
+        levelSizeClasses[level],
+        "tracking-wide",
+        className
+      )}
       {...props}
     >
       {children}

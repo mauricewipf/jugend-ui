@@ -395,53 +395,74 @@ function ShowcaseInner() {
         <Separator variant="canopy" />
 
         {/* 2. Typography, Separator & Blockquote */}
-        <section className="space-y-8" data-testid="showcase-typography">
+        <section className="space-y-10" data-testid="showcase-typography">
           <SectionHeading
             id="typography"
             eyebrow="Typography & Editorial"
-            title="Heading, Separator & Blockquote"
+            title="Heading, Blockquote & Separator"
             description="Display typography using the bundled Ambrosia OFL font paired with procedural inline-SVG ornaments."
-            installName="heading"
           />
 
-          <div className="grid gap-8 md:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Heading Variants</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <Heading level={3} variant="jugend" className="text-3xl">
-                  Jugend Display Heading
-                </Heading>
-                <Heading
-                  level={3}
-                  variant="jugend-flourish"
-                  className="text-3xl"
-                >
-                  Flourish Ornament
-                </Heading>
-                <div>
-                  <Heading
-                    level={3}
-                    variant="jugend-plaque"
-                    className="text-2xl"
-                  >
-                    Framed Plaque
-                  </Heading>
+          {/* Heading */}
+          <div className="space-y-5">
+            <Heading level={3} className="text-2xl">
+              Heading
+            </Heading>
+            <div className="space-y-6">
+              <div className="space-y-2.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;jugend&quot;</code>
+                </span>
+                <div className="space-y-2">
+                  {([1, 2, 3, 4, 5, 6] as const).map((level) => (
+                    <div key={level} className="flex items-baseline gap-3">
+                      <code className="w-6 shrink-0 text-xs text-[var(--jugend-muted)]">
+                        h{level}
+                      </code>
+                      <Heading level={level} variant="jugend">
+                        Jugend Display Heading
+                      </Heading>
+                    </div>
+                  ))}
                 </div>
-              </CardContent>
-            </Card>
-
-            <div className="flex flex-col justify-between gap-4">
-              <Blockquote author="Alphonse Mucha, 1898">
-                Art exists only to communicate a spiritual message — beauty and
-                craft belong in everyday objects, not behind museum glass.
-              </Blockquote>
-              <InstallSnippet name="blockquote" />
+              </div>
+              <div className="space-y-1">
+                <span className="block text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;whiplash&quot;</code> (h3)
+                </span>
+                <Heading level={3} variant="whiplash">
+                  Whiplash Flourish
+                </Heading>
+              </div>
+              <div className="space-y-1">
+                <span className="block text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;dragonfly&quot;</code> (h3)
+                </span>
+                <Heading level={3} variant="dragonfly">
+                  Dragonfly Plaque
+                </Heading>
+              </div>
             </div>
+            <InstallSnippet name="heading" />
           </div>
 
-          <div className="space-y-5 pt-2">
+          {/* Blockquote */}
+          <div className="space-y-4">
+            <Heading level={3} className="text-2xl">
+              Blockquote
+            </Heading>
+            <Blockquote author="Alphonse Mucha, 1898" className="max-w-2xl">
+              Art exists only to communicate a spiritual message — beauty and
+              craft belong in everyday objects, not behind museum glass.
+            </Blockquote>
+            <InstallSnippet name="blockquote" />
+          </div>
+
+          {/* Separator */}
+          <div className="space-y-5">
+            <Heading level={3} className="text-2xl">
+              Separator
+            </Heading>
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <span className="text-xs text-[var(--jugend-muted)]">

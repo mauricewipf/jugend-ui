@@ -4,20 +4,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
+import type { JugendFrameStyle } from "@/lib/jugend-frame/types"
 import { cn } from "@/lib/utils"
 
 import { JugendFrameOverlay } from "./jugend-frame"
 
+const organicBlockquoteBase =
+  "relative isolate min-w-0 overflow-visible border-0 bg-transparent text-[var(--jugend-text)] px-8 py-7 sm:px-10 sm:py-8 [&>*:not(svg)]:relative [&>*:not(svg)]:z-10"
+
 const blockquoteVariants = cva("text-sm sm:text-base leading-relaxed", {
   variants: {
     variant: {
-      jugend:
-        "relative isolate min-w-0 overflow-visible border-0 bg-transparent text-[var(--jugend-text)] px-8 py-7 sm:px-10 sm:py-8 [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
+      jugend: organicBlockquoteBase,
+      whiplash: organicBlockquoteBase,
+      canopy: `${organicBlockquoteBase} pt-10 sm:pt-12`,
+      iris: `${organicBlockquoteBase} pb-9 sm:pb-10`,
+      dragonfly: `${organicBlockquoteBase} pt-10 sm:pt-12`,
       default: "border-l-2 pl-6 italic",
     },
   },
   defaultVariants: {
-    variant: "jugend",
+    variant: "whiplash",
   },
 })
 
@@ -37,7 +44,7 @@ function QuoteOrnament() {
 
 function Blockquote({
   className,
-  variant = "jugend",
+  variant = "whiplash",
   author,
   children,
   ...props
@@ -45,8 +52,8 @@ function Blockquote({
   VariantProps<typeof blockquoteVariants> & {
     author?: React.ReactNode
   }) {
-  const resolved = variant ?? "jugend"
-  const isJugend = resolved === "jugend"
+  const resolved = (variant ?? "whiplash") as JugendFrameStyle | "default"
+  const isOrganic = resolved !== "default"
 
   return (
     <blockquote
@@ -55,15 +62,17 @@ function Blockquote({
       className={cn(blockquoteVariants({ variant: resolved }), className)}
       {...props}
     >
-      {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="tile" />}
-      {isJugend && <QuoteOrnament />}
-      <div className={cn(isJugend && "italic")}>{children}</div>
+      {isOrganic && (
+        <JugendFrameOverlay frameStyle={resolved} scale="tile" />
+      )}
+      {isOrganic && <QuoteOrnament />}
+      <div className={cn(isOrganic && "italic")}>{children}</div>
       {author && (
         <footer
           data-slot="blockquote-author"
           className={cn(
             "mt-3 not-italic",
-            isJugend
+            isOrganic
               ? cn(
                   ambrosia.className,
                   "text-lg tracking-wide text-[var(--jugend-muted)]"
