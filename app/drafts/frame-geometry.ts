@@ -297,10 +297,21 @@ export interface DraftStyleMeta {
 
 export const DRAFT_STYLES: DraftStyleMeta[] = [
   {
-    id: "asym_synthese",
+    id: "synthese",
     number: "1",
+    name: "Jugend",
+    badge: 'variant="jugend" (Default) · Symmetrisch · Geschlossen',
+    tagline: "Offene Eckschlaufen, Innen-Voluten, Wellenkrone & 5-Blatt-Fächer",
+    inspiration:
+      "Symmetrischer Jugendstil-Rahmen mit offenen Eckschlaufen, feinen Innen-Voluten, Wellenkrone mit Tropfenknospe oben und einem 5-Blatt-Fächer unten.",
+    responsiveNotes:
+      "Große Cards zeigen Krone oben & Fächer unten; kleine Kacheln und Buttons reduzieren sich sauber auf die geschwungenen Hybrid-Ecken.",
+  },
+  {
+    id: "asym_synthese",
+    number: "2",
     name: "Asymmetrische Synthese",
-    badge: 'variant="asymmetric" · Asymmetrisch · Geschlossen',
+    badge: 'variant="whiplash" · Asymmetrisch · Geschlossen',
     tagline: "Pinsel-Asymmetrie + offene Schleifen + Iris-Blüten + Krone & Fächer",
     inspiration:
       "Kombiniert diagonalen Tusche-Schwung (oben links & unten rechts), offene Eckschlaufen (oben rechts & unten links), Wellenkrone oben, 5-Blatt-Fächer unten und grafische 3-Blatt-Irisblüten.",
@@ -309,9 +320,9 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
   },
   {
     id: "offene_kranz_synthese",
-    number: "2",
+    number: "3",
     name: "Offene Kranz-Synthese",
-    badge: 'variant="crown" · Nach unten offen',
+    badge: 'variant="canopy" · Nach unten offen',
     tagline: "Obere Schleifen-Rosetten, Muschelkrone & offene Peitschen-Füße",
     inspiration:
       "Vereint geschwungene obere Schleifen-Ecken, Blüten-Rosetten und Muschelkrone mit nach außen ausschwingenden offenen Füßen und weich nach unten ausfadendem Hintergrund.",
@@ -319,26 +330,15 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
       "Große Cards tragen oben Schleifen-Rosetten & Muschelkrone und öffnen sich unten mit nach außen geschwungenen Peitschen-Füßen; kleine Kacheln & Buttons behalten die oberen Blüten-Ecken und offenen Füße unten.",
   },
   {
-    id: "synthese",
-    number: "3",
-    name: "Jugend-Synthese",
-    badge: 'variant="synthesis" (jugend) · Symmetrisch · Geschlossen',
-    tagline: "Offene Eckschlaufen, Innen-Voluten, Wellenkrone & 5-Blatt-Fächer",
-    inspiration:
-      "Symmetrischer Jugendstil-Rahmen mit offenen Eckschlaufen, feinen Innen-Voluten, Wellenkrone mit Tropfenknospe oben und einem 5-Blatt-Fächer unten.",
-    responsiveNotes:
-      "Große Cards zeigen Krone oben & Fächer unten; kleine Kacheln und Buttons reduzieren sich sauber auf die geschwungenen Hybrid-Ecken.",
-  },
-  {
     id: "iris",
     number: "4",
     name: "Iris-Säulen",
     badge: 'variant="iris" · Nach oben offen',
-    tagline: "Zwei Blumen-Stängel ohne Oberkante & geflochtener Wurzelbogen",
+    tagline: "Zwei Blumen-Stängel ohne Oberkante & mehrstufige Knospen",
     inspiration:
-      "Oben völlig offen mit sanft nach oben ausfadendem Hintergrund, seitlich blühende Iris-Säulen und unten ein verflochtener Wurzelbogen.",
+      "Oben völlig offen mit sanft nach oben ausfadendem Hintergrund, seitlich blühende Iris-Säulen mit abwechselnden Knospen und sauber durchgehender Bodenlinie.",
     responsiveNotes:
-      "Große Cards zeigen hohe Stängel mit Seitenblättern & doppeltem Wurzelbogen; kleine Kacheln und Buttons werden zu luftigen nach oben offenen botanischen Klammern.",
+      "Große Cards zeigen hohe Stängel mit gestaffelten Seitenknospen; kleine Kacheln und Buttons werden zu luftigen nach oben offenen botanischen Klammern.",
   },
   {
     id: "libelle",
