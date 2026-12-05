@@ -4,11 +4,151 @@
   "homepage": "https://github.com/mauricewipf/jugend-ui",
   "items": [
     {
+      "name": "jugend-frame",
+      "type": "registry:ui",
+      "title": "Jugend Frame Engine",
+      "description": "Procedural Art Nouveau inline-SVG frame engine, shared ResizeObserver, JugendTheme wrapper, and 4 Light/Dark CSS token themes.",
+      "files": [
+        {
+          "path": "components/ui/jugend-frame.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/jugend-theme.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/jugend-frame/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/jugend-frame/geometry.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/jugend-frame/index.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "css": {
+        ":root": {
+          "color-scheme": "light"
+        },
+        ".dark, [data-jugend-mode=\"dark\"]": {
+          "color-scheme": "dark"
+        },
+        "[data-jugend-mode=\"light\"]": {
+          "color-scheme": "light"
+        },
+        ":root, [data-jugend-theme=\"spring\"]": {
+          "--jugend-bg": "light-dark(#f7f2e7, #48574a)",
+          "--jugend-surface": "light-dark(#fffdf7, #556657)",
+          "--jugend-surface-hover": "light-dark(#f9f1e1, #607262)",
+          "--jugend-ink": "light-dark(#2b3f3b, #eae2b7)",
+          "--jugend-stroke-accent": "light-dark(#77a195, #93bea8)",
+          "--jugend-accent-fill": "light-dark(color-mix(in oklab, #e56c38 45%, transparent), color-mix(in oklab, #eb8254 28%, transparent))",
+          "--jugend-text": "light-dark(#22312e, #f7f3dc)",
+          "--jugend-muted": "light-dark(#4d5f59, #e4e2cc)",
+          "--jugend-pill-bg": "light-dark(#e6efea, #435245)",
+          "--jugend-pill-text": "light-dark(#253d37, #efe7bf)",
+          "--jugend-stem": "light-dark(#739e92, #88b69f)",
+          "--jugend-leaf": "light-dark(#a3c4b8, #6e9883)",
+          "--jugend-petal-primary": "light-dark(#e56c38, #ea8152)",
+          "--jugend-petal-secondary": "light-dark(#f6d3aa, #f7dfb6)",
+          "--jugend-center": "light-dark(#e4ac3e, #f0c55a)",
+          "--jugend-emphasized-bg": "light-dark(#e6efea, #435245)",
+          "--jugend-emphasized-hover": "light-dark(#d8e6df, #4e5f50)",
+          "--jugend-destructive": "light-dark(#b93829, #f07b6b)"
+        },
+        "[data-jugend-theme=\"summer\"]": {
+          "--jugend-bg": "light-dark(#f3ede0, #251e16)",
+          "--jugend-surface": "light-dark(#fcf8ee, #31281e)",
+          "--jugend-surface-hover": "light-dark(#f5ecd9, #3b3024)",
+          "--jugend-ink": "light-dark(#3c342a, #ebd5a0)",
+          "--jugend-stroke-accent": "light-dark(#7c8d6a, #8fa072)",
+          "--jugend-accent-fill": "light-dark(color-mix(in oklab, #d4733d 45%, transparent), color-mix(in oklab, #e2834a 28%, transparent))",
+          "--jugend-text": "light-dark(#29231b, #f6ebd4)",
+          "--jugend-muted": "light-dark(#5c5041, #cbbba0)",
+          "--jugend-pill-bg": "light-dark(#ebe4d3, #2a2219)",
+          "--jugend-pill-text": "light-dark(#3b3328, #eedab0)",
+          "--jugend-stem": "light-dark(#7e916b, #8fa072)",
+          "--jugend-leaf": "light-dark(#aec099, #6e7f56)",
+          "--jugend-petal-primary": "light-dark(#d9743f, #e2834a)",
+          "--jugend-petal-secondary": "light-dark(#f3dab0, #f3d396)",
+          "--jugend-center": "light-dark(#e4b144, #f2c44f)",
+          "--jugend-emphasized-bg": "light-dark(#ebe4d3, #3c3124)",
+          "--jugend-emphasized-hover": "light-dark(#e1d8c2, #473a2b)",
+          "--jugend-destructive": "light-dark(#b93829, #f07b6b)"
+        },
+        "[data-jugend-theme=\"autumn\"]": {
+          "--jugend-bg": "light-dark(#fdfbf7, #4b2b2a)",
+          "--jugend-surface": "light-dark(#fcf4e3, #593533)",
+          "--jugend-surface-hover": "light-dark(#f7e9cc, #653d3a)",
+          "--jugend-ink": "light-dark(#6a4a1e, #eed9a8)",
+          "--jugend-stroke-accent": "light-dark(#c29236, #b88b6b)",
+          "--jugend-accent-fill": "light-dark(color-mix(in oklab, #e2b859 45%, transparent), color-mix(in oklab, #e78c5e 28%, transparent))",
+          "--jugend-text": "light-dark(#2c1e0f, #f8edd9)",
+          "--jugend-muted": "light-dark(#644c2d, #e0cbb4)",
+          "--jugend-pill-bg": "light-dark(#f3e3c3, #422524)",
+          "--jugend-pill-text": "light-dark(#4e3616, #f2dfba)",
+          "--jugend-stem": "light-dark(#8b7e4f, #8ca692)",
+          "--jugend-leaf": "light-dark(#b7a974, #708a76)",
+          "--jugend-petal-primary": "light-dark(#cf6a37, #e78c5e)",
+          "--jugend-petal-secondary": "light-dark(#f2d79c, #f6dfb2)",
+          "--jugend-center": "light-dark(#d99a2e, #f2c864)",
+          "--jugend-emphasized-bg": "light-dark(#f3e3c3, #422524)",
+          "--jugend-emphasized-hover": "light-dark(#ead5ad, #502e2d)",
+          "--jugend-destructive": "light-dark(#b93829, #f58677)"
+        },
+        "[data-jugend-theme=\"winter\"]": {
+          "--jugend-bg": "light-dark(#f8fbfd, #1e383f)",
+          "--jugend-surface": "light-dark(#eff7fc, #26454e)",
+          "--jugend-surface-hover": "light-dark(#e1f0f9, #2f535d)",
+          "--jugend-ink": "light-dark(#295477, #e7d7a5)",
+          "--jugend-stroke-accent": "light-dark(#5f96bd, #5da59e)",
+          "--jugend-accent-fill": "light-dark(color-mix(in oklab, #89badb 45%, transparent), color-mix(in oklab, #e58756 28%, transparent))",
+          "--jugend-text": "light-dark(#13273b, #f4eedb)",
+          "--jugend-muted": "light-dark(#405d75, #c7dbd9)",
+          "--jugend-pill-bg": "light-dark(#dcecf7, #1a3138)",
+          "--jugend-pill-text": "light-dark(#1c3d5a, #ebdcae)",
+          "--jugend-stem": "light-dark(#5c8fb5, #569d96)",
+          "--jugend-leaf": "light-dark(#9ec2dd, #3e7c78)",
+          "--jugend-petal-primary": "light-dark(#d97c6c, #e58756)",
+          "--jugend-petal-secondary": "light-dark(#ebf4fb, #f6e2b4)",
+          "--jugend-center": "light-dark(#e5ba5a, #f0c352)",
+          "--jugend-emphasized-bg": "light-dark(#dcecf7, #1a3138)",
+          "--jugend-emphasized-hover": "light-dark(#cce2f2, #234049)",
+          "--jugend-destructive": "light-dark(#b93829, #f07b6b)"
+        },
+        ":root, [data-jugend-theme]": {
+          "--background": "var(--jugend-bg)",
+          "--foreground": "var(--jugend-text)",
+          "--card": "var(--jugend-surface)",
+          "--card-foreground": "var(--jugend-text)",
+          "--popover": "var(--jugend-surface)",
+          "--popover-foreground": "var(--jugend-text)",
+          "--primary": "var(--jugend-ink)",
+          "--primary-foreground": "var(--jugend-surface)",
+          "--secondary": "var(--jugend-pill-bg)",
+          "--secondary-foreground": "var(--jugend-pill-text)",
+          "--muted": "var(--jugend-pill-bg)",
+          "--muted-foreground": "var(--jugend-muted)",
+          "--accent": "var(--jugend-pill-bg)",
+          "--accent-foreground": "var(--jugend-pill-text)",
+          "--destructive": "var(--jugend-destructive)",
+          "--border": "color-mix(in oklab, var(--jugend-ink) 24%, transparent)",
+          "--input": "color-mix(in oklab, var(--jugend-ink) 28%, transparent)",
+          "--ring": "var(--jugend-stroke-accent)"
+        }
+      }
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Art Nouveau & Vienna Secession button with 4 decorative SVG border-image frame styles across 4 seasons.",
+      "description": "Art Nouveau button with 5 procedural inline-SVG organic frame styles (jugend default, whiplash, canopy, iris, dragonfly) and emphasized state.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/button.tsx",
@@ -20,11 +160,20 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Art Nouveau, Salon Passe-Partout & Vienna Secession card with responsive SVG border-image frames.",
+      "description": "Art Nouveau card with 5 procedural inline-SVG organic frame styles plus themeable butterfly teaser poster card.",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/card.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/jugend-teaser.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/jugend-frame/teaser-paths.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -32,8 +181,9 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Art Nouveau cartouche, Secession lozenge & gilded ribbon badge variants.",
+      "description": "Art Nouveau inline-SVG framed badge with optional emphasized styling.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/badge.tsx",
@@ -45,7 +195,8 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Art Nouveau portrait & compact bar skeleton placeholders with decorative SVG frames.",
+      "description": "Art Nouveau framed skeleton placeholders (jugend & jugend-compact).",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/skeleton.tsx",
@@ -57,8 +208,9 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Art Nouveau frieze, slice-safe finial rule & centered fleuron dividers.",
+      "description": "Art Nouveau inline-SVG organic finial rule and centered fleuron medallion dividers.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/separator.tsx",
@@ -67,10 +219,11 @@
       ]
     },
     {
-      "name": "heading-jugend",
+      "name": "heading",
       "type": "registry:ui",
-      "title": "Heading (Jugend)",
-      "description": "Jugendstil display heading using the Ambrosia OFL font with optional flourish and cartouche plaque.",
+      "title": "Heading",
+      "description": "Jugendstil display heading using the Ambrosia OFL font with optional flourish ornament and framed plaque.",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/heading-jugend.tsx",
@@ -100,8 +253,9 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Botanical arch register, Salon cartouche tray & Vienna Secession tabs.",
+      "description": "Art Nouveau tabs with framed active trigger and procedural framed content panel.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/tabs.tsx",
@@ -113,8 +267,9 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Botanical folio plates, Salon passe-partout stack & Vienna Secession cabinet accordion.",
+      "description": "Art Nouveau accordion enclosed in a unified outer procedural frame with botanical dividers.",
       "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/accordion.tsx",
@@ -126,8 +281,9 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Botanical vine trail, gilded ribbon wayfinder & Vienna Secession header bar breadcrumbs.",
+      "description": "Art Nouveau framed breadcrumb bar with organic stem-and-bud separators.",
       "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/breadcrumb.tsx",
@@ -139,8 +295,9 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Botanical folio medallions, Salon scroll tray & Vienna Secession Quadratstil pagination.",
+      "description": "Art Nouveau pagination with emphasized procedural frame on the active page.",
       "dependencies": ["lucide-react"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/pagination.tsx",
@@ -152,7 +309,8 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Botanical broadside, Salon notice & Vienna Secession inline alert callouts.",
+      "description": "Art Nouveau framed alert callout with default and destructive tones.",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/alert.tsx",
@@ -164,9 +322,9 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Whiplash botanical decree & Vienna Secession confirmation dialogs.",
+      "description": "Art Nouveau framed confirmation alert dialog.",
       "dependencies": ["radix-ui"],
-      "registryDependencies": ["button"],
+      "registryDependencies": ["jugend-frame", "button"],
       "files": [
         {
           "path": "components/ui/alert-dialog.tsx",
@@ -178,8 +336,9 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Botanical grand folio, Salon lunette dossier & Vienna Secession modals.",
+      "description": "Art Nouveau framed modal dialog.",
       "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/dialog.tsx",
@@ -191,8 +350,9 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Botanical folding door, Salon wing & Vienna Secession slide-over drawer panels.",
+      "description": "Art Nouveau framed slide-over drawer sheet.",
       "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/sheet.tsx",
@@ -204,8 +364,9 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Botanical parchment & Vienna Secession cabinet contextual menus.",
+      "description": "Art Nouveau framed contextual dropdown menu.",
       "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/dropdown-menu.tsx",
@@ -217,8 +378,9 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Botanical vignette, Salon vitrine & Vienna Secession floating popovers.",
+      "description": "Art Nouveau framed floating popover.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/popover.tsx",
@@ -230,8 +392,9 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Botanical cartouche, Salon brass tag & Vienna Secession octagonal specimen tooltips.",
+      "description": "Art Nouveau framed inline-SVG tooltip.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/tooltip.tsx",
@@ -243,8 +406,9 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Mucha zodiac halo, Salon cameo bezel & Vienna Secession octagonal portrait medallions.",
+      "description": "Art Nouveau circular botanical halo medallion avatar.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/avatar.tsx",
@@ -256,8 +420,9 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Botanical brass gauge, Salon calibrated enamel & Vienna Secession progress meters.",
+      "description": "Art Nouveau procedural inline-SVG gauge progress bar.",
       "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/progress.tsx",
@@ -269,7 +434,8 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Botanical atelier catalogue, Salon striped ledger & Vienna Secession responsive tables.",
+      "description": "Art Nouveau framed responsive table with horizontal scroll container.",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/table.tsx",
@@ -281,7 +447,8 @@
       "name": "blockquote",
       "type": "registry:ui",
       "title": "Blockquote",
-      "description": "Botanical epigraph scroll, Salon literary plaque & Vienna Secession manifesto blockquotes.",
+      "description": "Art Nouveau framed blockquote with organic quote ornament.",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/blockquote.tsx",
@@ -293,7 +460,8 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "Botanical arch alcove, Salon passe-partout niche & Vienna Secession empty states.",
+      "description": "Art Nouveau framed empty state container.",
+      "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/empty.tsx",
