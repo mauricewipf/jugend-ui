@@ -18,7 +18,6 @@ export type PaletteId =
   | "koralle"
   | "salbei_multi"
   | "tuerkis"
-  | "sage"
   | "terrakotta"
   | "pfau"
   | "pergament"
@@ -51,7 +50,7 @@ export interface DraftPalette {
   id: PaletteId
   label: string
   subtitle: string
-  group: "multi" | "poster" | "season"
+  group: "draft" | "season"
   isDark?: boolean
   pageBg: string
   surface: string
@@ -76,7 +75,7 @@ export const DRAFT_PALETTES: Record<PaletteId, DraftPalette> = {
     id: "koralle",
     label: "Mucha Koralle",
     subtitle: "Farben Bild 1 · Creme, Salbei & Koralle",
-    group: "multi",
+    group: "draft",
     pageBg: "#F7F2E7",
     surface: "#FFFDF7",
     surfaceHover: "#F9F1E1",
@@ -97,7 +96,7 @@ export const DRAFT_PALETTES: Record<PaletteId, DraftPalette> = {
     id: "salbei_multi",
     label: "Salbei · Bunt",
     subtitle: "Poster Salbei + Koralle & Creme",
-    group: "multi",
+    group: "draft",
     isDark: true,
     pageBg: "#48574A",
     surface: "#556657",
@@ -119,7 +118,7 @@ export const DRAFT_PALETTES: Record<PaletteId, DraftPalette> = {
     id: "tuerkis",
     label: "Anemone Türkis",
     subtitle: "Farben Bild 5 · Türkis, Weiß & Gold",
-    group: "multi",
+    group: "draft",
     pageBg: "#F9F6EE",
     surface: "#FFFDF9",
     surfaceHover: "#F2F7F5",
@@ -136,33 +135,11 @@ export const DRAFT_PALETTES: Record<PaletteId, DraftPalette> = {
     petalSecondary: "#E9F3EF",
     center: "#EAB336",
   },
-  sage: {
-    id: "sage",
-    label: "Poster Salbei",
-    subtitle: "Favorit · Salbei & Creme",
-    group: "poster",
-    isDark: true,
-    pageBg: "#49584B",
-    surface: "#566758",
-    surfaceHover: "#617363",
-    stroke: "#EAE2B7",
-    strokeAccent: "#D6CC96",
-    accentFill: "#EAE2B7",
-    text: "#F7F3DC",
-    mutedText: "#D5D4BE",
-    pillBg: "#455347",
-    pillText: "#ECE4BC",
-    stem: "#9BB89F",
-    leaf: "#7D9B82",
-    petalPrimary: "#EAE2B7",
-    petalSecondary: "#D9CE98",
-    center: "#F2D379",
-  },
   terrakotta: {
     id: "terrakotta",
     label: "Mucha Bordeaux",
     subtitle: "Weinrot & Champagnergold",
-    group: "poster",
+    group: "draft",
     isDark: true,
     pageBg: "#4B2B2A",
     surface: "#593533",
@@ -184,7 +161,7 @@ export const DRAFT_PALETTES: Record<PaletteId, DraftPalette> = {
     id: "pfau",
     label: "Mitternacht Pfau",
     subtitle: "Tiefes Petrol & Messing",
-    group: "poster",
+    group: "draft",
     isDark: true,
     pageBg: "#1E383F",
     surface: "#26454E",
@@ -206,7 +183,7 @@ export const DRAFT_PALETTES: Record<PaletteId, DraftPalette> = {
     id: "pergament",
     label: "Atelier Pergament",
     subtitle: "Warmes Leinen & Olive-Bronze",
-    group: "poster",
+    group: "draft",
     pageBg: "#F3EDE0",
     surface: "#FAF6EC",
     surfaceHover: "#EFE6D4",

@@ -29,16 +29,12 @@ import {
   OrganicHeading,
 } from "./organic-frame"
 
-const FEATURED_PALETTES: PaletteId[] = [
+const PALETTE_IDS: PaletteId[] = [
   "koralle",
   "salbei_multi",
   "tuerkis",
-  "sage",
   "terrakotta",
   "pfau",
-]
-
-const CLASSIC_PALETTES: PaletteId[] = [
   "pergament",
   "spring",
   "autumn",
@@ -116,9 +112,9 @@ export default function DraftsPage() {
             </span>
           </div>
 
-          {/* Primary Multi-Color & Poster Palettes */}
+          {/* All Palettes */}
           <div className="flex flex-wrap items-center gap-1">
-            {FEATURED_PALETTES.map((id) => {
+            {PALETTE_IDS.map((id) => {
               const p = DRAFT_PALETTES[id]
               const active = id === paletteId
               return (
@@ -153,34 +149,6 @@ export default function DraftsPage() {
                 </button>
               )
             })}
-            <select
-              aria-label="Weitere Paletten"
-              value={
-                CLASSIC_PALETTES.includes(paletteId) ? paletteId : ""
-              }
-              onChange={(e) => {
-                if (e.target.value) {
-                  setPaletteId(e.target.value as PaletteId)
-                }
-              }}
-              style={{
-                backgroundColor: CLASSIC_PALETTES.includes(paletteId)
-                  ? palette.stroke
-                  : palette.surface,
-                color: CLASSIC_PALETTES.includes(paletteId)
-                  ? palette.pageBg
-                  : palette.mutedText,
-                borderColor: `${palette.stroke}40`,
-              }}
-              className="cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-medium outline-none"
-            >
-              <option value="">+ Mehr…</option>
-              {CLASSIC_PALETTES.map((id) => (
-                <option key={id} value={id}>
-                  {DRAFT_PALETTES[id].label}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
       </header>
