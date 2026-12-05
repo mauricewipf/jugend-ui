@@ -105,6 +105,8 @@ export interface JugendFrameOverlayProps {
   scale?: FrameScale
   emphasized?: boolean
   hovered?: boolean
+  /** Override automatic top/bottom crest visibility (false keeps the compact tile frame at any width) */
+  forceTopCrest?: boolean
   /** Optional explicit width/height if caller already measures the container */
   width?: number
   height?: number
@@ -129,6 +131,7 @@ export function JugendFrameOverlay({
   scale = "card",
   emphasized = false,
   hovered = false,
+  forceTopCrest,
   width: propWidth,
   height: propHeight,
   measured: propMeasured,
@@ -185,8 +188,9 @@ export function JugendFrameOverlay({
         width: Math.max(24, width),
         height: Math.max(20, height),
         scale,
+        forceTopCrest,
       }),
-    [frameStyle, width, height, scale]
+    [frameStyle, width, height, scale, forceTopCrest]
   )
 
   const fillColor = emphasized

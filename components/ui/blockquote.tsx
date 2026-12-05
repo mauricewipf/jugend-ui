@@ -63,7 +63,11 @@ function Blockquote({
       {...props}
     >
       {isOrganic && (
-        <JugendFrameOverlay frameStyle={resolved} scale="tile" />
+        <JugendFrameOverlay
+          frameStyle={resolved}
+          scale="tile"
+          forceTopCrest={false}
+        />
       )}
       {isOrganic && <QuoteOrnament />}
       <div className={cn(isOrganic && "italic")}>{children}</div>
