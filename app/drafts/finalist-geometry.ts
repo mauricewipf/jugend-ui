@@ -294,12 +294,12 @@ export function buildAsymmetrischeSynthese(opts: FrameBuildOptions): FramePaths 
     pushIrisBloom(colorLayers, x0 + 6, y0 + 5, -135, 6.2, "petalPrimary", 0, 0)
   } else if (showTop) {
     // Hero 3-petal Iris rising gracefully from the top-left brush sweep!
-    pushIrisBloom(colorLayers, x0 + 8, y0 + 6, -125, 13.5, "petalPrimary", 1, 42)
+    pushIrisBloom(colorLayers, x0 + 8, y0 + 6, -125, 13.5, "petalPrimary", 0, 0)
     // Secondary smaller 3-petal Iris echoing softly from the bottom-right sweep!
-    pushIrisBloom(colorLayers, x1 - 8, y1 - 6, 55, 10.5, "petalSecondary", 1, 28)
+    pushIrisBloom(colorLayers, x1 - 8, y1 - 6, 55, 10.5, "petalSecondary", 0, 0)
   } else {
     // Small tile: one crisp 3-petal Iris at top-left
-    pushIrisBloom(colorLayers, x0 + 6, y0 + 5, -128, 8.8, "petalPrimary", 1, 20)
+    pushIrisBloom(colorLayers, x0 + 6, y0 + 5, -128, 8.8, "petalPrimary", 0, 0)
   }
 
   // Bottom 5-petal fan-palmette (Draft 03/06)
