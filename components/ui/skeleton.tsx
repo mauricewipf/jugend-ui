@@ -11,8 +11,6 @@ const skeletonVariants = cva("shrink-0", {
   variants: {
     variant: {
       jugend:
-        "relative isolate overflow-visible border-0 rounded-none bg-transparent min-h-20 p-5",
-      "jugend-compact":
         "relative isolate overflow-visible border-0 rounded-none bg-transparent min-h-8 p-2",
       default: "animate-pulse motion-reduce:animate-none rounded-md bg-muted",
     },
@@ -28,7 +26,7 @@ function Skeleton({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof skeletonVariants>) {
   const resolved = variant ?? "jugend"
-  const isJugend = resolved === "jugend" || resolved === "jugend-compact"
+  const isJugend = resolved === "jugend"
 
   return (
     <div
@@ -39,10 +37,7 @@ function Skeleton({
     >
       {isJugend && (
         <>
-          <JugendFrameOverlay
-            frameStyle="jugend"
-            scale={resolved === "jugend-compact" ? "badge" : "tile"}
-          />
+          <JugendFrameOverlay frameStyle="jugend" scale="badge" />
           <span
             aria-hidden="true"
             className="block size-full rounded-sm bg-[var(--jugend-pill-bg)] animate-pulse motion-reduce:animate-none"

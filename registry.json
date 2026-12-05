@@ -195,7 +195,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Art Nouveau framed skeleton placeholders (jugend & jugend-compact).",
+      "description": "Art Nouveau framed skeleton placeholder that adapts automatically to any width and height.",
       "registryDependencies": ["jugend-frame"],
       "files": [
         {
@@ -208,7 +208,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "Art Nouveau inline-SVG dividers: jugend (finial bud), whiplash (flourish diamond rule), and canopy / iris / dragonfly (fleuron medallion).",
+      "description": "Art Nouveau inline-SVG dividers: jugend (finial bud), canopy (fleuron medallion), iris (botanical stalk with blooms & buds), and dragonfly (straight rule with dragonfly jewel).",
       "dependencies": ["radix-ui"],
       "registryDependencies": ["jugend-frame"],
       "files": [

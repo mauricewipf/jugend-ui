@@ -4,17 +4,24 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 import * as React from "react"
 
+import { isJugendFrameStyle, type JugendFrameStyle } from "@/lib/jugend-frame"
 import { cn } from "@/lib/utils"
 
 import { JugendFrameOverlay } from "./jugend-frame"
+
+const organicBadgeBase =
+  "relative isolate h-auto min-h-7 max-w-full overflow-visible rounded-none border-0 bg-transparent px-4 py-1 text-[var(--jugend-text)] whitespace-normal text-center leading-snug"
 
 const badgeVariants = cva(
   "h-5 gap-1.5 rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg:not([data-jugend-svg])]:size-3 inline-flex items-center justify-center w-fit whitespace-nowrap shrink-0 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive overflow-hidden group/badge",
   {
     variants: {
       variant: {
-        jugend:
-          "relative isolate h-auto min-h-7 max-w-full overflow-visible rounded-none border-0 bg-transparent px-3.5 py-1 text-[var(--jugend-text)] whitespace-normal text-center leading-snug",
+        jugend: organicBadgeBase,
+        whiplash: organicBadgeBase,
+        canopy: organicBadgeBase,
+        iris: organicBadgeBase,
+        dragonfly: organicBadgeBase,
         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
@@ -28,14 +35,14 @@ const badgeVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "jugend",
+      variant: "whiplash",
     },
   }
 )
 
 function Badge({
   className,
-  variant = "jugend",
+  variant = "whiplash",
   emphasized = false,
   asChild = false,
   children,
@@ -45,8 +52,10 @@ function Badge({
     emphasized?: boolean
     asChild?: boolean
   }) {
-  const resolved = variant ?? "jugend"
-  const isJugend = resolved === "jugend"
+  const resolved = variant ?? "whiplash"
+  const frameStyle: JugendFrameStyle | null = isJugendFrameStyle(resolved)
+    ? resolved
+    : null
   const Comp = asChild ? Slot.Root : "span"
 
   return (
@@ -56,14 +65,14 @@ function Badge({
       data-emphasized={emphasized ? "true" : undefined}
       className={cn(
         badgeVariants({ variant: resolved }),
-        isJugend && emphasized && "font-semibold",
+        frameStyle && emphasized && "font-semibold",
         className
       )}
       {...props}
     >
-      {isJugend && (
+      {frameStyle && (
         <JugendFrameOverlay
-          frameStyle="jugend"
+          frameStyle={frameStyle}
           scale="badge"
           emphasized={emphasized}
         />

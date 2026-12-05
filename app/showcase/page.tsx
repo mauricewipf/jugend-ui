@@ -472,17 +472,21 @@ function ShowcaseInner() {
               </div>
               <div className="space-y-1.5">
                 <span className="text-xs text-[var(--jugend-muted)]">
-                  <code>variant=&quot;whiplash&quot;</code>
+                  <code>variant=&quot;canopy&quot;</code>
                 </span>
-                <Separator variant="whiplash" />
+                <Separator variant="canopy" />
               </div>
               <div className="space-y-1.5">
                 <span className="text-xs text-[var(--jugend-muted)]">
-                  <code>variant=&quot;canopy&quot;</code> ·{" "}
-                  <code>variant=&quot;iris&quot;</code> ·{" "}
+                  <code>variant=&quot;iris&quot;</code>
+                </span>
+                <Separator variant="iris" />
+              </div>
+              <div className="space-y-1.5">
+                <span className="text-xs text-[var(--jugend-muted)]">
                   <code>variant=&quot;dragonfly&quot;</code>
                 </span>
-                <Separator variant="canopy" />
+                <Separator variant="dragonfly" />
               </div>
             </div>
             <InstallSnippet name="separator" />
@@ -536,7 +540,7 @@ function ShowcaseInner() {
               Badge
             </Heading>
             <div className="flex flex-wrap items-center gap-3">
-              <Badge>Jugend Default</Badge>
+              <Badge>Whiplash Default</Badge>
               <Badge emphasized>
                 <LeafIcon />
                 Emphasized
@@ -568,17 +572,12 @@ function ShowcaseInner() {
               Skeleton
             </Heading>
             <div className="max-w-xl space-y-5">
-              <div className="space-y-1.5">
-                <span className="text-xs text-[var(--jugend-muted)]">
-                  <code>variant=&quot;jugend-compact&quot;</code>
-                </span>
-                <Skeleton variant="jugend-compact" className="h-8 w-2/3" />
-              </div>
-              <div className="space-y-1.5">
+              <div className="space-y-2.5">
                 <span className="text-xs text-[var(--jugend-muted)]">
                   <code>variant=&quot;jugend&quot;</code>
                 </span>
-                <Skeleton variant="jugend" className="h-24 w-full" />
+                <Skeleton className="h-8 w-2/3" />
+                <Skeleton className="h-24 w-full" />
               </div>
               <div className="space-y-1.5">
                 <span className="text-xs text-[var(--jugend-muted)]">

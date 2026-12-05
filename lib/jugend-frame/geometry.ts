@@ -42,7 +42,7 @@ function leafShape(
   dy: number,
   sz: number
 ): string {
-  return `M ${f(lx)} ${f(ly)} C ${f(lx + dx * sz * 0.7 - dy * sz * 0.35)} ${f(ly + dy * sz * 0.7 + dx * sz * 0.35)}, ${f(lx + dx * sz * 1.15 - dy * sz * 0.15)} ${f(ly + dy * sz * 1.15 + dx * sz * 0.15)}, ${f(lx + dx * sz * 1.25)} ${f(ly + dy * sz * 1.25)} C ${f(lx + dx * sz * 0.85 + dy * sz * 0.4)} ${f(ly + dy * sz * 0.85 - dx * sz * 0.4)}, ${f(lx + dx * sz * 0.3 + dy * sz * 0.35)} ${f(ly + dy * sz * 0.3 - dx * sz * 0.35)}, ${f(lx)} ${f(ly)} Z`
+  return `M ${f(lx)} ${f(ly)} C ${f(lx + dx * sz * 0.4 - dy * sz * 0.35)} ${f(ly + dy * sz * 0.4 + dx * sz * 0.35)}, ${f(lx + dx * sz * 0.9 - dy * sz * 0.25)} ${f(ly + dy * sz * 0.9 + dx * sz * 0.25)}, ${f(lx + dx * sz * 1.25)} ${f(ly + dy * sz * 1.25)} C ${f(lx + dx * sz * 0.9 + dy * sz * 0.25)} ${f(ly + dy * sz * 0.9 - dx * sz * 0.25)}, ${f(lx + dx * sz * 0.4 + dy * sz * 0.35)} ${f(ly + dy * sz * 0.4 - dx * sz * 0.35)}, ${f(lx)} ${f(ly)} Z`
 }
 
 /** Organic pointed leaf shape for Canopy rosettes & shell crest */
@@ -205,15 +205,15 @@ function pushBottomFan(
     strokeWidth: 1.35,
   })
   const specs: Array<[number, number, number, number, ColorToken]> = [
-    [-5, -0.92, -0.35, 11, accentToken],
-    [5, 0.92, -0.35, 11, accentToken],
-    [-2, -0.55, -0.85, 12, petalToken],
-    [2, 0.55, -0.85, 12, petalToken],
+    [-4.5, -0.88, -0.47, 10.5, accentToken],
+    [4.5, 0.88, -0.47, 10.5, accentToken],
+    [-2, -0.52, -0.85, 12, petalToken],
+    [2, 0.52, -0.85, 12, petalToken],
     [0, 0, -1, 13.5, petalToken],
   ]
   for (const [ox, dx, dy, sz, tok] of specs) {
     layers.push({
-      d: leafShape(cx + ox, by - 1, dx, dy, sz),
+      d: leafShape(cx + ox, by - 1.5, dx, dy, sz),
       fill: tok,
       fillOpacity: 0.48,
       stroke: "ink",
@@ -328,11 +328,11 @@ function buildJugend(opts: FrameBuildOptions): FramePaths {
   if (showBot) {
     const by = y1 + 1
     accentFills.push(
-      leafShape(cx, by - 1, 0, -1, 13),
-      leafShape(cx - 2, by - 1, -0.55, -0.85, 11.5),
-      leafShape(cx + 2, by - 1, 0.55, -0.85, 11.5),
-      leafShape(cx - 5, by - 1, -0.92, -0.35, 11),
-      leafShape(cx + 5, by - 1, 0.92, -0.35, 11)
+      leafShape(cx, by - 1.5, 0, -1, 13),
+      leafShape(cx - 2, by - 1.5, -0.52, -0.85, 11.5),
+      leafShape(cx + 2, by - 1.5, 0.52, -0.85, 11.5),
+      leafShape(cx - 4.5, by - 1.5, -0.88, -0.47, 10.5),
+      leafShape(cx + 4.5, by - 1.5, 0.88, -0.47, 10.5)
     )
     accentStrokes.push(
       `M ${f(cx - 46)} ${f(y1)} C ${f(cx - 26)} ${f(y1 - 9.5)}, ${f(cx - 13)} ${f(y1 + 5)}, ${f(cx)} ${f(y1 - 2)} C ${f(cx + 13)} ${f(y1 + 5)}, ${f(cx + 26)} ${f(y1 - 9.5)}, ${f(cx + 46)} ${f(y1)}`
