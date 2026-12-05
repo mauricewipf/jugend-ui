@@ -7,39 +7,28 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+import { JugendFrameOverlay } from "./jugend-frame"
+
 type DropdownMenuVariant = NonNullable<
   VariantProps<typeof dropdownMenuContentVariants>["variant"]
 >
 
 const DropdownMenuVariantContext =
-  React.createContext<DropdownMenuVariant>("default")
-
-const framedMenuBase =
-  "relative isolate border-0 bg-transparent ring-0 rounded-none [&>*]:relative [&>*]:z-10 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:border-solid before:[border-image-repeat:stretch] before:drop-shadow-xl"
+  React.createContext<DropdownMenuVariant>("jugend")
 
 const dropdownMenuContentVariants = cva(
-  "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 min-w-44 duration-100 z-50 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto data-[state=closed]:overflow-hidden group/dropdown-menu-content",
+  "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 min-w-44 duration-100 z-50 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) group/dropdown-menu-content",
   {
     variants: {
       variant: {
+        jugend:
+          "relative isolate min-w-56 overflow-visible border-0 bg-transparent text-[var(--jugend-text)] ring-0 rounded-none p-5 drop-shadow-xl [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
         default:
-          "ring-foreground/10 bg-popover text-popover-foreground rounded-lg p-1 shadow-md ring-1",
-
-        // Version 1: Botanical Parchment Menu (menu-frame-1.svg, 24px border for rich corner leaves)
-        autumn: `${framedMenuBase} min-w-64 text-[#2C1E0F] p-5 before:border-[24px] before:[border-image-slice:calc(28/140*100%)_calc(28/140*100%)_fill] before:[border-image-source:url('/autumn/menu-frame-1.svg')]`,
-        winter: `${framedMenuBase} min-w-64 text-[#14283D] p-5 before:border-[24px] before:[border-image-slice:calc(28/140*100%)_calc(28/140*100%)_fill] before:[border-image-source:url('/winter/menu-frame-1.svg')]`,
-        spring: `${framedMenuBase} min-w-64 text-[#1F3114] p-5 before:border-[24px] before:[border-image-slice:calc(28/140*100%)_calc(28/140*100%)_fill] before:[border-image-source:url('/spring/menu-frame-1.svg')]`,
-        summer: `${framedMenuBase} min-w-64 text-[#2E1E04] p-5 before:border-[24px] before:[border-image-slice:calc(28/140*100%)_calc(28/140*100%)_fill] before:[border-image-source:url('/summer/menu-frame-1.svg')]`,
-
-        // Version 2: Vienna Secession Cabinet Menu (menu-frame-2.svg)
-        "autumn-secession": `${framedMenuBase} min-w-64 text-[#2C1E0F] p-4 before:border-[18px] before:[border-image-slice:calc(24/140*100%)_calc(24/140*100%)_fill] before:[border-image-source:url('/autumn/menu-frame-2.svg')]`,
-        "winter-secession": `${framedMenuBase} min-w-64 text-[#14283D] p-4 before:border-[18px] before:[border-image-slice:calc(24/140*100%)_calc(24/140*100%)_fill] before:[border-image-source:url('/winter/menu-frame-2.svg')]`,
-        "spring-secession": `${framedMenuBase} min-w-64 text-[#1F3114] p-4 before:border-[18px] before:[border-image-slice:calc(24/140*100%)_calc(24/140*100%)_fill] before:[border-image-source:url('/spring/menu-frame-2.svg')]`,
-        "summer-secession": `${framedMenuBase} min-w-64 text-[#2E1E04] p-4 before:border-[18px] before:[border-image-slice:calc(24/140*100%)_calc(24/140*100%)_fill] before:[border-image-source:url('/summer/menu-frame-2.svg')]`,
+          "ring-foreground/10 bg-popover text-popover-foreground overflow-x-hidden overflow-y-auto rounded-lg p-1 shadow-md ring-1",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "jugend",
     },
   }
 )
@@ -73,12 +62,13 @@ function DropdownMenuContent({
   className,
   align = "start",
   sideOffset = 6,
-  variant = "default",
+  variant = "jugend",
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> &
   VariantProps<typeof dropdownMenuContentVariants>) {
-  const resolvedVariant = variant ?? "default"
-  const isJugend = resolvedVariant !== "default"
+  const resolvedVariant = variant ?? "jugend"
+  const isJugend = resolvedVariant === "jugend"
 
   return (
     <DropdownMenuVariantContext.Provider value={resolvedVariant}>
@@ -94,7 +84,10 @@ function DropdownMenuContent({
             className
           )}
           {...props}
-        />
+        >
+          {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="tile" />}
+          {children}
+        </DropdownMenuPrimitive.Content>
       </DropdownMenuPrimitive.Portal>
     </DropdownMenuVariantContext.Provider>
   )
@@ -118,7 +111,7 @@ function DropdownMenuItem({
   variant?: "default" | "destructive"
 }) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   return (
     <DropdownMenuPrimitive.Item
@@ -128,7 +121,7 @@ function DropdownMenuItem({
       className={cn(
         "gap-2.5 rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 group/dropdown-menu-item relative flex cursor-pointer items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 transition-colors",
         isJugend
-          ? "min-h-10 rounded-xs focus:bg-current/12 data-[variant=destructive]:text-[#8E2A1B] data-[variant=destructive]:focus:bg-[#8E2A1B]/12"
+          ? "min-h-9 rounded-xs focus:bg-[var(--jugend-pill-bg)] data-[variant=destructive]:text-[var(--jugend-destructive)] data-[variant=destructive]:focus:bg-[var(--jugend-destructive)]/12"
           : "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive not-data-[variant=destructive]:focus:**:text-accent-foreground",
         className
       )}
@@ -147,7 +140,7 @@ function DropdownMenuCheckboxItem({
   inset?: boolean
 }) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   return (
     <DropdownMenuPrimitive.CheckboxItem
@@ -156,7 +149,7 @@ function DropdownMenuCheckboxItem({
       className={cn(
         "gap-2.5 rounded-md py-1.5 pr-8 pl-2.5 text-sm whitespace-nowrap data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-pointer items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         isJugend
-          ? "min-h-10 rounded-xs focus:bg-current/12"
+          ? "min-h-9 rounded-xs focus:bg-[var(--jugend-pill-bg)]"
           : "focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground",
         className
       )}
@@ -196,7 +189,7 @@ function DropdownMenuRadioItem({
   inset?: boolean
 }) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   return (
     <DropdownMenuPrimitive.RadioItem
@@ -205,7 +198,7 @@ function DropdownMenuRadioItem({
       className={cn(
         "gap-2.5 rounded-md py-1.5 pr-8 pl-2.5 text-sm whitespace-nowrap data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-pointer items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         isJugend
-          ? "min-h-10 rounded-xs focus:bg-current/12"
+          ? "min-h-9 rounded-xs focus:bg-[var(--jugend-pill-bg)]"
           : "focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground",
         className
       )}
@@ -232,7 +225,7 @@ function DropdownMenuLabel({
   inset?: boolean
 }) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   return (
     <DropdownMenuPrimitive.Label
@@ -240,7 +233,7 @@ function DropdownMenuLabel({
       data-inset={inset}
       className={cn(
         "px-2.5 py-1.5 text-xs font-semibold data-inset:pl-7",
-        isJugend ? "text-current/75" : "text-muted-foreground",
+        isJugend ? "text-[var(--jugend-muted)]" : "text-muted-foreground",
         className
       )}
       {...props}
@@ -253,7 +246,7 @@ function DropdownMenuSeparator({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   if (isJugend) {
     return (
@@ -263,7 +256,10 @@ function DropdownMenuSeparator({
         {...props}
       >
         <span aria-hidden className="h-px flex-1 bg-current/25" />
-        <span aria-hidden className="size-1.5 rotate-45 bg-current/45" />
+        <span
+          aria-hidden
+          className="size-1.5 rotate-45 bg-[var(--jugend-petal-primary)]"
+        />
         <span aria-hidden className="h-px flex-1 bg-current/25" />
       </DropdownMenuPrimitive.Separator>
     )
@@ -283,7 +279,7 @@ function DropdownMenuShortcut({
   ...props
 }: React.ComponentProps<"span">) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   return (
     <span
@@ -291,7 +287,7 @@ function DropdownMenuShortcut({
       className={cn(
         "ml-auto pl-3 text-xs tracking-wide",
         isJugend
-          ? "text-current/75"
+          ? "text-[var(--jugend-muted)]"
           : "text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground",
         className
       )}
@@ -315,7 +311,7 @@ function DropdownMenuSubTrigger({
   inset?: boolean
 }) {
   const menuVariant = React.useContext(DropdownMenuVariantContext)
-  const isJugend = menuVariant !== "default"
+  const isJugend = menuVariant === "jugend"
 
   return (
     <DropdownMenuPrimitive.SubTrigger
@@ -324,7 +320,7 @@ function DropdownMenuSubTrigger({
       className={cn(
         "gap-2.5 rounded-md px-2.5 py-1.5 text-sm data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 flex cursor-pointer items-center outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
         isJugend
-          ? "min-h-10 rounded-xs focus:bg-current/12 data-open:bg-current/12"
+          ? "min-h-9 rounded-xs focus:bg-[var(--jugend-pill-bg)] data-open:bg-[var(--jugend-pill-bg)]"
           : "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground",
         className
       )}
@@ -339,11 +335,13 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   className,
   variant,
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent> &
   VariantProps<typeof dropdownMenuContentVariants>) {
   const parentVariant = React.useContext(DropdownMenuVariantContext)
   const resolvedVariant = variant ?? parentVariant
+  const isJugend = resolvedVariant === "jugend"
 
   return (
     <DropdownMenuPrimitive.SubContent
@@ -355,7 +353,10 @@ function DropdownMenuSubContent({
         className
       )}
       {...props}
-    />
+    >
+      {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="tile" />}
+      {children}
+    </DropdownMenuPrimitive.SubContent>
   )
 }
 

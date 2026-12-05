@@ -1,70 +1,60 @@
+"use client"
+
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
 import { cn } from "@/lib/utils"
 
-type TableVariant = NonNullable<VariantProps<typeof tableFrameVariants>["variant"]>
+import { JugendFrameOverlay } from "./jugend-frame"
 
-const TableVariantContext = React.createContext<TableVariant>("default")
+type TableVariant = NonNullable<
+  VariantProps<typeof tableFrameVariants>["variant"]
+>
 
-// Outer wrapper holds the SVG border-image frame; inner wrapper scrolls horizontally on mobile!
-const framedTableShell =
-  "relative isolate min-w-0 max-w-full p-4 sm:p-6 [&>*]:relative [&>*]:z-10 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:border-solid before:[border-image-repeat:stretch]"
+const TableVariantContext = React.createContext<TableVariant>("jugend")
 
 const tableFrameVariants = cva("relative w-full", {
   variants: {
     variant: {
+      jugend:
+        "isolate min-w-0 max-w-full overflow-visible px-6 py-7 sm:px-9 sm:py-9 text-[var(--jugend-text)] [&>*:not(svg)]:relative [&>*:not(svg)]:z-10",
       default: "overflow-x-auto",
-
-      // V1: Botanical Atelier Catalogue (tabs-panel-1.svg)
-      autumn: `${framedTableShell} text-[#2C1E0F] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/autumn/tabs-panel-1.svg')]`,
-      winter: `${framedTableShell} text-[#14283D] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/winter/tabs-panel-1.svg')]`,
-      spring: `${framedTableShell} text-[#1F3114] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/spring/tabs-panel-1.svg')]`,
-      summer: `${framedTableShell} text-[#2E1E04] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/summer/tabs-panel-1.svg')]`,
-
-      // V2: Salon Passe-Partout Ledger (tabs-panel-salon.svg)
-      "autumn-salon": `${framedTableShell} text-[#2C1E0F] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/autumn/tabs-panel-salon.svg')]`,
-      "winter-salon": `${framedTableShell} text-[#14283D] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/winter/tabs-panel-salon.svg')]`,
-      "spring-salon": `${framedTableShell} text-[#1F3114] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/spring/tabs-panel-salon.svg')]`,
-      "summer-salon": `${framedTableShell} text-[#2E1E04] before:border-[22px] sm:before:border-[28px] before:[border-image-slice:calc(32/140*100%)_calc(32/180*100%)_fill] before:[border-image-source:url('/summer/tabs-panel-salon.svg')]`,
-
-      // V3: Vienna Secession Quadratstil Grid (tabs-panel-secession.svg)
-      "autumn-secession": `${framedTableShell} text-[#2C1E0F] before:border-[20px] sm:before:border-[26px] before:[border-image-slice:calc(28/140*100%)_calc(28/180*100%)_fill] before:[border-image-source:url('/autumn/tabs-panel-secession.svg')]`,
-      "winter-secession": `${framedTableShell} text-[#14283D] before:border-[20px] sm:before:border-[26px] before:[border-image-slice:calc(28/140*100%)_calc(28/180*100%)_fill] before:[border-image-source:url('/winter/tabs-panel-secession.svg')]`,
-      "spring-secession": `${framedTableShell} text-[#1F3114] before:border-[20px] sm:before:border-[26px] before:[border-image-slice:calc(28/140*100%)_calc(28/180*100%)_fill] before:[border-image-source:url('/spring/tabs-panel-secession.svg')]`,
-      "summer-secession": `${framedTableShell} text-[#2E1E04] before:border-[20px] sm:before:border-[26px] before:[border-image-slice:calc(28/140*100%)_calc(28/180*100%)_fill] before:[border-image-source:url('/summer/tabs-panel-secession.svg')]`,
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: "jugend",
   },
 })
 
 function Table({
   className,
   containerClassName,
-  variant = "default",
+  variant = "jugend",
   ...props
 }: React.ComponentProps<"table"> &
   VariantProps<typeof tableFrameVariants> & {
     containerClassName?: string
   }) {
-  const resolved = variant ?? "default"
-  const isJugend = resolved !== "default"
+  const resolved = variant ?? "jugend"
+  const isJugend = resolved === "jugend"
 
   return (
     <TableVariantContext.Provider value={resolved}>
       <div
         data-slot="table-container"
         data-variant={resolved}
-        className={cn(tableFrameVariants({ variant: resolved }), containerClassName)}
+        className={cn(
+          tableFrameVariants({ variant: resolved }),
+          containerClassName
+        )}
       >
+        {isJugend && <JugendFrameOverlay frameStyle="jugend" scale="card" />}
         <div
           tabIndex={isJugend ? 0 : undefined}
           className={cn(
             isJugend &&
-              "w-full overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1 outline-none focus-visible:outline-2 focus-visible:outline-current/60"
+              "w-full overflow-x-auto overflow-y-hidden overscroll-x-contain pb-1 outline-none focus-visible:outline-2 focus-visible:outline-[var(--jugend-stroke-accent)]"
           )}
         >
           <table
@@ -80,14 +70,14 @@ function Table({
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   const variant = React.useContext(TableVariantContext)
-  const isJugend = variant !== "default"
+  const isJugend = variant === "jugend"
 
   return (
     <thead
       data-slot="table-header"
       className={cn(
         isJugend
-          ? "bg-current/[0.06] [&_tr]:border-b-2 [&_tr]:border-current/35"
+          ? "bg-[var(--jugend-pill-bg)]/55 [&_tr]:border-b-2 [&_tr]:border-[var(--jugend-ink)]/30"
           : "[&_tr]:border-b",
         className
       )}
@@ -97,17 +87,10 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
 }
 
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
-  const variant = React.useContext(TableVariantContext)
-  const isSalon = variant.endsWith("-salon")
-
   return (
     <tbody
       data-slot="table-tbody"
-      className={cn(
-        "[&_tr:last-child]:border-0",
-        isSalon && "[&_tr:nth-child(even)]:bg-current/[0.035]",
-        className
-      )}
+      className={cn("[&_tr:last-child]:border-0", className)}
       {...props}
     />
   )
@@ -115,14 +98,16 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
 
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   const variant = React.useContext(TableVariantContext)
-  const isJugend = variant !== "default"
+  const isJugend = variant === "jugend"
 
   return (
     <tfoot
       data-slot="table-footer"
       className={cn(
         "border-t font-medium [&>tr]:last:border-b-0",
-        isJugend ? "border-current/30 bg-current/[0.05]" : "bg-muted/50",
+        isJugend
+          ? "border-[var(--jugend-ink)]/25 bg-[var(--jugend-pill-bg)]/45"
+          : "bg-muted/50",
         className
       )}
       {...props}
@@ -132,9 +117,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   const variant = React.useContext(TableVariantContext)
-  const isJugend = variant !== "default"
-  const isSalon = variant.endsWith("-salon")
-  const isSecession = variant.endsWith("-secession")
+  const isJugend = variant === "jugend"
 
   return (
     <tr
@@ -142,9 +125,8 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
       className={cn(
         "border-b transition-colors",
         isJugend
-          ? "border-current/15 hover:bg-current/[0.05]"
+          ? "border-[var(--jugend-ink)]/15 hover:bg-[var(--jugend-pill-bg)]/40"
           : "hover:bg-muted/50 data-[state=selected]:bg-muted",
-        (isSalon || isSecession) && "divide-x divide-current/12",
         className
       )}
       {...props}
@@ -158,10 +140,7 @@ function TableHead({
   ...props
 }: React.ComponentProps<"th">) {
   const variant = React.useContext(TableVariantContext)
-  const isJugend = variant !== "default"
-  const isSecession = variant.endsWith("-secession")
-  const isBotanical =
-    isJugend && !isSecession && !variant.endsWith("-salon")
+  const isJugend = variant === "jugend"
 
   return (
     <th
@@ -170,22 +149,15 @@ function TableHead({
         "h-11 px-3.5 text-left align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         isJugend
           ? cn(
-              "font-semibold text-current",
-              isBotanical && cn(ambrosia.className, "text-lg font-normal tracking-wide")
+              ambrosia.className,
+              "text-lg font-normal tracking-wide text-[var(--jugend-text)]"
             )
           : "text-foreground font-medium",
         className
       )}
       {...props}
     >
-      {isSecession ? (
-        <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden className="size-1.5 bg-current opacity-70" />
-          {children}
-        </span>
-      ) : (
-        children
-      )}
+      {children}
     </th>
   )
 }
@@ -208,14 +180,14 @@ function TableCaption({
   ...props
 }: React.ComponentProps<"caption">) {
   const variant = React.useContext(TableVariantContext)
-  const isJugend = variant !== "default"
+  const isJugend = variant === "jugend"
 
   return (
     <caption
       data-slot="table-caption"
       className={cn(
-        "mt-3 text-xs",
-        isJugend ? "text-current/70" : "text-muted-foreground",
+        "mt-4 text-xs",
+        isJugend ? "text-[var(--jugend-muted)]" : "text-muted-foreground",
         className
       )}
       {...props}
@@ -233,4 +205,5 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  type TableVariant,
 }
