@@ -124,6 +124,9 @@ function FrameSvgOverlay({
     onMetaChange,
   ])
 
+  const rawId = React.useId()
+  const fadeGradientId = `frame-fade-${rawId.replace(/:/g, "")}`
+
   const isDarkPoster = Boolean(palette.isDark)
 
   const fillColor = emphasized
@@ -145,9 +148,26 @@ function FrameSvgOverlay({
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
     >
+      {paths.fadeDirection && (
+        <defs>
+          <linearGradient
+            id={fadeGradientId}
+            x1="0"
+            y1={paths.fadeDirection === "bottom" ? "0" : "1"}
+            x2="0"
+            y2={paths.fadeDirection === "bottom" ? "1" : "0"}
+          >
+            <stop offset="0%" stopColor={fillColor} stopOpacity={1} />
+            <stop offset="35%" stopColor={fillColor} stopOpacity={0.92} />
+            <stop offset="65%" stopColor={fillColor} stopOpacity={0.55} />
+            <stop offset="85%" stopColor={fillColor} stopOpacity={0.18} />
+            <stop offset="100%" stopColor={fillColor} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+      )}
       <path
         d={paths.fillPath}
-        fill={fillColor}
+        fill={paths.fadeDirection ? `url(#${fadeGradientId})` : fillColor}
         className="transition-[fill] duration-200"
       />
       {paths.accentFills.map((d, i) => (

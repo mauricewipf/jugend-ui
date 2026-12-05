@@ -1,4 +1,8 @@
-import type { FrameBuildOptions, FramePaths } from "./frame-geometry"
+import type {
+  ColoredSvgLayer,
+  FrameBuildOptions,
+  FramePaths,
+} from "./frame-geometry"
 
 const f = (n: number) => Number(n.toFixed(2))
 
@@ -66,24 +70,19 @@ export function buildSynthese(opts: FrameBuildOptions): FramePaths {
   const segs: string[] = []
   segs.push(`M ${f(x0 + c)} ${f(y0)}`)
 
-  // TOP EDGE with Draft 02 wave crest
-  if (showTop) {
-    const cw = Math.min(72, innerW * 0.22)
-    const ch = Math.min(17, cw * 0.24)
-    segs.push(`L ${f(cx - cw)} ${f(y0)}`)
-    segs.push(
-      `C ${f(cx - cw * 0.65)} ${f(y0)}, ${f(cx - cw * 0.48)} ${f(y0 - ch)}, ${f(cx - cw * 0.24)} ${f(y0 - ch * 0.72)}`
-    )
-    segs.push(
-      `C ${f(cx - cw * 0.1)} ${f(y0 - ch * 0.55)}, ${f(cx - cw * 0.08)} ${f(y0 - ch * 1.15)}, ${f(cx)} ${f(y0 - ch * 1.25)}`
-    )
-    segs.push(
-      `C ${f(cx + cw * 0.08)} ${f(y0 - ch * 1.15)}, ${f(cx + cw * 0.1)} ${f(y0 - ch * 0.55)}, ${f(cx + cw * 0.24)} ${f(y0 - ch * 0.72)}`
-    )
-    segs.push(
-      `C ${f(cx + cw * 0.48)} ${f(y0 - ch)}, ${f(cx + cw * 0.65)} ${f(y0)}, ${f(cx + cw)} ${f(y0)}`
-    )
-  }
+  // TOP EDGE with Draft 20 wave crest
+  const cw = Math.min(72, innerW * 0.22)
+  const ch = Math.min(17, cw * 0.24)
+  const topCrestSegs = showTop
+    ? [
+        `L ${f(cx - cw)} ${f(y0)}`,
+        `C ${f(cx - cw * 0.65)} ${f(y0)}, ${f(cx - cw * 0.48)} ${f(y0 - ch)}, ${f(cx - cw * 0.24)} ${f(y0 - ch * 0.72)}`,
+        `C ${f(cx - cw * 0.1)} ${f(y0 - ch * 0.55)}, ${f(cx - cw * 0.08)} ${f(y0 - ch * 1.15)}, ${f(cx)} ${f(y0 - ch * 1.25)}`,
+        `C ${f(cx + cw * 0.08)} ${f(y0 - ch * 1.15)}, ${f(cx + cw * 0.1)} ${f(y0 - ch * 0.55)}, ${f(cx + cw * 0.24)} ${f(y0 - ch * 0.72)}`,
+        `C ${f(cx + cw * 0.48)} ${f(y0 - ch)}, ${f(cx + cw * 0.65)} ${f(y0)}, ${f(cx + cw)} ${f(y0)}`,
+      ]
+    : []
+  segs.push(...topCrestSegs)
   segs.push(`L ${f(x1 - c)} ${f(y0)}`)
 
   // TOP-RIGHT open loop
@@ -160,17 +159,23 @@ export function buildSynthese(opts: FrameBuildOptions): FramePaths {
   }
 
   const accentFills: string[] = []
+  const colorLayers: ColoredSvgLayer[] = []
 
-  // Top crest inner ribbon + teardrop (Draft 02)
+  // Top crest inner ribbon + teardrop bud (exact Draft 20 ornament)
   if (showTop) {
-    const cw = Math.min(72, innerW * 0.22)
-    const ch = Math.min(17, cw * 0.24)
-    accentStrokes.push(
-      `M ${f(cx - cw * 0.52)} ${f(y0 + 3.5)} C ${f(cx - cw * 0.25)} ${f(y0 + 3.5)}, ${f(cx - cw * 0.16)} ${f(y0 - ch * 0.25)}, ${f(cx)} ${f(y0 - ch * 0.52)} C ${f(cx + cw * 0.16)} ${f(y0 - ch * 0.25)}, ${f(cx + cw * 0.25)} ${f(y0 + 3.5)}, ${f(cx + cw * 0.52)} ${f(y0 + 3.5)}`
-    )
-    accentFills.push(
-      `M ${f(cx)} ${f(y0 - ch * 0.96)} C ${f(cx + 3.4)} ${f(y0 - ch * 0.52)}, ${f(cx + 2.9)} ${f(y0 - ch * 0.16)}, ${f(cx)} ${f(y0 - ch * 0.1)} C ${f(cx - 2.9)} ${f(y0 - ch * 0.16)}, ${f(cx - 3.4)} ${f(y0 - ch * 0.52)}, ${f(cx)} ${f(y0 - ch * 0.96)} Z`
-    )
+    colorLayers.push({
+      d: `M ${f(cx - cw * 0.52)} ${f(y0 + 3.5)} C ${f(cx - cw * 0.25)} ${f(y0 + 3.5)}, ${f(cx - cw * 0.16)} ${f(y0 - ch * 0.25)}, ${f(cx)} ${f(y0 - ch * 0.52)} C ${f(cx + cw * 0.16)} ${f(y0 - ch * 0.25)}, ${f(cx + cw * 0.25)} ${f(y0 + 3.5)}, ${f(cx + cw * 0.52)} ${f(y0 + 3.5)}`,
+      fill: "none",
+      stroke: "stem",
+      strokeWidth: 1.25,
+    })
+    colorLayers.push({
+      d: `M ${f(cx)} ${f(y0 - ch * 0.96)} C ${f(cx + 3.5)} ${f(y0 - ch * 0.52)}, ${f(cx + 3)} ${f(y0 - ch * 0.16)}, ${f(cx)} ${f(y0 - ch * 0.1)} C ${f(cx - 3)} ${f(y0 - ch * 0.16)}, ${f(cx - 3.5)} ${f(y0 - ch * 0.52)}, ${f(cx)} ${f(y0 - ch * 0.96)} Z`,
+      fill: "petalPrimary",
+      fillOpacity: 0.6,
+      stroke: "ink",
+      strokeWidth: 1.05,
+    })
   }
 
   // Bottom 5-petal fan-palmette + sweeping tendrils (Draft 03)
@@ -187,7 +192,18 @@ export function buildSynthese(opts: FrameBuildOptions): FramePaths {
   }
 
   const br = scale === "button" ? 5 : 9
-  const fillPath = `M ${f(x0 + br)} ${f(y0)} L ${f(x1 - br)} ${f(y0)} Q ${f(x1)} ${f(y0)} ${f(x1)} ${f(y0 + br)} L ${f(x1)} ${f(y1 - br)} Q ${f(x1)} ${f(y1)} ${f(x1 - br)} ${f(y1)} L ${f(x0 + br)} ${f(y1)} Q ${f(x0)} ${f(y1)} ${f(x0)} ${f(y1 - br)} L ${f(x0)} ${f(y0 + br)} Q ${f(x0)} ${f(y0)} ${f(x0 + br)} ${f(y0)} Z`
+  const fillPath = [
+    `M ${f(x0 + br)} ${f(y0)}`,
+    ...topCrestSegs,
+    `L ${f(x1 - br)} ${f(y0)}`,
+    `Q ${f(x1)} ${f(y0)} ${f(x1)} ${f(y0 + br)}`,
+    `L ${f(x1)} ${f(y1 - br)}`,
+    `Q ${f(x1)} ${f(y1)} ${f(x1 - br)} ${f(y1)}`,
+    `L ${f(x0 + br)} ${f(y1)}`,
+    `Q ${f(x0)} ${f(y1)} ${f(x0)} ${f(y1 - br)}`,
+    `L ${f(x0)} ${f(y0 + br)}`,
+    `Q ${f(x0)} ${f(y0)} ${f(x0 + br)} ${f(y0)} Z`,
+  ].join(" ")
 
   return {
     fillPath,
@@ -195,246 +211,12 @@ export function buildSynthese(opts: FrameBuildOptions): FramePaths {
     accentStrokes,
     accentFills,
     solidFills: [],
+    colorLayers,
     strokeWidth: scale === "button" ? 1.6 : 1.95,
     accentStrokeWidth: scale === "button" ? 1.0 : 1.25,
     hasTopCrest: showTop,
     hasSideFlourish: false,
     hasBottomCrest: showBot,
-  }
-}
-
-/**
- * Draft 07: "Kathedrale" (Guimard Arched Portal & Stained-Glass Crown)
- * Radically different silhouette:
- * - Large cards: The ENTIRE top sweeps upward into a sculptural Art Nouveau cathedral / horseshoe arch
- *   with ribbed ironwork spandrels in the upper corners and a delicate apex trefoil/sunburst!
- * - Small tiles: Miniature arched gothic-organic window silhouette (no spandrel ribs or sunburst)
- * - Buttons: Softly vaulted arched pill-plaque with pointed-leaf side finials
- */
-export function buildKathedrale(opts: FrameBuildOptions): FramePaths {
-  const { width: w, height: h, scale } = opts
-  const { hasTopCrest, hasBottomCrest } = computeWildFlags(opts)
-
-  const m = scale === "button" ? 5 : 10
-  const x0 = m
-  const x1 = Math.max(x0 + 30, w - m)
-  const y0 = m
-  const y1 = Math.max(y0 + 22, h - m)
-  const cx = (x0 + x1) / 2
-  const innerW = x1 - x0
-  const innerH = y1 - y0
-
-  const showArch = hasTopCrest && innerW >= 240
-  const showBot = hasBottomCrest && innerW >= 260
-
-  if (scale === "button") {
-    // Elongated gothic-organic jewel arch button (pointed curved ends!)
-    const tip = Math.min(13, innerW * 0.14)
-    const cy = (y0 + y1) / 2
-    const outline = [
-      `M ${f(x0 + tip)} ${f(y0)}`,
-      `Q ${f(cx)} ${f(y0 - 3)} ${f(x1 - tip)} ${f(y0)}`,
-      `C ${f(x1 - tip * 0.35)} ${f(y0)}, ${f(x1)} ${f(cy - 6)}, ${f(x1 + 2)} ${f(cy)}`,
-      `C ${f(x1)} ${f(cy + 6)}, ${f(x1 - tip * 0.35)} ${f(y1)}, ${f(x1 - tip)} ${f(y1)}`,
-      `Q ${f(cx)} ${f(y1 + 3)} ${f(x0 + tip)} ${f(y1)}`,
-      `C ${f(x0 + tip * 0.35)} ${f(y1)}, ${f(x0)} ${f(cy + 6)}, ${f(x0 - 2)} ${f(cy)}`,
-      `C ${f(x0)} ${f(cy - 6)}, ${f(x0 + tip * 0.35)} ${f(y0)}, ${f(x0 + tip)} ${f(y0)} Z`,
-    ].join(" ")
-
-    const accentStrokes = [
-      `M ${f(x0 + tip + 3)} ${f(y0 + 3.5)} C ${f(x0 + 6)} ${f(y0 + 5)}, ${f(x0 + 6)} ${f(y1 - 5)}, ${f(x0 + tip + 3)} ${f(y1 - 3.5)}`,
-      `M ${f(x1 - tip - 3)} ${f(y0 + 3.5)} C ${f(x1 - 6)} ${f(y0 + 5)}, ${f(x1 - 6)} ${f(y1 - 5)}, ${f(x1 - tip - 3)} ${f(y1 - 3.5)}`,
-    ]
-
-    return {
-      fillPath: outline,
-      primaryStrokes: [outline],
-      accentStrokes,
-      accentFills: [],
-      solidFills: [],
-      strokeWidth: 1.65,
-      accentStrokeWidth: 1.0,
-      hasTopCrest: false,
-      hasSideFlourish: false,
-      hasBottomCrest: false,
-    }
-  }
-
-  // Card or Tile: Vaulted Cathedral / Guimard Portal!
-  const archDrop = showArch ? Math.min(48, innerH * 0.24) : Math.min(18, innerH * 0.16)
-  const archPeak = showArch ? y0 - 16 : y0 - 5
-  const shoulderY = y0 + archDrop
-  const br = 16
-
-  // Vaulted outer silhouette (pointed ogee / parabolic Art Nouveau arch!)
-  const archPath = [
-    `M ${f(x0)} ${f(shoulderY)}`,
-    // Left sweeping ogee arch up to apex
-    `C ${f(x0)} ${f(y0 + archDrop * 0.18)}, ${f(cx - innerW * 0.28)} ${f(y0 - 2)}, ${f(cx)} ${f(archPeak)}`,
-    // Right sweeping ogee arch down to right shoulder
-    `C ${f(cx + innerW * 0.28)} ${f(y0 - 2)}, ${f(x1)} ${f(y0 + archDrop * 0.18)}, ${f(x1)} ${f(shoulderY)}`,
-    `L ${f(x1)} ${f(y1 - br)}`,
-    `C ${f(x1)} ${f(y1 - 4)}, ${f(x1 - 4)} ${f(y1)}, ${f(x1 - br)} ${f(y1)}`,
-    `L ${f(x0 + br)} ${f(y1)}`,
-    `C ${f(x0 + 4)} ${f(y1)}, ${f(x0)} ${f(y1 - 4)}, ${f(x0)} ${f(y1 - br)}`,
-    `Z`,
-  ].join(" ")
-
-  const primaryStrokes: string[] = [archPath]
-  const accentStrokes: string[] = []
-  const accentFills: string[] = []
-
-  // Inner concentric arch echo
-  const inset = 6
-  accentStrokes.push(
-    `M ${f(x0 + inset)} ${f(shoulderY + 6)} C ${f(x0 + inset)} ${f(y0 + archDrop * 0.34)}, ${f(cx - innerW * 0.24)} ${f(y0 + 7)}, ${f(cx)} ${f(archPeak + 9)} C ${f(cx + innerW * 0.24)} ${f(y0 + 7)}, ${f(x1 - inset)} ${f(y0 + archDrop * 0.34)}, ${f(x1 - inset)} ${f(shoulderY + 6)}`
-  )
-
-  // Architectural spandrel ironwork (ONLY on large cards!)
-  if (showArch) {
-    // Outer rectangular corner spandrel brackets framing the curved arch (classic Guimard / Mucha portal!)
-    const spW = Math.min(86, innerW * 0.2)
-    primaryStrokes.push(
-      `M ${f(x0)} ${f(shoulderY)} L ${f(x0)} ${f(y0 + 6)} Q ${f(x0)} ${f(y0)} ${f(x0 + 6)} ${f(y0)} L ${f(x0 + spW)} ${f(y0)}`
-    )
-    primaryStrokes.push(
-      `M ${f(x1)} ${f(shoulderY)} L ${f(x1)} ${f(y0 + 6)} Q ${f(x1)} ${f(y0)} ${f(x1 - 6)} ${f(y0)} L ${f(x1 - spW)} ${f(y0)}`
-    )
-    // Flowing Guimard spandrel tendrils inside top-left & top-right spandrel triangles
-    accentStrokes.push(
-      `M ${f(x0 + 5)} ${f(y0 + 5)} C ${f(x0 + spW * 0.45)} ${f(y0 + 5)}, ${f(x0 + spW * 0.22)} ${f(y0 + archDrop * 0.55)}, ${f(x0 + 5)} ${f(y0 + archDrop * 0.72)}`
-    )
-    accentStrokes.push(
-      `M ${f(x1 - 5)} ${f(y0 + 5)} C ${f(x1 - spW * 0.45)} ${f(y0 + 5)}, ${f(x1 - spW * 0.22)} ${f(y0 + archDrop * 0.55)}, ${f(x1 - 5)} ${f(y0 + archDrop * 0.72)}`
-    )
-    // Radiant cathedral apex rosette / sunburst crown
-    const ry = archPeak - 3
-    accentFills.push(leafShape(cx, ry + 5, 0, -1, 10.5))
-    accentFills.push(leafShape(cx - 2, ry + 6, -0.78, -0.62, 8.5))
-    accentFills.push(leafShape(cx + 2, ry + 6, 0.78, -0.62, 8.5))
-    accentStrokes.push(
-      `M ${f(cx - 22)} ${f(archPeak + 4)} A 24 24 0 0 1 ${f(cx + 22)} ${f(archPeak + 4)}`
-    )
-  }
-
-  // Bottom Gothic-botanical trefoil foot
-  if (showBot) {
-    accentStrokes.push(
-      `M ${f(cx - 48)} ${f(y1 - 5)} C ${f(cx - 22)} ${f(y1 - 5)}, ${f(cx - 12)} ${f(y1 - 13)}, ${f(cx)} ${f(y1 - 13)} C ${f(cx + 12)} ${f(y1 - 13)}, ${f(cx + 22)} ${f(y1 - 5)}, ${f(cx + 48)} ${f(y1 - 5)}`
-    )
-    accentFills.push(leafShape(cx, y1 - 2, 0, -1, 8))
-  }
-
-  return {
-    fillPath: archPath,
-    primaryStrokes,
-    accentStrokes,
-    accentFills,
-    solidFills: [],
-    strokeWidth: 2.0,
-    accentStrokeWidth: 1.2,
-    hasTopCrest: showArch,
-    hasSideFlourish: false,
-    hasBottomCrest: showBot,
-  }
-}
-
-/**
- * Draft 08: "Seerose" (Bold Asymmetric Calligraphic Whiplash Ribbon)
- * Inspired by reference sheet Row 2 Col 1 & Row 1 Col 4:
- * - Genuinely ASYMMETRIC organic Art Nouveau poster frame!
- * - True thick-to-thin brush/nib ribbon sweeps (using solidFills!) wrapping top-left & bottom-right
- * - Large cards: Dramatic sweeping whiplash ribbon canopy across the top-left & lush counter-wave bottom-right
- * - Small tiles & buttons: Bold asymmetric calligraphic diagonal accents (lush TL & BR swell, razor-fine opposite!)
- */
-export function buildSeerose(opts: FrameBuildOptions): FramePaths {
-  const { width: w, height: h, scale } = opts
-  const { hasTopCrest, hasSideFlourish } = computeWildFlags(opts)
-
-  const m = scale === "button" ? 5 : 10
-  const x0 = m
-  const x1 = Math.max(x0 + 30, w - m)
-  const y0 = m
-  const y1 = Math.max(y0 + 22, h - m)
-  const innerW = x1 - x0
-  const innerH = y1 - y0
-
-  const showSweep = hasTopCrest && innerW >= 240
-  const showSide = hasSideFlourish && innerH >= 170
-
-  // Asymmetric organic contour: bigger dramatic curve TL & BR, crisper tucked curves TR & BL
-  const rBig = scale === "button" ? 13 : Math.min(34, innerH * 0.25)
-  const rSmall = scale === "button" ? 7 : Math.min(16, innerH * 0.14)
-
-  const contour = [
-    `M ${f(x0 + rBig)} ${f(y0)}`,
-    // Slightly buoyant asymmetric top wave
-    `C ${f(x0 + innerW * 0.38)} ${f(y0 - (showSweep ? 8 : 2))}, ${f(x1 - innerW * 0.25)} ${f(y0 + (showSweep ? 5 : 1))}, ${f(x1 - rSmall)} ${f(y0)}`,
-    `Q ${f(x1)} ${f(y0)} ${f(x1)} ${f(y0 + rSmall)}`,
-    `C ${f(x1 + (showSide ? 3 : 0))} ${f(y0 + innerH * 0.52)}, ${f(x1 - (showSide ? 4 : 0))} ${f(y1 - innerH * 0.28)}, ${f(x1)} ${f(y1 - rBig)}`,
-    `C ${f(x1)} ${f(y1 - rBig * 0.25)}, ${f(x1 - rBig * 0.25)} ${f(y1)}, ${f(x1 - rBig)} ${f(y1)}`,
-    `C ${f(x1 - innerW * 0.36)} ${f(y1 + (showSweep ? 7 : 2))}, ${f(x0 + innerW * 0.26)} ${f(y1 - (showSweep ? 4 : 1))}, ${f(x0 + rSmall)} ${f(y1)}`,
-    `Q ${f(x0)} ${f(y1)} ${f(x0)} ${f(y1 - rSmall)}`,
-    `C ${f(x0 - (showSide ? 4 : 0))} ${f(y1 - innerH * 0.5)}, ${f(x0 + (showSide ? 3 : 0))} ${f(y0 + innerH * 0.3)}, ${f(x0)} ${f(y0 + rBig)}`,
-    `C ${f(x0)} ${f(y0 + rBig * 0.25)}, ${f(x0 + rBig * 0.25)} ${f(y0)}, ${f(x0 + rBig)} ${f(y0)} Z`,
-  ].join(" ")
-
-  const solidFills: string[] = []
-  const accentStrokes: string[] = []
-
-  // Sculptural variable-width calligraphic ribbon on TOP-LEFT!
-  const sw = showSweep ? Math.min(140, innerW * 0.36) : Math.min(44, innerW * 0.26)
-  const sh = showSweep ? Math.min(72, innerH * 0.34) : Math.min(24, innerH * 0.55)
-  const thick = scale === "button" ? 4.2 : showSweep ? 8.5 : 5.5
-
-  // Top-left sweeping thick-to-thin ink whiplash ribbon (filled organic shape!)
-  solidFills.push(
-    [
-      `M ${f(x0 - 2)} ${f(y0 + sh)}`,
-      `C ${f(x0 - 3)} ${f(y0 + sh * 0.25)}, ${f(x0 + sw * 0.08)} ${f(y0 - 4)}, ${f(x0 + sw * 0.45)} ${f(y0 - 3)}`,
-      `C ${f(x0 + sw * 0.72)} ${f(y0 - 2)}, ${f(x0 + sw * 0.9)} ${f(y0 + 1)}, ${f(x0 + sw)} ${f(y0 - 1)}`,
-      // Taper back along inside edge to create dramatic calligraphy stroke width!
-      `C ${f(x0 + sw * 0.75)} ${f(y0 + 3)}, ${f(x0 + sw * 0.52)} ${f(y0 + thick * 0.9)}, ${f(x0 + sw * 0.26)} ${f(y0 + thick * 1.15)}`,
-      `C ${f(x0 + thick * 1.15)} ${f(y0 + thick * 1.35)}, ${f(x0 + thick * 0.85)} ${f(y0 + sh * 0.42)}, ${f(x0 + 1)} ${f(y0 + sh)} Z`,
-    ].join(" ")
-  )
-
-  // Bottom-right counter-balancing sweeping thick-to-thin whiplash ribbon!
-  solidFills.push(
-    [
-      `M ${f(x1 + 2)} ${f(y1 - sh * 0.9)}`,
-      `C ${f(x1 + 3)} ${f(y1 - sh * 0.22)}, ${f(x1 - sw * 0.08)} ${f(y1 + 4)}, ${f(x1 - sw * 0.45)} ${f(y1 + 3)}`,
-      `C ${f(x1 - sw * 0.72)} ${f(y1 + 2)}, ${f(x1 - sw * 0.9)} ${f(y1 - 1)}, ${f(x1 - sw)} ${f(y1 + 1)}`,
-      `C ${f(x1 - sw * 0.75)} ${f(y1 - 3)}, ${f(x1 - sw * 0.52)} ${f(y1 - thick * 0.9)}, ${f(x1 - sw * 0.26)} ${f(y1 - thick * 1.15)}`,
-      `C ${f(x1 - thick * 1.15)} ${f(y1 - thick * 1.35)}, ${f(x1 - thick * 0.85)} ${f(y1 - sh * 0.38)}, ${f(x1 - 1)} ${f(y1 - sh * 0.9)} Z`,
-    ].join(" ")
-  )
-
-  // Extra sculptural whiplash tendrils on large cards (flowing across top canopy!)
-  if (showSweep) {
-    accentStrokes.push(
-      `M ${f(x0 + sw * 0.14)} ${f(y0 + thick * 1.6)} C ${f(x0 + sw * 0.45)} ${f(y0 + 26)}, ${f(x0 + innerW * 0.55)} ${f(y0 - 16)}, ${f(x1 - 24)} ${f(y0 + 2)}`
-    )
-    accentStrokes.push(
-      `M ${f(x0 + 4)} ${f(y0 + sh * 0.55)} C ${f(x0 + 24)} ${f(y0 + 18)}, ${f(x0 + 44)} ${f(y0 + 26)}, ${f(x0 + sw * 0.78)} ${f(y0 + 4)}`
-    )
-    // Counter-tendril swooping gracefully along bottom-right
-    accentStrokes.push(
-      `M ${f(x1 - sw * 0.14)} ${f(y1 - thick * 1.5)} C ${f(x1 - sw * 0.45)} ${f(y1 - 22)}, ${f(x1 - innerW * 0.52)} ${f(y1 + 14)}, ${f(x0 + 26)} ${f(y1 - 2)}`
-    )
-  }
-
-  return {
-    fillPath: contour,
-    primaryStrokes: [contour],
-    accentStrokes,
-    accentFills: [],
-    solidFills,
-    strokeWidth: scale === "button" ? 1.35 : 1.7,
-    accentStrokeWidth: 1.45,
-    hasTopCrest: showSweep,
-    hasSideFlourish: showSide,
-    hasBottomCrest: showSweep,
   }
 }
 
@@ -463,17 +245,25 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
   const showFullStalks = hasTopCrest && innerW >= 240
   const showWaistLeaves = hasSideFlourish && innerH >= 165
 
-  // Soft parchment ground (fades gently at the open top!)
-  const br = scale === "button" ? 10 : 18
-  const fillPath = `M ${f(x0 + br)} ${f(y0 + 6)} L ${f(x1 - br)} ${f(y0 + 6)} Q ${f(x1)} ${f(y0 + 6)} ${f(x1)} ${f(y0 + br + 6)} L ${f(x1)} ${f(y1 - br)} Q ${f(x1)} ${f(y1)} ${f(x1 - br)} ${f(y1)} L ${f(x0 + br)} ${f(y1)} Q ${f(x0)} ${f(y1)} ${f(x0)} ${f(y1 - br)} L ${f(x0)} ${f(y0 + br + 6)} Q ${f(x0)} ${f(y0 + 6)} ${f(x0 + br)} ${f(y0 + 6)} Z`
+  // Soft ground aligned inside the side stems, fading cleanly upward to 100% transparency
+  const br = scale === "button" ? 10 : 14
+  const fillPath = `M ${f(x0 + 2)} ${f(y0 + 10)} L ${f(x1 - 2)} ${f(y0 + 10)} L ${f(x1 - 2)} ${f(y1 - br)} Q ${f(x1 - 2)} ${f(y1)} ${f(x1 - br - 2)} ${f(y1)} L ${f(x0 + br + 2)} ${f(y1)} Q ${f(x0 + 2)} ${f(y1)} ${f(x0 + 2)} ${f(y1 - br)} Z`
 
   const primaryStrokes: string[] = []
   const accentStrokes: string[] = []
   const accentFills: string[] = []
 
   if (scale === "button") {
-    // Open-top botanical cradle: curved left & right stems with tiny buds + graceful single bottom curve
+    // Open-top botanical cradle: curved left & right stems with tiny buds + upward transparency fade
     const stem = Math.min(12, innerW * 0.14)
+    const buttonFillPath = [
+      `M ${f(x0 + stem * 0.4)} ${f(y0 + 2)}`,
+      `L ${f(x1 - stem * 0.4)} ${f(y0 + 2)}`,
+      `C ${f(x1 + 2)} ${f(cy)}, ${f(x1 - 2)} ${f(y1)}, ${f(x1 - stem)} ${f(y1)}`,
+      `L ${f(x0 + stem)} ${f(y1)}`,
+      `C ${f(x0 + 2)} ${f(y1)}, ${f(x0 - 2)} ${f(cy)}, ${f(x0 + stem * 0.4)} ${f(y0 + 2)} Z`,
+    ].join(" ")
+
     primaryStrokes.push(
       `M ${f(x0 + stem * 0.4)} ${f(y0 + 4)} C ${f(x0 - 2)} ${f(cy)}, ${f(x0 + 2)} ${f(y1)}, ${f(x0 + stem)} ${f(y1)} L ${f(x1 - stem)} ${f(y1)} C ${f(x1 - 2)} ${f(y1)}, ${f(x1 + 2)} ${f(cy)}, ${f(x1 - stem * 0.4)} ${f(y0 + 4)}`
     )
@@ -486,7 +276,8 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
     accentFills.push(leafShape(x1 - stem * 0.35, y0 + 5, 0.3, -1, 6.5))
 
     return {
-      fillPath,
+      fillPath: buttonFillPath,
+      fadeDirection: "top",
       primaryStrokes,
       accentStrokes,
       accentFills,
@@ -552,6 +343,7 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
 
   return {
     fillPath,
+    fadeDirection: "top",
     primaryStrokes,
     accentStrokes,
     accentFills,
@@ -565,11 +357,14 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
 }
 
 /**
- * Draft 10: "Libelle" (René Lalique Dragonfly Wings & Jewel Filigree)
- * Wild Art Nouveau jewelry aesthetic:
- * - Large cards: Upper corners flare outward into translucent VEINED DRAGONFLY WINGS,
- *   top center bears an oval jewel cabochon with curled antennae, and bottom cradles in scalloped wing-tips!
- * - Small tiles & buttons: Sleek pointed dragonfly-wing endcaps (elongated jewel clasp silhouette!)
+ * Draft 10: "Libelle" (René Lalique Dragonfly Wings & Plique-à-jour Jewel Filigree)
+ * Art Nouveau jewelry aesthetic:
+ * - Large cards: Sculpted Lalique dragonfly centerpiece crowning a vaulted top jewel arch
+ *   (translucent plique-à-jour wings, faceted coral/gold thorax, delicate curled antennae &
+ *   tapered segmented abdomen), paired with elongated gossamer-veined corner wings and a
+ *   winged jewel tail-clasp at the bottom.
+ * - Small tiles: Sleek tapered jewel shield with miniature translucent veined corner wings.
+ * - Buttons: Undulating liquid-ink wave frame with playful curled side tips (from Draft 12).
  */
 export function buildLibelle(opts: FrameBuildOptions): FramePaths {
   const { width: w, height: h, scale } = opts
@@ -589,392 +384,342 @@ export function buildLibelle(opts: FrameBuildOptions): FramePaths {
   const showBot = hasBottomCrest && innerW >= 250
 
   if (scale === "button") {
-    // Sleek dragonfly-wing jewel clasp button
-    const wCap = Math.min(18, innerW * 0.16)
-    const outline = [
-      `M ${f(x0 + wCap)} ${f(y0 + 2)}`,
-      `Q ${f(cx)} ${f(y0 - 2)} ${f(x1 - wCap)} ${f(y0 + 2)}`,
-      `C ${f(x1 - wCap * 0.25)} ${f(y0 + 2)}, ${f(x1 + 3)} ${f(y0 + 5)}, ${f(x1 + 4)} ${f(cy)}`,
-      `C ${f(x1 + 3)} ${f(y1 - 5)}, ${f(x1 - wCap * 0.25)} ${f(y1 - 2)}, ${f(x1 - wCap)} ${f(y1 - 2)}`,
-      `Q ${f(cx)} ${f(y1 + 2)} ${f(x0 + wCap)} ${f(y1 - 2)}`,
-      `C ${f(x0 + wCap * 0.25)} ${f(y1 - 2)}, ${f(x0 - 3)} ${f(y1 - 5)}, ${f(x0 - 4)} ${f(cy)}`,
-      `C ${f(x0 - 3)} ${f(y0 + 5)}, ${f(x0 + wCap * 0.25)} ${f(y0 + 2)}, ${f(x0 + wCap)} ${f(y0 + 2)} Z`,
+    // Undulating liquid-ink wave button with playful curled side tips (exact Draft 12 button)
+    const ampX = 2.4
+    const ampY = 2.2
+    const r = 10
+    const mainContour = [
+      `M ${f(x0 + r)} ${f(y0)}`,
+      `C ${f(x0 + innerW * 0.25)} ${f(y0 - ampX * 1.4)}, ${f(cx - innerW * 0.12)} ${f(y0 + ampX * 1.2)}, ${f(cx)} ${f(y0 - ampX * 0.4)}`,
+      `C ${f(cx + innerW * 0.12)} ${f(y0 - ampX * 1.6)}, ${f(x1 - innerW * 0.25)} ${f(y0 + ampX * 1.3)}, ${f(x1 - r)} ${f(y0)}`,
+      `Q ${f(x1 + 2)} ${f(y0 - 1)} ${f(x1)} ${f(y0 + r)}`,
+      `C ${f(x1 + ampY * 1.3)} ${f(y0 + innerH * 0.34)}, ${f(x1 - ampY * 1.3)} ${f(y0 + innerH * 0.66)}, ${f(x1)} ${f(y1 - r)}`,
+      `Q ${f(x1 + 1)} ${f(y1 + 2)} ${f(x1 - r)} ${f(y1)}`,
+      `C ${f(x1 - innerW * 0.25)} ${f(y1 + ampX * 1.4)}, ${f(cx + innerW * 0.12)} ${f(y1 - ampX * 1.2)}, ${f(cx)} ${f(y1 + ampX * 0.4)}`,
+      `C ${f(cx - innerW * 0.12)} ${f(y1 + ampX * 1.6)}, ${f(x0 + innerW * 0.25)} ${f(y1 - ampX * 1.3)}, ${f(x0 + r)} ${f(y1)}`,
+      `Q ${f(x0 - 2)} ${f(y1 + 1)} ${f(x0)} ${f(y1 - r)}`,
+      `C ${f(x0 - ampY * 1.3)} ${f(y1 - innerH * 0.34)}, ${f(x0 + ampY * 1.3)} ${f(y1 - innerH * 0.66)}, ${f(x0)} ${f(y0 + r)}`,
+      `Q ${f(x0 - 1)} ${f(y0 - 2)} ${f(x0 + r)} ${f(y0)} Z`,
     ].join(" ")
 
-    // Delicate radial wing-vein lines strictly inside the pointed outer tips
-    const vein = Math.min(8, wCap * 0.48)
     const accentStrokes = [
-      `M ${f(x0 - 2)} ${f(cy)} L ${f(x0 + vein)} ${f(cy)}`,
-      `M ${f(x0)} ${f(cy)} L ${f(x0 + vein * 0.85)} ${f(y0 + 7)}`,
-      `M ${f(x0)} ${f(cy)} L ${f(x0 + vein * 0.85)} ${f(y1 - 7)}`,
-      `M ${f(x1 + 2)} ${f(cy)} L ${f(x1 - vein)} ${f(cy)}`,
-      `M ${f(x1)} ${f(cy)} L ${f(x1 - vein * 0.85)} ${f(y0 + 7)}`,
-      `M ${f(x1)} ${f(cy)} L ${f(x1 - vein * 0.85)} ${f(y1 - 7)}`,
+      `M ${f(x0 + 2)} ${f(cy)} C ${f(x0 - 5)} ${f(cy - 5)}, ${f(x0 - 5)} ${f(cy + 5)}, ${f(x0 + 3)} ${f(cy + 3)}`,
+      `M ${f(x1 - 2)} ${f(cy)} C ${f(x1 + 5)} ${f(cy + 5)}, ${f(x1 + 5)} ${f(cy - 5)}, ${f(x1 - 3)} ${f(cy - 3)}`,
     ]
 
     return {
-      fillPath: outline,
-      primaryStrokes: [outline],
+      fillPath: mainContour,
+      primaryStrokes: [mainContour],
       accentStrokes,
       accentFills: [],
       solidFills: [],
-      strokeWidth: 1.55,
-      accentStrokeWidth: 0.9,
+      strokeWidth: 1.6,
+      accentStrokeWidth: 1.15,
       hasTopCrest: false,
       hasSideFlourish: false,
       hasBottomCrest: false,
     }
   }
 
-  // Card or Tile contour: tapered organic jewel shield
-  const r = Math.min(28, innerH * 0.24)
-  const taper = showWings ? 6 : 2
-  const contour = [
-    `M ${f(x0 + r)} ${f(y0)}`,
+  // Card or Tile contour: tapered Art Nouveau jewel shield with gentle vaulted top arch
+  const r = Math.min(26, innerH * 0.24)
+  const taper = showWings ? 7 : 2.5
+  const cw = Math.min(76, innerW * 0.23)
+  const ch = 11
+
+  const contourSegs: string[] = [`M ${f(x0 + r)} ${f(y0)}`]
+  if (showWings) {
+    contourSegs.push(
+      `L ${f(cx - cw)} ${f(y0)}`,
+      `C ${f(cx - cw * 0.62)} ${f(y0)}, ${f(cx - cw * 0.36)} ${f(y0 - ch)}, ${f(cx)} ${f(y0 - ch)}`,
+      `C ${f(cx + cw * 0.36)} ${f(y0 - ch)}, ${f(cx + cw * 0.62)} ${f(y0)}, ${f(cx + cw)} ${f(y0)}`
+    )
+  }
+  contourSegs.push(
     `L ${f(x1 - r)} ${f(y0)}`,
-    `C ${f(x1 - r * 0.2)} ${f(y0)}, ${f(x1)} ${f(y0 + r * 0.25)}, ${f(x1)} ${f(y0 + r)}`,
+    `C ${f(x1 - r * 0.22)} ${f(y0)}, ${f(x1)} ${f(y0 + r * 0.26)}, ${f(x1)} ${f(y0 + r)}`,
     `L ${f(x1 - taper)} ${f(y1 - r)}`,
-    `C ${f(x1 - taper)} ${f(y1 - r * 0.25)}, ${f(x1 - r)} ${f(y1)}, ${f(x1 - r * 1.25)} ${f(y1)}`,
+    `C ${f(x1 - taper)} ${f(y1 - r * 0.26)}, ${f(x1 - r)} ${f(y1)}, ${f(x1 - r * 1.25)} ${f(y1)}`,
     `L ${f(x0 + r * 1.25)} ${f(y1)}`,
-    `C ${f(x0 + r)} ${f(y1)}, ${f(x0 + taper)} ${f(y1 - r * 0.25)}, ${f(x0 + taper)} ${f(y1 - r)}`,
+    `C ${f(x0 + r)} ${f(y1)}, ${f(x0 + taper)} ${f(y1 - r * 0.26)}, ${f(x0 + taper)} ${f(y1 - r)}`,
     `L ${f(x0)} ${f(y0 + r)}`,
-    `C ${f(x0)} ${f(y0 + r * 0.25)}, ${f(x0 + r * 0.2)} ${f(y0)}, ${f(x0 + r)} ${f(y0)} Z`,
-  ].join(" ")
+    `C ${f(x0)} ${f(y0 + r * 0.26)}, ${f(x0 + r * 0.22)} ${f(y0)}, ${f(x0 + r)} ${f(y0)} Z`
+  )
+  const contour = contourSegs.join(" ")
 
   const primaryStrokes: string[] = [contour]
-  const accentStrokes: string[] = []
-  const accentFills: string[] = []
+  const colorLayers: ColoredSvgLayer[] = []
 
-  // Sweeping translucent Dragonfly Wings at upper corners!
-  const drawWing = (wx: number, wy: number, dir: number, big: boolean) => {
-    const wl = big ? 44 : 20
-    const wh = big ? 30 : 14
-    // Upper translucent wing membrane
-    accentFills.push(
-      `M ${f(wx)} ${f(wy + 6)} C ${f(wx - dir * wl * 0.65)} ${f(wy - wh * 0.55)}, ${f(wx - dir * wl * 1.05)} ${f(wy - wh * 0.15)}, ${f(wx - dir * wl * 0.78)} ${f(wy + wh * 0.45)} C ${f(wx - dir * wl * 0.45)} ${f(wy + wh * 0.85)}, ${f(wx - dir * wl * 0.08)} ${f(wy + wh * 0.65)}, ${f(wx)} ${f(wy + 6)} Z`
-    )
-    // Radial gossamer wing veins!
-    accentStrokes.push(
-      `M ${f(wx)} ${f(wy + 6)} Q ${f(wx - dir * wl * 0.48)} ${f(wy - wh * 0.1)} ${f(wx - dir * wl * 0.82)} ${f(wy + wh * 0.05)}`
-    )
-    accentStrokes.push(
-      `M ${f(wx)} ${f(wy + 6)} Q ${f(wx - dir * wl * 0.42)} ${f(wy + wh * 0.25)} ${f(wx - dir * wl * 0.72)} ${f(wy + wh * 0.42)}`
-    )
+  // Delicate inner shoulder filigree hairline hugging the tapered shield corners
+  const innerInset = 4
+  const ir = Math.max(10, r - 4)
+  colorLayers.push({
+    d: `M ${f(x0 + ir + 12)} ${f(y0 + innerInset)} C ${f(x0 + ir * 0.45)} ${f(y0 + innerInset)}, ${f(x0 + innerInset)} ${f(y0 + ir * 0.45)}, ${f(x0 + innerInset)} ${f(y0 + ir + 16)}`,
+    fill: "none",
+    stroke: "stem",
+    strokeWidth: 1.0,
+    strokeOpacity: 0.65,
+  })
+  colorLayers.push({
+    d: `M ${f(x1 - ir - 12)} ${f(y0 + innerInset)} C ${f(x1 - ir * 0.45)} ${f(y0 + innerInset)}, ${f(x1 - innerInset)} ${f(y0 + ir * 0.45)}, ${f(x1 - innerInset)} ${f(y0 + ir + 16)}`,
+    fill: "none",
+    stroke: "stem",
+    strokeWidth: 1.0,
+    strokeOpacity: 0.65,
+  })
+
+  // Elongated plique-à-jour corner dragonfly wings (dir = +1 points left, dir = -1 points right)
+  const drawCornerWings = (wx: number, wy: number, dir: number, big: boolean) => {
+    const wl = big ? 36 : 17
+    const wh = big ? 24 : 11
+
+    // Slender elongated upper forewing sweeping upward-outward
+    colorLayers.push({
+      d: [
+        `M ${f(wx)} ${f(wy)}`,
+        `C ${f(wx - dir * wl * 0.35)} ${f(wy - wh * 0.62)}, ${f(wx - dir * wl * 0.92)} ${f(wy - wh * 0.96)}, ${f(wx - dir * wl)} ${f(wy - wh * 0.44)}`,
+        `C ${f(wx - dir * wl * 1.04)} ${f(wy - wh * 0.05)}, ${f(wx - dir * wl * 0.62)} ${f(wy + wh * 0.32)}, ${f(wx)} ${f(wy + 3.5)} Z`,
+      ].join(" "),
+      fill: "stem",
+      fillOpacity: 0.32,
+      stroke: "ink",
+      strokeWidth: big ? 1.25 : 1.0,
+    })
+
+    // Forewing gossamer longitudinal & cross veins
+    colorLayers.push({
+      d: `M ${f(wx)} ${f(wy + 1)} C ${f(wx - dir * wl * 0.38)} ${f(wy - wh * 0.36)}, ${f(wx - dir * wl * 0.74)} ${f(wy - wh * 0.56)}, ${f(wx - dir * wl * 0.95)} ${f(wy - wh * 0.38)}`,
+      fill: "none",
+      stroke: "ink",
+      strokeWidth: big ? 0.8 : 0.65,
+      strokeOpacity: 0.65,
+    })
+    colorLayers.push({
+      d: `M ${f(wx)} ${f(wy + 2.2)} C ${f(wx - dir * wl * 0.34)} ${f(wy - wh * 0.08)}, ${f(wx - dir * wl * 0.66)} ${f(wy - wh * 0.14)}, ${f(wx - dir * wl * 0.86)} ${f(wy - wh * 0.12)}`,
+      fill: "none",
+      stroke: "ink",
+      strokeWidth: big ? 0.65 : 0.55,
+      strokeOpacity: 0.5,
+    })
+
     if (big) {
-      // Secondary lower trailing wing fin
-      accentFills.push(
-        `M ${f(wx)} ${f(wy + 16)} C ${f(wx - dir * wl * 0.58)} ${f(wy + wh * 0.55)}, ${f(wx - dir * wl * 0.68)} ${f(wy + wh * 1.15)}, ${f(wx - dir * wl * 0.28)} ${f(wy + wh * 1.25)} C ${f(wx - dir * wl * 0.05)} ${f(wy + wh * 1.28)}, ${f(wx)} ${f(wy + 26)}, ${f(wx)} ${f(wy + 16)} Z`
-      )
-      accentStrokes.push(
-        `M ${f(wx)} ${f(wy + 16)} Q ${f(wx - dir * wl * 0.35)} ${f(wy + wh * 0.88)} ${f(wx - dir * wl * 0.45)} ${f(wy + wh * 1.08)}`
-      )
+      // Delicate gossamer cross-vein cells inside forewing
+      colorLayers.push({
+        d: `M ${f(wx - dir * wl * 0.42)} ${f(wy - wh * 0.38)} L ${f(wx - dir * wl * 0.36)} ${f(wy + wh * 0.06)} M ${f(wx - dir * wl * 0.68)} ${f(wy - wh * 0.52)} L ${f(wx - dir * wl * 0.62)} ${f(wy - wh * 0.06)}`,
+        fill: "none",
+        stroke: "ink",
+        strokeWidth: 0.55,
+        strokeOpacity: 0.45,
+      })
+      // Iridescent coral/amber pterostigma spot near wing tip
+      colorLayers.push({
+        d: `M ${f(wx - dir * wl * 0.72)} ${f(wy - wh * 0.6)} C ${f(wx - dir * wl * 0.84)} ${f(wy - wh * 0.68)}, ${f(wx - dir * wl * 0.92)} ${f(wy - wh * 0.56)}, ${f(wx - dir * wl * 0.84)} ${f(wy - wh * 0.46)} C ${f(wx - dir * wl * 0.76)} ${f(wy - wh * 0.48)}, ${f(wx - dir * wl * 0.7)} ${f(wy - wh * 0.54)}, ${f(wx - dir * wl * 0.72)} ${f(wy - wh * 0.6)} Z`,
+        fill: "petalPrimary",
+        fillOpacity: 0.65,
+        stroke: "none",
+      })
+
+      // Slender lower hindwing tucking gracefully beneath forewing
+      colorLayers.push({
+        d: [
+          `M ${f(wx)} ${f(wy + 5)}`,
+          `C ${f(wx - dir * wl * 0.45)} ${f(wy + wh * 0.16)}, ${f(wx - dir * wl * 0.82)} ${f(wy + wh * 0.42)}, ${f(wx - dir * wl * 0.72)} ${f(wy + wh * 0.88)}`,
+          `C ${f(wx - dir * wl * 0.62)} ${f(wy + wh * 1.24)}, ${f(wx - dir * wl * 0.2)} ${f(wy + wh * 1.12)}, ${f(wx - dir * 1)} ${f(wy + 13)} Z`,
+        ].join(" "),
+        fill: "leaf",
+        fillOpacity: 0.28,
+        stroke: "ink",
+        strokeWidth: 1.15,
+      })
+      colorLayers.push({
+        d: `M ${f(wx)} ${f(wy + 7)} C ${f(wx - dir * wl * 0.34)} ${f(wy + wh * 0.42)}, ${f(wx - dir * wl * 0.56)} ${f(wy + wh * 0.62)}, ${f(wx - dir * wl * 0.66)} ${f(wy + wh * 0.8)}`,
+        fill: "none",
+        stroke: "ink",
+        strokeWidth: 0.65,
+        strokeOpacity: 0.5,
+      })
+      colorLayers.push({
+        d: `M ${f(wx - dir * wl * 0.34)} ${f(wy + wh * 0.42)} L ${f(wx - dir * wl * 0.24)} ${f(wy + wh * 0.82)}`,
+        fill: "none",
+        stroke: "ink",
+        strokeWidth: 0.5,
+        strokeOpacity: 0.42,
+      })
     }
+
+    // Small golden bezel jewel anchoring the wing root to the shoulder
+    const jr = big ? 2.5 : 1.75
+    colorLayers.push({
+      d: `M ${f(wx - jr)} ${f(wy + 2.5)} a ${f(jr)} ${f(jr)} 0 1 0 ${f(jr * 2)} 0 a ${f(jr)} ${f(jr)} 0 1 0 ${f(-jr * 2)} 0`,
+      fill: "center",
+      stroke: "ink",
+      strokeWidth: big ? 0.95 : 0.75,
+    })
   }
 
-  drawWing(x0 + 4, y0 + 8, 1, showWings)
-  drawWing(x1 - 4, y0 + 8, -1, showWings)
+  const wingY = showWings ? y0 + 18 : Math.min(y0 + 14, cy)
+  drawCornerWings(x0 + 2, wingY, 1, showWings)
+  drawCornerWings(x1 - 2, wingY, -1, showWings)
 
-  // Jewel Cabochon & Dragonfly Antennae Crest at Top Center (large cards)
+  // Sculpted Lalique Dragonfly Jewel Centerpiece crowning the top arch (large cards)
   if (showWings) {
-    // Oval jewel cabochon
-    accentFills.push(
-      `M ${f(cx)} ${f(y0 - 9)} C ${f(cx + 6.5)} ${f(y0 - 9)}, ${f(cx + 6.5)} ${f(y0 + 7)}, ${f(cx)} ${f(y0 + 7)} C ${f(cx - 6.5)} ${f(y0 + 7)}, ${f(cx - 6.5)} ${f(y0 - 9)}, ${f(cx)} ${f(y0 - 9)} Z`
-    )
-    // Graceful curled antennae arching outward from the jewel
-    primaryStrokes.push(
-      `M ${f(cx - 5)} ${f(y0 - 4)} C ${f(cx - 18)} ${f(y0 - 18)}, ${f(cx - 38)} ${f(y0 - 16)}, ${f(cx - 44)} ${f(y0 - 6)} C ${f(cx - 47)} ${f(y0 - 1)}, ${f(cx - 39)} ${f(y0 + 2)}, ${f(cx - 36)} ${f(y0 - 3)}`
-    )
-    primaryStrokes.push(
-      `M ${f(cx + 5)} ${f(y0 - 4)} C ${f(cx + 18)} ${f(y0 - 18)}, ${f(cx + 38)} ${f(y0 - 16)}, ${f(cx + 44)} ${f(y0 - 6)} C ${f(cx + 47)} ${f(y0 - 1)}, ${f(cx + 39)} ${f(y0 + 2)}, ${f(cx + 36)} ${f(y0 - 3)}`
-    )
+    const dy = y0 - ch
+
+    // Flanking goldsmith filigree scrolls hugging the underside of the top arch
+    colorLayers.push({
+      d: `M ${f(cx - 12)} ${f(dy + 6)} C ${f(cx - 26)} ${f(dy + 12)}, ${f(cx - 42)} ${f(y0 + 3)}, ${f(cx - 56)} ${f(y0 + 3.5)}`,
+      fill: "none",
+      stroke: "stem",
+      strokeWidth: 1.25,
+    })
+    colorLayers.push({
+      d: `M ${f(cx + 12)} ${f(dy + 6)} C ${f(cx + 26)} ${f(dy + 12)}, ${f(cx + 42)} ${f(y0 + 3)}, ${f(cx + 56)} ${f(y0 + 3.5)}`,
+      fill: "none",
+      stroke: "stem",
+      strokeWidth: 1.25,
+    })
+
+    // Left & right miniature dragonfly forewings + hindwings fanning out from the jewel thorax
+    for (const side of [-1, 1]) {
+      // Upper sculpted forewing
+      colorLayers.push({
+        d: [
+          `M ${f(cx + side * 3)} ${f(dy - 1)}`,
+          `C ${f(cx + side * 14)} ${f(dy - 11)}, ${f(cx + side * 34)} ${f(dy - 12)}, ${f(cx + side * 38)} ${f(dy - 4.5)}`,
+          `C ${f(cx + side * 40)} ${f(dy + 1.5)}, ${f(cx + side * 22)} ${f(dy + 4)}, ${f(cx + side * 3.5)} ${f(dy + 2.5)} Z`,
+        ].join(" "),
+        fill: "stem",
+        fillOpacity: 0.4,
+        stroke: "ink",
+        strokeWidth: 1.15,
+      })
+      // Forewing central vein
+      colorLayers.push({
+        d: `M ${f(cx + side * 4)} ${f(dy + 0.5)} C ${f(cx + side * 16)} ${f(dy - 5)}, ${f(cx + side * 28)} ${f(dy - 6.5)}, ${f(cx + side * 35)} ${f(dy - 4)}`,
+        fill: "none",
+        stroke: "ink",
+        strokeWidth: 0.65,
+        strokeOpacity: 0.6,
+      })
+      // Lower slender hindwing
+      colorLayers.push({
+        d: [
+          `M ${f(cx + side * 3)} ${f(dy + 2.5)}`,
+          `C ${f(cx + side * 14)} ${f(dy + 3)}, ${f(cx + side * 28)} ${f(dy + 4.5)}, ${f(cx + side * 27)} ${f(dy + 9.5)}`,
+          `C ${f(cx + side * 26)} ${f(dy + 13.5)}, ${f(cx + side * 12)} ${f(dy + 10)}, ${f(cx + side * 2.5)} ${f(dy + 6)} Z`,
+        ].join(" "),
+        fill: "petalSecondary",
+        fillOpacity: 0.42,
+        stroke: "ink",
+        strokeWidth: 1.0,
+      })
+      // Hindwing vein
+      colorLayers.push({
+        d: `M ${f(cx + side * 4)} ${f(dy + 4)} Q ${f(cx + side * 16)} ${f(dy + 7)} ${f(cx + side * 24)} ${f(dy + 8.5)}`,
+        fill: "none",
+        stroke: "ink",
+        strokeWidth: 0.55,
+        strokeOpacity: 0.55,
+      })
+      // Fine curled dragonfly antenna
+      colorLayers.push({
+        d: `M ${f(cx + side * 2)} ${f(dy - 7)} C ${f(cx + side * 5)} ${f(dy - 14)}, ${f(cx + side * 13)} ${f(dy - 16)}, ${f(cx + side * 16)} ${f(dy - 12)} C ${f(cx + side * 17.5)} ${f(dy - 10)}, ${f(cx + side * 14.5)} ${f(dy - 8.5)}, ${f(cx + side * 13.5)} ${f(dy - 10.5)}`,
+        fill: "none",
+        stroke: "ink",
+        strokeWidth: 0.95,
+      })
+    }
+
+    // Slender segmented dragonfly abdomen tapering downward into the crest
+    colorLayers.push({
+      d: `M ${f(cx - 2.4)} ${f(dy + 6)} C ${f(cx - 2.1)} ${f(dy + 13)}, ${f(cx - 1.1)} ${f(dy + 19)}, ${f(cx)} ${f(dy + 23.5)} C ${f(cx + 1.1)} ${f(dy + 19)}, ${f(cx + 2.1)} ${f(dy + 13)}, ${f(cx + 2.4)} ${f(dy + 6)} Z`,
+      fill: "stem",
+      fillOpacity: 0.85,
+      stroke: "ink",
+      strokeWidth: 1.0,
+    })
+    // Delicate abdomen segment rings
+    colorLayers.push({
+      d: `M ${f(cx - 1.9)} ${f(dy + 11)} L ${f(cx + 1.9)} ${f(dy + 11)} M ${f(cx - 1.5)} ${f(dy + 15.5)} L ${f(cx + 1.5)} ${f(dy + 15.5)} M ${f(cx - 1.0)} ${f(dy + 19.5)} L ${f(cx + 1.0)} ${f(dy + 19.5)}`,
+      fill: "none",
+      stroke: "ink",
+      strokeWidth: 0.7,
+      strokeOpacity: 0.7,
+    })
+
+    // Faceted oval coral/amber thorax cabochon
+    colorLayers.push({
+      d: `M ${f(cx)} ${f(dy - 4.5)} C ${f(cx + 4.4)} ${f(dy - 4.5)}, ${f(cx + 4.2)} ${f(dy + 6.5)}, ${f(cx)} ${f(dy + 7)} C ${f(cx - 4.2)} ${f(dy + 6.5)}, ${f(cx - 4.4)} ${f(dy - 4.5)}, ${f(cx)} ${f(dy - 4.5)} Z`,
+      fill: "petalPrimary",
+      fillOpacity: 0.88,
+      stroke: "ink",
+      strokeWidth: 1.15,
+    })
+    // Golden cabochon glint highlight
+    colorLayers.push({
+      d: `M ${f(cx)} ${f(dy - 2.2)} C ${f(cx + 1.8)} ${f(dy - 2.2)}, ${f(cx + 1.8)} ${f(dy + 3.2)}, ${f(cx)} ${f(dy + 3.4)} C ${f(cx - 1.8)} ${f(dy + 3.2)}, ${f(cx - 1.8)} ${f(dy - 2.2)}, ${f(cx)} ${f(dy - 2.2)} Z`,
+      fill: "center",
+      fillOpacity: 0.75,
+      stroke: "none",
+    })
+    // Rounded dragonfly head bezel
+    colorLayers.push({
+      d: `M ${f(cx - 2.8)} ${f(dy - 6.2)} a 2.8 2.4 0 1 0 5.6 0 a 2.8 2.4 0 1 0 -5.6 0`,
+      fill: "center",
+      stroke: "ink",
+      strokeWidth: 1.0,
+    })
   }
 
-  // Bottom slender tail-fin ornament
+  // Bottom winged jewel tail-clasp ornament (large cards)
   if (showBot) {
-    accentFills.push(leafShape(cx, y1 - 2, 0, 1, 10))
-    accentStrokes.push(
-      `M ${f(cx - 36)} ${f(y1)} Q ${f(cx - 14)} ${f(y1 + 9)} ${f(cx)} ${f(y1 + 4)} Q ${f(cx + 14)} ${f(y1 + 9)} ${f(cx + 36)} ${f(y1)}`
-    )
+    colorLayers.push({
+      d: `M ${f(cx - 42)} ${f(y1)} C ${f(cx - 24)} ${f(y1 - 6)}, ${f(cx - 12)} ${f(y1 + 6)}, ${f(cx)} ${f(y1 + 2)} C ${f(cx + 12)} ${f(y1 + 6)}, ${f(cx + 24)} ${f(y1 - 6)}, ${f(cx + 42)} ${f(y1)}`,
+      fill: "none",
+      stroke: "stem",
+      strokeWidth: 1.3,
+    })
+    // Twin miniature tail-fins flanking bottom center
+    colorLayers.push({
+      d: leafShape(cx - 3, y1, -0.88, -0.42, 11),
+      fill: "leaf",
+      fillOpacity: 0.45,
+      stroke: "ink",
+      strokeWidth: 0.95,
+    })
+    colorLayers.push({
+      d: leafShape(cx + 3, y1, 0.88, -0.42, 11),
+      fill: "leaf",
+      fillOpacity: 0.45,
+      stroke: "ink",
+      strokeWidth: 0.95,
+    })
+    // Pointed bottom jewel drop
+    colorLayers.push({
+      d: `M ${f(cx)} ${f(y1 - 6)} C ${f(cx + 3.6)} ${f(y1 - 1.5)}, ${f(cx + 3.2)} ${f(y1 + 4.5)}, ${f(cx)} ${f(y1 + 9)} C ${f(cx - 3.2)} ${f(y1 + 4.5)}, ${f(cx - 3.6)} ${f(y1 - 1.5)}, ${f(cx)} ${f(y1 - 6)} Z`,
+      fill: "petalPrimary",
+      fillOpacity: 0.78,
+      stroke: "ink",
+      strokeWidth: 1.05,
+    })
+    colorLayers.push({
+      d: `M ${f(cx - 1.5)} ${f(y1 + 0.5)} a 1.5 1.5 0 1 0 3 0 a 1.5 1.5 0 1 0 -3 0`,
+      fill: "center",
+      stroke: "none",
+    })
   }
 
   return {
     fillPath: contour,
     primaryStrokes,
-    accentStrokes,
-    accentFills,
+    accentStrokes: [],
+    accentFills: [],
     solidFills: [],
-    strokeWidth: 1.7,
+    colorLayers,
+    strokeWidth: 1.75,
     accentStrokeWidth: 1.05,
     hasTopCrest: showWings,
     hasSideFlourish: false,
     hasBottomCrest: showBot,
-  }
-}
-
-/**
- * Draft 11: "Mucha-Halo" (Concentric Zodiac Crescent Aureole & Ribbon Medallion)
- * Inspired by Alphonse Mucha's iconic circular halos behind Art Nouveau posters:
- * - Large cards: A majestic concentric zodiac crescent halo with radial star-ticks rises
- *   behind the top center, paired with twin rounded ribbon brackets at the corners!
- * - Small tiles & buttons: Scalloped circular-arc end medallions with subtle crescent ticks!
- */
-export function buildHalo(opts: FrameBuildOptions): FramePaths {
-  const { width: w, height: h, scale } = opts
-  const { hasTopCrest, hasBottomCrest } = computeWildFlags(opts)
-
-  const m = scale === "button" ? 5 : 11
-  const x0 = m
-  const x1 = Math.max(x0 + 30, w - m)
-  const y0 = m
-  const y1 = Math.max(y0 + 22, h - m)
-  const cx = (x0 + x1) / 2
-  const cy = (y0 + y1) / 2
-  const innerW = x1 - x0
-  const innerH = y1 - y0
-
-  const showHalo = hasTopCrest && innerW >= 250
-  const showBot = hasBottomCrest && innerW >= 260
-
-  if (scale === "button") {
-    // Medallion-end pill with concentric crescent arcs at left & right!
-    const r = Math.min(18, innerH * 0.5)
-    const pill = [
-      `M ${f(x0 + r)} ${f(y0)}`,
-      `L ${f(x1 - r)} ${f(y0)}`,
-      `A ${f(r)} ${f(r)} 0 0 1 ${f(x1 - r)} ${f(y1)}`,
-      `L ${f(x0 + r)} ${f(y1)}`,
-      `A ${f(r)} ${f(r)} 0 0 1 ${f(x0 + r)} ${f(y0)} Z`,
-    ].join(" ")
-
-    const accentStrokes = [
-      `M ${f(x0 + r + 1)} ${f(y0 + 4)} A ${f(Math.max(4, r - 4))} ${f(Math.max(4, r - 4))} 0 0 0 ${f(x0 + r + 1)} ${f(y1 - 4)}`,
-      `M ${f(x1 - r - 1)} ${f(y0 + 4)} A ${f(Math.max(4, r - 4))} ${f(Math.max(4, r - 4))} 0 0 1 ${f(x1 - r - 1)} ${f(y1 - 4)}`,
-    ]
-
-    return {
-      fillPath: pill,
-      primaryStrokes: [pill],
-      accentStrokes,
-      accentFills: [],
-      solidFills: [],
-      strokeWidth: 1.65,
-      accentStrokeWidth: 1.05,
-      hasTopCrest: false,
-      hasSideFlourish: false,
-      hasBottomCrest: false,
-    }
-  }
-
-  // Card / Tile: Softly circular-cornered medallion panel with double-arc halo corners
-  const r = Math.min(28, innerH * 0.25, innerW * 0.16)
-  const framePath = [
-    `M ${f(x0 + r)} ${f(y0)}`,
-    `L ${f(x1 - r)} ${f(y0)}`,
-    `A ${f(r)} ${f(r)} 0 0 1 ${f(x1)} ${f(y0 + r)}`,
-    `L ${f(x1)} ${f(y1 - r)}`,
-    `A ${f(r)} ${f(r)} 0 0 1 ${f(x1 - r)} ${f(y1)}`,
-    `L ${f(x0 + r)} ${f(y1)}`,
-    `A ${f(r)} ${f(r)} 0 0 1 ${f(x0)} ${f(y1 - r)}`,
-    `L ${f(x0)} ${f(y0 + r)}`,
-    `A ${f(r)} ${f(r)} 0 0 1 ${f(x0 + r)} ${f(y0)} Z`,
-  ].join(" ")
-
-  const primaryStrokes: string[] = [framePath]
-  const accentStrokes: string[] = []
-  const accentFills: string[] = []
-
-  // Concentric corner quarter-halos (Mucha ring aesthetic)
-  const cr = r * 0.72
-  accentStrokes.push(
-    `M ${f(x0 + r + 6)} ${f(y0 + 5)} A ${f(cr)} ${f(cr)} 0 0 0 ${f(x0 + 5)} ${f(y0 + r + 6)}`
-  )
-  accentStrokes.push(
-    `M ${f(x1 - r - 6)} ${f(y0 + 5)} A ${f(cr)} ${f(cr)} 0 0 1 ${f(x1 - 5)} ${f(y0 + r + 6)}`
-  )
-  accentStrokes.push(
-    `M ${f(x1 - r - 6)} ${f(y1 - 5)} A ${f(cr)} ${f(cr)} 0 0 0 ${f(x1 - 5)} ${f(y1 - r - 6)}`
-  )
-  accentStrokes.push(
-    `M ${f(x0 + r + 6)} ${f(y1 - 5)} A ${f(cr)} ${f(cr)} 0 0 1 ${f(x0 + 5)} ${f(y1 - r - 6)}`
-  )
-
-  // Majestic Concentric Zodiac Halo Rising Behind Top Center!
-  if (showHalo) {
-    const hR = Math.min(54, innerW * 0.14)
-    const hInner = hR - 8
-    const baseY = y0 + 2
-
-    // Filled halo band between outer & inner semicircles
-    accentFills.push(
-      `M ${f(cx - hR)} ${f(baseY)} A ${f(hR)} ${f(hR * 0.56)} 0 0 1 ${f(cx + hR)} ${f(baseY)} L ${f(cx + hInner)} ${f(baseY)} A ${f(hInner)} ${f(hInner * 0.5)} 0 0 0 ${f(cx - hInner)} ${f(baseY)} Z`
-    )
-    // Outer crisp halo ring
-    primaryStrokes.push(
-      `M ${f(cx - hR)} ${f(baseY)} A ${f(hR)} ${f(hR * 0.56)} 0 0 1 ${f(cx + hR)} ${f(baseY)}`
-    )
-    // Inner halo ring
-    accentStrokes.push(
-      `M ${f(cx - hInner)} ${f(baseY)} A ${f(hInner)} ${f(hInner * 0.5)} 0 0 1 ${f(cx + hInner)} ${f(baseY)}`
-    )
-    // Radial zodiac sun-rays inside the crescent halo band!
-    const ticks = 9
-    for (let i = 1; i < ticks; i++) {
-      const angle = Math.PI + (i / ticks) * Math.PI
-      const xA = cx + Math.cos(angle) * hInner
-      const yA = baseY + Math.sin(angle) * (hInner * 0.5)
-      const xB = cx + Math.cos(angle) * hR
-      const yB = baseY + Math.sin(angle) * (hR * 0.56)
-      accentStrokes.push(`M ${f(xA)} ${f(yA)} L ${f(xB)} ${f(yB)}`)
-    }
-    // Small diamond star at apex of halo
-    const topY = baseY - hR * 0.56
-    accentFills.push(
-      `M ${f(cx)} ${f(topY - 6)} L ${f(cx + 3.2)} ${f(topY - 2)} L ${f(cx)} ${f(topY + 2)} L ${f(cx - 3.2)} ${f(topY - 2)} Z`
-    )
-  }
-
-  // Subtle companion crescent medallion at bottom center
-  if (showBot) {
-    const bR = 26
-    accentFills.push(
-      `M ${f(cx - bR)} ${f(y1)} A ${f(bR)} ${f(bR * 0.45)} 0 0 0 ${f(cx + bR)} ${f(y1)} Z`
-    )
-    primaryStrokes.push(
-      `M ${f(cx - bR)} ${f(y1)} A ${f(bR)} ${f(bR * 0.45)} 0 0 0 ${f(cx + bR)} ${f(y1)}`
-    )
-  }
-
-  // Small side circular beads on tall cards
-  const hasSide = innerH >= 200 && innerW >= 250
-  if (hasSide) {
-    accentFills.push(
-      `M ${f(x0 - 3)} ${f(cy)} a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0`
-    )
-    accentFills.push(
-      `M ${f(x1 - 3)} ${f(cy)} a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0`
-    )
-  }
-
-  return {
-    fillPath: framePath,
-    primaryStrokes,
-    accentStrokes,
-    accentFills,
-    solidFills: [],
-    strokeWidth: 1.85,
-    accentStrokeWidth: 1.15,
-    hasTopCrest: showHalo,
-    hasSideFlourish: hasSide,
-    hasBottomCrest: showBot,
-  }
-}
-
-/**
- * Draft 12: "Welle" (Liquid-Ink Undulating Wave & Intertwined Ribbon)
- * Playful, hypnotic, 100% straight-line-free!
- * - Every single edge flows in gentle organic sine/S-waves!
- * - Large cards: Primary flowing wave contour + offset interwoven echo-ribbon that braids around it,
- *   plus a swirling Nautilus wave-crest at top center!
- * - Small tiles & buttons: Graceful single undulating ribbon wave with curled banner tails!
- */
-export function buildWelle(opts: FrameBuildOptions): FramePaths {
-  const { width: w, height: h, scale } = opts
-  const { hasTopCrest, hasSideFlourish } = computeWildFlags(opts)
-
-  const m = scale === "button" ? 6 : 12
-  const x0 = m
-  const x1 = Math.max(x0 + 30, w - m)
-  const y0 = m
-  const y1 = Math.max(y0 + 22, h - m)
-  const cx = (x0 + x1) / 2
-  const cy = (y0 + y1) / 2
-  const innerW = x1 - x0
-  const innerH = y1 - y0
-
-  const showCrest = hasTopCrest && innerW >= 240
-  const showEcho = hasSideFlourish && innerH >= 165
-
-  const ampX = scale === "button" ? 2.4 : showCrest ? 5.5 : 3.2
-  const ampY = scale === "button" ? 2.2 : showEcho ? 5.2 : 2.8
-  const r = scale === "button" ? 10 : 18
-
-  // Undulating continuous perimeter (ZERO straight segments!)
-  const buildWaveContour = (phase: number, inset: number) => {
-    const lx0 = x0 + inset
-    const lx1 = x1 - inset
-    const ly0 = y0 + inset
-    const ly1 = y1 - inset
-    const aX = ampX * phase
-    const aY = ampY * phase
-    const lr = Math.max(6, r - inset * 0.5)
-
-    return [
-      `M ${f(lx0 + lr)} ${f(ly0)}`,
-      // Top undulating S-wave (two harmonic swells)
-      `C ${f(lx0 + innerW * 0.25)} ${f(ly0 - aX * 1.4)}, ${f(cx - innerW * 0.12)} ${f(ly0 + aX * 1.2)}, ${f(cx)} ${f(ly0 - aX * 0.4)}`,
-      `C ${f(cx + innerW * 0.12)} ${f(ly0 - aX * 1.6)}, ${f(lx1 - innerW * 0.25)} ${f(ly0 + aX * 1.3)}, ${f(lx1 - lr)} ${f(ly0)}`,
-      // Top-right soft wave corner
-      `Q ${f(lx1 + 2)} ${f(ly0 - 1)} ${f(lx1)} ${f(ly0 + lr)}`,
-      // Right undulating vertical wave
-      `C ${f(lx1 + aY * 1.3)} ${f(ly0 + innerH * 0.34)}, ${f(lx1 - aY * 1.3)} ${f(ly0 + innerH * 0.66)}, ${f(lx1)} ${f(ly1 - lr)}`,
-      // Bottom-right soft wave corner
-      `Q ${f(lx1 + 1)} ${f(ly1 + 2)} ${f(lx1 - lr)} ${f(ly1)}`,
-      // Bottom undulating wave
-      `C ${f(lx1 - innerW * 0.25)} ${f(ly1 + aX * 1.4)}, ${f(cx + innerW * 0.12)} ${f(ly1 - aX * 1.2)}, ${f(cx)} ${f(ly1 + aX * 0.4)}`,
-      `C ${f(cx - innerW * 0.12)} ${f(ly1 + aX * 1.6)}, ${f(lx0 + innerW * 0.25)} ${f(ly1 - aX * 1.3)}, ${f(lx0 + lr)} ${f(ly1)}`,
-      // Bottom-left soft wave corner
-      `Q ${f(lx0 - 2)} ${f(ly1 + 1)} ${f(lx0)} ${f(ly1 - lr)}`,
-      // Left undulating vertical wave
-      `C ${f(lx0 - aY * 1.3)} ${f(ly1 - innerH * 0.34)}, ${f(lx0 + aY * 1.3)} ${f(ly1 - innerH * 0.66)}, ${f(lx0)} ${f(ly0 + lr)}`,
-      // Top-left soft wave corner
-      `Q ${f(lx0 - 1)} ${f(ly0 - 2)} ${f(lx0 + lr)} ${f(ly0)} Z`,
-    ].join(" ")
-  }
-
-  const mainContour = buildWaveContour(1, 0)
-  const accentStrokes: string[] = []
-  const accentFills: string[] = []
-
-  // Intertwined counter-phase echo ribbon (braids over and under the main wave!)
-  if (scale !== "button") {
-    accentStrokes.push(buildWaveContour(-0.85, 2.5))
-  } else {
-    // Playful wave curls at left & right tips of buttons
-    accentStrokes.push(
-      `M ${f(x0 + 2)} ${f(cy)} C ${f(x0 - 5)} ${f(cy - 5)}, ${f(x0 - 5)} ${f(cy + 5)}, ${f(x0 + 3)} ${f(cy + 3)}`
-    )
-    accentStrokes.push(
-      `M ${f(x1 - 2)} ${f(cy)} C ${f(x1 + 5)} ${f(cy + 5)}, ${f(x1 + 5)} ${f(cy - 5)}, ${f(x1 - 3)} ${f(cy - 3)}`
-    )
-  }
-
-  // Swirling twin Nautilus wave-crest at Top Center on large cards!
-  if (showCrest) {
-    const ny = y0 - 2
-    // Left breaking wave curl
-    accentStrokes.push(
-      `M ${f(cx - 44)} ${f(ny + 2)} C ${f(cx - 26)} ${f(ny - 12)}, ${f(cx - 8)} ${f(ny - 18)}, ${f(cx - 2)} ${f(ny - 9)} C ${f(cx + 2)} ${f(ny - 3)}, ${f(cx - 8)} ${f(ny + 1)}, ${f(cx - 10)} ${f(ny - 6)}`
-    )
-    // Right breaking wave curl (counter-spiral)
-    accentStrokes.push(
-      `M ${f(cx + 44)} ${f(ny + 2)} C ${f(cx + 26)} ${f(ny - 12)}, ${f(cx + 8)} ${f(ny - 18)}, ${f(cx + 2)} ${f(ny - 9)} C ${f(cx - 2)} ${f(ny - 3)}, ${f(cx + 8)} ${f(ny + 1)}, ${f(cx + 10)} ${f(ny - 6)}`
-    )
-    // Pearl droplet hovering above the breaking waves
-    accentFills.push(
-      `M ${f(cx - 2.6)} ${f(ny - 15)} a 2.6 2.6 0 1 0 5.2 0 a 2.6 2.6 0 1 0 -5.2 0`
-    )
-  }
-
-  return {
-    fillPath: mainContour,
-    primaryStrokes: [mainContour],
-    accentStrokes,
-    accentFills,
-    solidFills: [],
-    strokeWidth: scale === "button" ? 1.6 : 1.9,
-    accentStrokeWidth: scale === "button" ? 1.15 : 1.15,
-    hasTopCrest: showCrest,
-    hasSideFlourish: showEcho,
-    hasBottomCrest: showCrest,
   }
 }

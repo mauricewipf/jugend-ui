@@ -46,7 +46,7 @@ const CLASSIC_PALETTES: PaletteId[] = [
   "winter",
 ]
 
-type DraftFilter = "finalist" | "multi" | "new" | "classic" | "all"
+type DraftFilter = "finalist" | "new" | "classic" | "all"
 
 const SMALL_TILES = [
   { title: "Kleine Kachel", sub: "1895 · Wien" },
@@ -197,7 +197,7 @@ export default function DraftsPage() {
             className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium"
           >
             <SparklesIcon className="size-3.5" />
-            Finalisten · Synthese aus deinen Favoriten (20 Drafts)
+            Finalisten · Synthese aus deinen Favoriten ({DRAFT_STYLES.length} Drafts)
           </p>
           <h1
             className={cn(
@@ -211,7 +211,7 @@ export default function DraftsPage() {
             style={{ color: palette.mutedText }}
             className="mx-auto max-w-2xl text-sm leading-relaxed sm:text-base"
           >
-            Die <strong>3 Finalisten (18–20)</strong> verbinden alles, was dir
+            Die <strong>2 Finalisten (18, 21)</strong> verbinden alles, was dir
             am besten gefallen hat: <strong>Draft 06</strong> (Schleifen,
             Krone &amp; Fächer), die <strong>Asymmetrie aus Draft 08</strong>,
             die <strong>3-Blatt-Irisblüten aus Draft 09</strong>,{" "}
@@ -223,11 +223,10 @@ export default function DraftsPage() {
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {(
               [
-                { id: "finalist", label: "Finalisten · Synthese (18–20)" },
-                { id: "multi", label: "Mehrfarbig (13–17)" },
-                { id: "new", label: "Verrückt (06–12)" },
-                { id: "classic", label: "Erste Runde (01–05)" },
-                { id: "all", label: "Alle 20" },
+                { id: "finalist", label: "Finalisten · Synthese (18, 21)" },
+                { id: "new", label: "Verrückt (06, 09, 10)" },
+                { id: "classic", label: "Erste Runde (02)" },
+                { id: "all", label: `Alle ${DRAFT_STYLES.length}` },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id
@@ -295,9 +294,13 @@ export default function DraftsPage() {
           <div
             className={cn(
               "grid grid-cols-1 gap-7 sm:grid-cols-2",
-              visibleDrafts.length <= 3
-                ? "md:grid-cols-3"
-                : "md:grid-cols-3 lg:grid-cols-5"
+              visibleDrafts.length <= 2
+                ? "md:grid-cols-2"
+                : visibleDrafts.length <= 3
+                  ? "md:grid-cols-3"
+                  : visibleDrafts.length === 4
+                    ? "md:grid-cols-2 lg:grid-cols-4"
+                    : "md:grid-cols-3 lg:grid-cols-5"
             )}
           >
             {visibleDrafts.map((style) => (
@@ -378,8 +381,8 @@ export default function DraftsPage() {
                 style={{ color: palette.mutedText }}
                 className="text-xs sm:text-sm"
               >
-                Teste jeden der 20 Drafts stufenlos von der großen Poster-Card
-                bis zur kleinen Kachel.
+                Teste jeden der {DRAFT_STYLES.length} Drafts stufenlos von der
+                großen Poster-Card bis zur kleinen Kachel.
               </p>
             </div>
 
@@ -648,13 +651,8 @@ export default function DraftsPage() {
                   </div>
                   <div
                     className={cn(
-                      style.id === "libelle" && "px-3",
-                      (style.id === "halo" ||
-                        style.id === "kathedrale" ||
-                        style.id === "kaskade" ||
-                        style.id === "mucha_portal" ||
-                        style.id === "offener_kranz") &&
-                        "pt-4"
+                      style.id === "libelle" && "px-3 pt-4",
+                      style.id === "offene_kranz_synthese" && "pt-4"
                     )}
                   >
                     <OrganicCard
@@ -663,17 +661,9 @@ export default function DraftsPage() {
                       scale="card"
                       className={cn(
                         "w-full",
-                        (style.id === "kathedrale" ||
-                          style.id === "mucha_portal" ||
-                          style.id === "torbogen" ||
-                          style.id === "kaskade" ||
-                          style.id === "offener_kranz") &&
+                        style.id === "offene_kranz_synthese" &&
                           "pt-12 sm:pt-14",
-                        (style.id === "iris" ||
-                          style.id === "mucha_portal" ||
-                          style.id === "freesie" ||
-                          style.id === "torbogen") &&
-                          "pb-12 sm:pb-14"
+                        style.id === "iris" && "pb-12 sm:pb-14"
                       )}
                     >
                       <div className="space-y-4">
