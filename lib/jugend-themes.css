@@ -1,0 +1,142 @@
+/* ============================================================================
+ * Jugend UI — 4 Curated Light/Dark Art Nouveau Themes
+ * Uses CSS light-dark() + color-scheme so nested themes & modes inherit cleanly.
+ * Default (:root) is "spring" (Mucha Koralle / Salbei · Bunt).
+ * ============================================================================ */
+
+:root {
+  color-scheme: light;
+}
+
+.dark,
+[data-jugend-mode="dark"] {
+  color-scheme: dark;
+}
+
+[data-jugend-mode="light"] {
+  color-scheme: light;
+}
+
+/* 1. SPRING — Mucha Koralle (Light) + Salbei · Bunt (Dark) [Default] */
+:root,
+[data-jugend-theme="spring"] {
+  --jugend-bg: light-dark(#f7f2e7, #48574a);
+  --jugend-surface: light-dark(#fffdf7, #556657);
+  --jugend-surface-hover: light-dark(#f9f1e1, #607262);
+  --jugend-ink: light-dark(#2b3f3b, #eae2b7);
+  --jugend-stroke-accent: light-dark(#77a195, #93bea8);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #e56c38 45%, transparent),
+    color-mix(in oklab, #eb8254 28%, transparent)
+  );
+  --jugend-text: light-dark(#22312e, #f7f3dc);
+  --jugend-muted: light-dark(#4d5f59, #e4e2cc);
+  --jugend-pill-bg: light-dark(#e6efea, #435245);
+  --jugend-pill-text: light-dark(#253d37, #efe7bf);
+  --jugend-stem: light-dark(#739e92, #88b69f);
+  --jugend-leaf: light-dark(#a3c4b8, #6e9883);
+  --jugend-petal-primary: light-dark(#e56c38, #ea8152);
+  --jugend-petal-secondary: light-dark(#f6d3aa, #f7dfb6);
+  --jugend-center: light-dark(#e4ac3e, #f0c55a);
+  --jugend-emphasized-bg: light-dark(#e6efea, #435245);
+  --jugend-emphasized-hover: light-dark(#d8e6df, #4e5f50);
+  --jugend-destructive: light-dark(#b93829, #f07b6b);
+}
+
+/* 2. SUMMER — Atelier Pergament (Light) + Nacht Bernstein (Dark) */
+[data-jugend-theme="summer"] {
+  --jugend-bg: light-dark(#f3ede0, #251e16);
+  --jugend-surface: light-dark(#fcf8ee, #31281e);
+  --jugend-surface-hover: light-dark(#f5ecd9, #3b3024);
+  --jugend-ink: light-dark(#3c342a, #ebd5a0);
+  --jugend-stroke-accent: light-dark(#7c8d6a, #8fa072);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #d4733d 45%, transparent),
+    color-mix(in oklab, #e2834a 28%, transparent)
+  );
+  --jugend-text: light-dark(#29231b, #f6ebd4);
+  --jugend-muted: light-dark(#5c5041, #cbbba0);
+  --jugend-pill-bg: light-dark(#ebe4d3, #2a2219);
+  --jugend-pill-text: light-dark(#3b3328, #eedab0);
+  --jugend-stem: light-dark(#7e916b, #8fa072);
+  --jugend-leaf: light-dark(#aec099, #6e7f56);
+  --jugend-petal-primary: light-dark(#d9743f, #e2834a);
+  --jugend-petal-secondary: light-dark(#f3dab0, #f3d396);
+  --jugend-center: light-dark(#e4b144, #f2c44f);
+  --jugend-emphasized-bg: light-dark(#ebe4d3, #3c3124);
+  --jugend-emphasized-hover: light-dark(#e1d8c2, #473a2b);
+  --jugend-destructive: light-dark(#b93829, #f07b6b);
+}
+
+/* 3. AUTUMN — Autumn (Light) + Mucha Bordeaux (Dark) */
+[data-jugend-theme="autumn"] {
+  --jugend-bg: light-dark(#fdfbf7, #4b2b2a);
+  --jugend-surface: light-dark(#fcf4e3, #593533);
+  --jugend-surface-hover: light-dark(#f7e9cc, #653d3a);
+  --jugend-ink: light-dark(#6a4a1e, #eed9a8);
+  --jugend-stroke-accent: light-dark(#c29236, #b88b6b);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #e2b859 45%, transparent),
+    color-mix(in oklab, #e78c5e 28%, transparent)
+  );
+  --jugend-text: light-dark(#2c1e0f, #f8edd9);
+  --jugend-muted: light-dark(#644c2d, #e0cbb4);
+  --jugend-pill-bg: light-dark(#f3e3c3, #422524);
+  --jugend-pill-text: light-dark(#4e3616, #f2dfba);
+  --jugend-stem: light-dark(#8b7e4f, #8ca692);
+  --jugend-leaf: light-dark(#b7a974, #708a76);
+  --jugend-petal-primary: light-dark(#cf6a37, #e78c5e);
+  --jugend-petal-secondary: light-dark(#f2d79c, #f6dfb2);
+  --jugend-center: light-dark(#d99a2e, #f2c864);
+  --jugend-emphasized-bg: light-dark(#f3e3c3, #422524);
+  --jugend-emphasized-hover: light-dark(#ead5ad, #502e2d);
+  --jugend-destructive: light-dark(#b93829, #f58677);
+}
+
+/* 4. WINTER — Winter (Light) + Mitternacht Pfau (Dark) */
+[data-jugend-theme="winter"] {
+  --jugend-bg: light-dark(#f8fbfd, #1e383f);
+  --jugend-surface: light-dark(#eff7fc, #26454e);
+  --jugend-surface-hover: light-dark(#e1f0f9, #2f535d);
+  --jugend-ink: light-dark(#295477, #e7d7a5);
+  --jugend-stroke-accent: light-dark(#5f96bd, #5da59e);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #89badb 45%, transparent),
+    color-mix(in oklab, #e58756 28%, transparent)
+  );
+  --jugend-text: light-dark(#13273b, #f4eedb);
+  --jugend-muted: light-dark(#405d75, #c7dbd9);
+  --jugend-pill-bg: light-dark(#dcecf7, #1a3138);
+  --jugend-pill-text: light-dark(#1c3d5a, #ebdcae);
+  --jugend-stem: light-dark(#5c8fb5, #569d96);
+  --jugend-leaf: light-dark(#9ec2dd, #3e7c78);
+  --jugend-petal-primary: light-dark(#d97c6c, #e58756);
+  --jugend-petal-secondary: light-dark(#ebf4fb, #f6e2b4);
+  --jugend-center: light-dark(#e5ba5a, #f0c352);
+  --jugend-emphasized-bg: light-dark(#dcecf7, #1a3138);
+  --jugend-emphasized-hover: light-dark(#cce2f2, #234049);
+  --jugend-destructive: light-dark(#b93829, #f07b6b);
+}
+
+/* Map shadcn/ui base tokens to active Jugend theme tokens */
+:root,
+[data-jugend-theme] {
+  --background: var(--jugend-bg);
+  --foreground: var(--jugend-text);
+  --card: var(--jugend-surface);
+  --card-foreground: var(--jugend-text);
+  --popover: var(--jugend-surface);
+  --popover-foreground: var(--jugend-text);
+  --primary: var(--jugend-ink);
+  --primary-foreground: var(--jugend-surface);
+  --secondary: var(--jugend-pill-bg);
+  --secondary-foreground: var(--jugend-pill-text);
+  --muted: var(--jugend-pill-bg);
+  --muted-foreground: var(--jugend-muted);
+  --accent: var(--jugend-pill-bg);
+  --accent-foreground: var(--jugend-pill-text);
+  --destructive: var(--jugend-destructive);
+  --border: color-mix(in oklab, var(--jugend-ink) 24%, transparent);
+  --input: color-mix(in oklab, var(--jugend-ink) 28%, transparent);
+  --ring: var(--jugend-stroke-accent);
+}
