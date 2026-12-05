@@ -291,7 +291,6 @@ export interface DraftStyleMeta {
   number: string
   name: string
   badge?: string
-  group: "finalist" | "new" | "classic"
   tagline: string
   inspiration: string
   responsiveNotes: string
@@ -300,58 +299,53 @@ export interface DraftStyleMeta {
 export const DRAFT_STYLES: DraftStyleMeta[] = [
   {
     id: "asym_synthese",
-    number: "18",
+    number: "1",
     name: "Asymmetrische Synthese",
-    badge: "Finalist · 06 + 08 + 09",
-    group: "finalist",
+    badge: "Asymmetrisch · Geschlossen",
     tagline: "Pinsel-Asymmetrie + offene Schleifen + Iris-Blüten + Krone & Fächer",
     inspiration:
-      "Vereint exakt alle deine Favoriten: Draft 08 Pinsel-Schwung diagonal (OL & UR), Draft 06 offene Eckschlaufen (OR & UL), Wellenkrone oben, 5-Blatt-Fächer unten und die grafischen 3-Blatt-Irisblüten aus Draft 09.",
+      "Kombiniert diagonalen Tusche-Schwung (oben links & unten rechts), offene Eckschlaufen (oben rechts & unten links), Wellenkrone oben, 5-Blatt-Fächer unten und grafische 3-Blatt-Irisblüten.",
     responsiveNotes:
-      "Große Cards tragen volle Krone, Fächer und zwei asymmetrische Iris-Blüten; kleine Kacheln & Buttons reduzieren sich auf den dynamischen diagonalen Schwung + eine zarte Iris-Knospe.",
+      "Große Cards tragen volle Krone, Fächer und zwei asymmetrische Iris-Blüten; kleine Kacheln tragen eine zarte Iris-Knospe oben links und Buttons reduzieren sich klar auf den diagonalen Schwung mit Eckschlaufen.",
   },
   {
     id: "offene_kranz_synthese",
-    number: "21",
+    number: "2",
     name: "Offene Kranz-Synthese",
-    badge: "Finalist · 17 + 19",
-    group: "finalist",
-    tagline: "Obere Schleifen-Rosetten aus 17 + offene Peitschen-Füße aus 19",
+    badge: "Nach unten offen",
+    tagline: "Obere Schleifen-Rosetten, Muschelkrone & offene Peitschen-Füße",
     inspiration:
-      "Vereint die beiden geschwungenen oberen Schleifen-Ecken, Blüten-Rosetten & Muschelkrone aus Draft 17 mit den nach außen ausschwingenden offenen Füßen unten aus Draft 19.",
+      "Vereint geschwungene obere Schleifen-Ecken, Blüten-Rosetten und Muschelkrone mit nach außen ausschwingenden offenen Füßen und weich nach unten ausfadendem Hintergrund.",
     responsiveNotes:
       "Große Cards tragen oben Schleifen-Rosetten & Muschelkrone und öffnen sich unten mit nach außen geschwungenen Peitschen-Füßen; kleine Kacheln & Buttons behalten die oberen Blüten-Ecken und offenen Füße unten.",
   },
   {
     id: "synthese",
-    number: "06",
+    number: "3",
     name: "Jugend-Synthese",
-    badge: "Favoriten-Mix",
-    group: "new",
-    tagline: "Ecken aus 01 & 02 + Krone aus 02 + Fächerblatt aus 03",
+    badge: "Symmetrisch · Geschlossen",
+    tagline: "Offene Eckschlaufen, Innen-Voluten, Wellenkrone & 5-Blatt-Fächer",
     inspiration:
-      "Direkt nach deinem Feedback kombiniert: offene Eckschlaufen + Innen-Voluten, Wellenkrone oben mit Tropfenknospe und 5-Blatt-Fächer unten.",
+      "Symmetrischer Jugendstil-Rahmen mit offenen Eckschlaufen, feinen Innen-Voluten, Wellenkrone mit Tropfenknospe oben und einem 5-Blatt-Fächer unten.",
     responsiveNotes:
       "Große Cards zeigen Krone oben & Fächer unten; kleine Kacheln und Buttons reduzieren sich sauber auf die geschwungenen Hybrid-Ecken.",
   },
   {
     id: "iris",
-    number: "09",
+    number: "4",
     name: "Iris-Säulen",
-    badge: "Verrückt · Oben offen",
-    group: "new",
+    badge: "Nach oben offen",
     tagline: "Zwei Blumen-Stängel ohne Oberkante & geflochtener Wurzelbogen",
     inspiration:
-      "Direkt inspiriert vom ausgefallenen Rahmen unten (3. v. l.) im Referenz-Set: oben völlig offen für die Typografie, seitlich blühende Iris-Säulen, unten ein verflochtener Bogen.",
+      "Oben völlig offen mit sanft nach oben ausfadendem Hintergrund, seitlich blühende Iris-Säulen und unten ein verflochtener Wurzelbogen.",
     responsiveNotes:
-      "Große Cards zeigen hohe Stängel mit Seitenblättern & doppeltem Wurzelbogen; kleine Kacheln und Buttons werden zu luftigen botanischen Klammern.",
+      "Große Cards zeigen hohe Stängel mit Seitenblättern & doppeltem Wurzelbogen; kleine Kacheln und Buttons werden zu luftigen nach oben offenen botanischen Klammern.",
   },
   {
     id: "libelle",
-    number: "10",
+    number: "5",
     name: "Libelle",
-    badge: "Verrückt · Juwelierkunst",
-    group: "new",
+    badge: "Juwelierkunst",
     tagline: "Plique-à-jour Libellen-Krone, geäderte Flügel & Wellen-Buttons",
     inspiration:
       "Inspiriert von René Laliques berühmten Jugendstil-Broschen: plastische Libelle mit Korallen-Cabochon, Fühlern & fein geäderten Emaille-Flügeln auf dem Scheitelbogen sowie geschwungenen Flügel-Ecken.",
@@ -360,12 +354,12 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
   },
   {
     id: "peitschenhieb",
-    number: "02",
+    number: "6",
     name: "Peitschenhieb",
-    group: "classic",
+    badge: "Klassisch · Voluten",
     tagline: "Organischer Jugendstil-Schwung mit Voluten-Ecken",
     inspiration:
-      "Inspiriert vom Referenz-Bogen (oben links & unten links) — fließende S-Kurven statt harter Ecken",
+      "Fließende Jugendstil-S-Kurven statt harter Ecken mit geschwungenen Voluten-Ohren und symmetrischer Wellen-Krone.",
     responsiveNotes:
       "Bei großen Cards öffnet sich oben eine symmetrische Wellen-Krone und unten ein feiner Gegenschwung. Kompakt schrumpft der Rahmen auf schlanke Voluten-Ecken.",
   },

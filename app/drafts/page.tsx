@@ -42,8 +42,6 @@ const PALETTE_IDS: PaletteId[] = [
   "winter",
 ]
 
-type DraftFilter = "finalist" | "new" | "classic" | "all"
-
 const SMALL_TILES = [
   { title: "Kleine Kachel", sub: "1895 · Wien" },
   { title: "Pavillon", sub: "12 Werke" },
@@ -51,7 +49,6 @@ const SMALL_TILES = [
 
 export default function DraftsPage() {
   const [paletteId, setPaletteId] = React.useState<PaletteId>("salbei_multi")
-  const [filter, setFilter] = React.useState<DraftFilter>("finalist")
   const [labStyle, setLabStyle] = React.useState<DraftStyleId>("asym_synthese")
   const [labWidth, setLabWidth] = React.useState<number>(520)
   const [labHeight, setLabHeight] = React.useState<number>(255)
@@ -62,10 +59,7 @@ export default function DraftsPage() {
   })
 
   const palette = DRAFT_PALETTES[paletteId]
-  const visibleDrafts = React.useMemo(() => {
-    if (filter === "all") return DRAFT_STYLES
-    return DRAFT_STYLES.filter((s) => s.group === filter)
-  }, [filter])
+  const visibleDrafts = DRAFT_STYLES
 
   const activeLabStyle =
     DRAFT_STYLES.find((s) => s.id === labStyle) ?? DRAFT_STYLES[0]
@@ -165,7 +159,7 @@ export default function DraftsPage() {
             className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium"
           >
             <SparklesIcon className="size-3.5" />
-            Finalisten · Synthese aus deinen Favoriten ({DRAFT_STYLES.length} Drafts)
+            Prozedurale Jugendstil-Rahmen ({DRAFT_STYLES.length} Drafts)
           </p>
           <h1
             className={cn(
@@ -179,42 +173,11 @@ export default function DraftsPage() {
             style={{ color: palette.mutedText }}
             className="mx-auto max-w-2xl text-sm leading-relaxed sm:text-base"
           >
-            Die <strong>2 Finalisten (18, 21)</strong> verbinden alles, was dir
-            am besten gefallen hat: <strong>Draft 06</strong> (Schleifen,
-            Krone &amp; Fächer), die <strong>Asymmetrie aus Draft 08</strong>,
-            die <strong>3-Blatt-Irisblüten aus Draft 09</strong>,{" "}
-            <strong>nach unten geöffnete Rahmen</strong> und mehrfarbige
-            Lithografie-Paletten.
+            Alle <strong>{DRAFT_STYLES.length} Rahmen-Drafts</strong> passen
+            sich als prozedurale Inline-SVGs stufenlos von großen Cards bis zu
+            kleinen Kacheln und Buttons an und funktionieren mit jeder der{" "}
+            <strong>{PALETTE_IDS.length} Farbpaletten</strong>.
           </p>
-
-          {/* Group Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {(
-              [
-                { id: "finalist", label: "Finalisten · Synthese (18, 21)" },
-                { id: "new", label: "Verrückt (06, 09, 10)" },
-                { id: "classic", label: "Erste Runde (02)" },
-                { id: "all", label: `Alle ${DRAFT_STYLES.length}` },
-              ] as const
-            ).map((tab) => {
-              const active = filter === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setFilter(tab.id)}
-                  style={{
-                    backgroundColor: active ? palette.stroke : palette.surface,
-                    color: active ? palette.pageBg : palette.text,
-                    borderColor: `${palette.stroke}45`,
-                  }}
-                  className="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-all"
-                >
-                  {tab.label}
-                </button>
-              )
-            })}
-          </div>
 
           {/* Quick Jump Pills */}
           <nav className="flex flex-wrap justify-center gap-1.5 pt-1">
@@ -259,18 +222,7 @@ export default function DraftsPage() {
               Kleine Kachel + passender Button
             </span>
           </div>
-          <div
-            className={cn(
-              "grid grid-cols-1 gap-7 sm:grid-cols-2",
-              visibleDrafts.length <= 2
-                ? "md:grid-cols-2"
-                : visibleDrafts.length <= 3
-                  ? "md:grid-cols-3"
-                  : visibleDrafts.length === 4
-                    ? "md:grid-cols-2 lg:grid-cols-4"
-                    : "md:grid-cols-3 lg:grid-cols-5"
-            )}
-          >
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:grid-cols-3">
             {visibleDrafts.map((style) => (
               <div
                 key={style.id}
