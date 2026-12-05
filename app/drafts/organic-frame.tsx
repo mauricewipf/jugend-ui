@@ -14,6 +14,7 @@ import {
   type FrameScale,
   type PaletteId,
 } from "./frame-geometry"
+import { TEASER_SVG_PATHS, type TeaserPathRole } from "./teaser-paths"
 
 function resolveColorToken(
   token: ColorToken | undefined,
@@ -363,5 +364,131 @@ export function OrganicHeading({
     >
       {children}
     </h3>
+  )
+}
+
+function getTeaserPathStyle(
+  role: TeaserPathRole,
+  palette: DraftPalette,
+  hovered: boolean
+): {
+  fill: string
+  stroke: string
+  strokeWidth?: number
+  strokeOpacity?: number
+} {
+  switch (role) {
+    case "surface":
+      return {
+        fill: hovered ? palette.surfaceHover : palette.surface,
+        stroke: "none",
+      }
+    case "frame":
+      return {
+        fill: palette.stem,
+        stroke: palette.stroke,
+        strokeWidth: palette.isDark ? 0.45 : 0.36,
+      }
+    case "leaf":
+      return {
+        fill: palette.leaf,
+        stroke: palette.stroke,
+        strokeWidth: 0.28,
+      }
+    case "petal":
+      return {
+        fill: palette.petalPrimary,
+        stroke: palette.stroke,
+        strokeWidth: 0.28,
+      }
+    case "accent":
+      return {
+        fill: palette.petalSecondary,
+        stroke: palette.stroke,
+        strokeWidth: 0.28,
+      }
+    case "secondary":
+      return {
+        fill: palette.stem,
+        stroke: palette.stroke,
+        strokeWidth: 0.28,
+      }
+    case "butterfly":
+      return {
+        fill: palette.center,
+        stroke: palette.stroke,
+        strokeWidth: 0.32,
+      }
+    case "butterflyVein":
+      return {
+        fill: "none",
+        stroke: palette.stroke,
+        strokeWidth: 0.2,
+        strokeOpacity: palette.isDark ? 0.72 : 0.65,
+      }
+    case "vein":
+      return {
+        fill: "none",
+        stroke: palette.stroke,
+        strokeWidth: 0.18,
+        strokeOpacity: palette.isDark ? 0.68 : 0.6,
+      }
+  }
+}
+
+export interface OrganicTeaserCardProps
+  extends React.HTMLAttributes<HTMLDivElement> {
+  paletteId: PaletteId
+}
+
+export function OrganicTeaserCard({
+  paletteId,
+  className,
+  style,
+  children,
+  ...props
+}: OrganicTeaserCardProps) {
+  const [hovered, setHovered] = React.useState(false)
+  const palette = DRAFT_PALETTES[paletteId]
+
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{ color: palette.text, ...style }}
+      className={cn(
+        "relative isolate aspect-[150/218] overflow-visible transition-transform duration-200 hover:-translate-y-0.5",
+        className
+      )}
+      {...props}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 150 218"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {TEASER_SVG_PATHS.map(([role, d], i) => {
+          const s = getTeaserPathStyle(role, palette, hovered)
+          return (
+            <path
+              key={i}
+              d={d}
+              fill={s.fill}
+              stroke={s.stroke}
+              strokeWidth={s.strokeWidth}
+              strokeOpacity={s.strokeOpacity}
+              className={
+                role === "surface" ? "transition-[fill] duration-200" : undefined
+              }
+            />
+          )
+        })}
+      </svg>
+      <div className="relative z-10 flex h-full w-full flex-col justify-center pl-[14%] pr-[34%]">
+        {children}
+      </div>
+    </div>
   )
 }

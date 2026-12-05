@@ -245,9 +245,7 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
   const showFullStalks = hasTopCrest && innerW >= 240
   const showWaistLeaves = hasSideFlourish && innerH >= 165
 
-  // Soft ground aligned inside the side stems, fading cleanly upward to 100% transparency
   const br = scale === "button" ? 10 : 14
-  const fillPath = `M ${f(x0 + 2)} ${f(y0 + 10)} L ${f(x1 - 2)} ${f(y0 + 10)} L ${f(x1 - 2)} ${f(y1 - br)} Q ${f(x1 - 2)} ${f(y1)} ${f(x1 - br - 2)} ${f(y1)} L ${f(x0 + br + 2)} ${f(y1)} Q ${f(x0 + 2)} ${f(y1)} ${f(x0 + 2)} ${f(y1 - br)} Z`
 
   const primaryStrokes: string[] = []
   const accentStrokes: string[] = []
@@ -290,59 +288,84 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
     }
   }
 
-  // Left & Right tall vertical flower stems + braided root-arch bottom!
+  // Left & Right tall vertical flower stems joined by a single graceful curved bottom line
   const budY = y0 + 14
-  const archH = showFullStalks ? 24 : 10
+  const archH = showFullStalks ? 10 : 5
 
-  // Left main stem curving gracefully into bottom braided arch across to right!
-  primaryStrokes.push(
-    `M ${f(x0 + 2)} ${f(budY)} C ${f(x0 + 1)} ${f(cy - 18)}, ${f(x0 + 3)} ${f(y1 - 38)}, ${f(x0 + 2)} ${f(y1 - 14)} C ${f(x0 + 2)} ${f(y1 + 2)}, ${f(x0 + 18)} ${f(y1 + 2)}, ${f(cx - innerW * 0.14)} ${f(y1 - 4)} C ${f(cx)} ${f(y1 - archH)}, ${f(cx + innerW * 0.18)} ${f(y1 + 2)}, ${f(x1 - 14)} ${f(y1)}`
-  )
-  // Right main stem mirroring into the intertwined bottom arch across to left!
-  primaryStrokes.push(
-    `M ${f(x1 - 2)} ${f(budY)} C ${f(x1 - 1)} ${f(cy - 18)}, ${f(x1 - 3)} ${f(y1 - 38)}, ${f(x1 - 2)} ${f(y1 - 14)} C ${f(x1 - 2)} ${f(y1 + 2)}, ${f(x1 - 18)} ${f(y1 + 2)}, ${f(cx + innerW * 0.14)} ${f(y1 - 4)} C ${f(cx)} ${f(y1 - archH)}, ${f(cx - innerW * 0.18)} ${f(y1 + 2)}, ${f(x0 + 14)} ${f(y1)}`
-  )
+  // Single continuous U-stem from left iris bud, gently arching along the bottom, up to right iris bud
+  const stemPath = [
+    `M ${f(x0 + 2)} ${f(budY)}`,
+    `C ${f(x0 + 1)} ${f(cy - 18)}, ${f(x0 + 3)} ${f(y1 - 38)}, ${f(x0 + 2)} ${f(y1 - br)}`,
+    `Q ${f(x0 + 2)} ${f(y1)} ${f(x0 + br + 2)} ${f(y1)}`,
+    `C ${f(cx - innerW * 0.16)} ${f(y1)}, ${f(cx - innerW * 0.08)} ${f(y1 - archH)}, ${f(cx)} ${f(y1 - archH)}`,
+    `C ${f(cx + innerW * 0.08)} ${f(y1 - archH)}, ${f(cx + innerW * 0.16)} ${f(y1)}, ${f(x1 - br - 2)} ${f(y1)}`,
+    `Q ${f(x1 - 2)} ${f(y1)} ${f(x1 - 2)} ${f(y1 - br)}`,
+    `C ${f(x1 - 3)} ${f(y1 - 38)}, ${f(x1 - 1)} ${f(cy - 18)}, ${f(x1 - 2)} ${f(budY)}`,
+  ].join(" ")
+  primaryStrokes.push(stemPath)
+
+  const cardFillPath = `${stemPath} Z`
 
   // Stylized blooming Art Nouveau Tulip / Iris Crowns atop BOTH pillars!
   const bSz = showFullStalks ? 14 : 9.5
-  const drawIrisCrown = (bx: number, by: number, dir: number) => {
+  const drawIrisCrown = (bx: number, by: number) => {
     // Center upright petal
     accentFills.push(leafShape(bx, by + 2, 0, -1, bSz * 1.15))
     // Outer cupping petals
     accentFills.push(leafShape(bx - 1, by + 3, -0.58, -0.82, bSz))
     accentFills.push(leafShape(bx + 1, by + 3, 0.58, -0.82, bSz))
-    // Graceful curled sepal tendril curving gently inward toward the open top
-    accentStrokes.push(
-      `M ${f(bx)} ${f(by + 6)} C ${f(bx + dir * 10)} ${f(by - 4)}, ${f(bx + dir * 24)} ${f(by - 8)}, ${f(bx + dir * (showFullStalks ? 38 : 18))} ${f(by - 2)}`
-    )
   }
 
-  drawIrisCrown(x0 + 2, budY, 1)
-  drawIrisCrown(x1 - 2, budY, -1)
+  drawIrisCrown(x0 + 2, budY)
+  drawIrisCrown(x1 - 2, budY)
 
-  // Mid-stalk inward-curving botanical leaves (ONLY on tall cards, just like Ref Row 3 Col 3!)
+  // Multi-size botanical buds sprouting alternately inward & outward along both vertical stems
+  const drawSideBud = (
+    sx: number,
+    attachY: number,
+    dir: number, // +1 right, -1 left
+    twigW: number,
+    twigH: number,
+    budSz: number
+  ) => {
+    const bx = sx + dir * twigW
+    const by = attachY - twigH
+    primaryStrokes.push(
+      `M ${f(sx)} ${f(attachY)} C ${f(sx)} ${f(attachY - twigH * 0.65)}, ${f(sx + dir * twigW * 0.55)} ${f(by + twigH * 0.15)}, ${f(bx)} ${f(by)}`
+    )
+    accentFills.push(leafShape(bx, by, dir * 0.72, -0.68, budSz))
+  }
+
   if (showWaistLeaves) {
-    // Left stalk curling leaf
-    primaryStrokes.push(
-      `M ${f(x0 + 2)} ${f(cy + 14)} C ${f(x0 + 2)} ${f(cy - 4)}, ${f(x0 + 16)} ${f(cy - 10)}, ${f(x0 + 22)} ${f(cy - 16)}`
-    )
-    accentFills.push(leafShape(x0 + 12, cy - 8, 0.72, -0.68, 10))
-    // Right stalk curling leaf
-    primaryStrokes.push(
-      `M ${f(x1 - 2)} ${f(cy + 14)} C ${f(x1 - 2)} ${f(cy - 4)}, ${f(x1 - 16)} ${f(cy - 10)}, ${f(x1 - 22)} ${f(cy - 16)}`
-    )
-    accentFills.push(leafShape(x1 - 12, cy - 8, -0.72, -0.68, 10))
-  }
-
-  // Extra braided secondary arch ring at bottom center on large cards
-  if (showFullStalks) {
-    accentStrokes.push(
-      `M ${f(cx - 52)} ${f(y1 + 1)} C ${f(cx - 24)} ${f(y1 - archH * 1.15)}, ${f(cx + 24)} ${f(y1 - archH * 1.15)}, ${f(cx + 52)} ${f(y1 + 1)}`
-    )
+    const budSpecs: Array<{
+      t: number
+      side: "in" | "out"
+      twigW: number
+      twigH: number
+      budSz: number
+    }> = [
+      { t: 0.27, side: "out", twigW: 7, twigH: 12, budSz: 6.5 },
+      { t: 0.46, side: "in", twigW: 11.5, twigH: 18, budSz: 11 },
+      { t: 0.66, side: "out", twigW: 9, twigH: 15, budSz: 9 },
+      { t: 0.83, side: "in", twigW: 8, twigH: 13, budSz: 7.5 },
+    ]
+    for (const spec of budSpecs) {
+      const ay = y0 + innerH * spec.t
+      const leftDir = spec.side === "in" ? 1 : -1
+      const rightDir = spec.side === "in" ? -1 : 1
+      drawSideBud(x0 + 2, ay, leftDir, spec.twigW, spec.twigH, spec.budSz)
+      drawSideBud(x1 - 2, ay, rightDir, spec.twigW, spec.twigH, spec.budSz)
+    }
+  } else if (innerH >= 80) {
+    // Medium tiles: two delicate buds in different sizes per side
+    drawSideBud(x0 + 2, y0 + innerH * 0.48, -1, 5.5, 9, 5.5)
+    drawSideBud(x1 - 2, y0 + innerH * 0.48, 1, 5.5, 9, 5.5)
+    drawSideBud(x0 + 2, y0 + innerH * 0.76, 1, 7, 11, 7)
+    drawSideBud(x1 - 2, y0 + innerH * 0.76, -1, 7, 11, 7)
   }
 
   return {
-    fillPath,
+    fillPath: cardFillPath,
     fadeDirection: "top",
     primaryStrokes,
     accentStrokes,
@@ -352,7 +375,7 @@ export function buildIris(opts: FrameBuildOptions): FramePaths {
     accentStrokeWidth: 1.3,
     hasTopCrest: showFullStalks,
     hasSideFlourish: showWaistLeaves,
-    hasBottomCrest: showFullStalks,
+    hasBottomCrest: false,
   }
 }
 
@@ -449,24 +472,6 @@ export function buildLibelle(opts: FrameBuildOptions): FramePaths {
 
   const primaryStrokes: string[] = [contour]
   const colorLayers: ColoredSvgLayer[] = []
-
-  // Delicate inner shoulder filigree hairline hugging the tapered shield corners
-  const innerInset = 4
-  const ir = Math.max(10, r - 4)
-  colorLayers.push({
-    d: `M ${f(x0 + ir + 12)} ${f(y0 + innerInset)} C ${f(x0 + ir * 0.45)} ${f(y0 + innerInset)}, ${f(x0 + innerInset)} ${f(y0 + ir * 0.45)}, ${f(x0 + innerInset)} ${f(y0 + ir + 16)}`,
-    fill: "none",
-    stroke: "stem",
-    strokeWidth: 1.0,
-    strokeOpacity: 0.65,
-  })
-  colorLayers.push({
-    d: `M ${f(x1 - ir - 12)} ${f(y0 + innerInset)} C ${f(x1 - ir * 0.45)} ${f(y0 + innerInset)}, ${f(x1 - innerInset)} ${f(y0 + ir * 0.45)}, ${f(x1 - innerInset)} ${f(y0 + ir + 16)}`,
-    fill: "none",
-    stroke: "stem",
-    strokeWidth: 1.0,
-    strokeOpacity: 0.65,
-  })
 
   // Elongated plique-à-jour corner dragonfly wings (dir = +1 points left, dir = -1 points right)
   const drawCornerWings = (wx: number, wy: number, dir: number, big: boolean) => {
@@ -565,20 +570,6 @@ export function buildLibelle(opts: FrameBuildOptions): FramePaths {
   if (showWings) {
     const dy = y0 - ch
 
-    // Flanking goldsmith filigree scrolls hugging the underside of the top arch
-    colorLayers.push({
-      d: `M ${f(cx - 12)} ${f(dy + 6)} C ${f(cx - 26)} ${f(dy + 12)}, ${f(cx - 42)} ${f(y0 + 3)}, ${f(cx - 56)} ${f(y0 + 3.5)}`,
-      fill: "none",
-      stroke: "stem",
-      strokeWidth: 1.25,
-    })
-    colorLayers.push({
-      d: `M ${f(cx + 12)} ${f(dy + 6)} C ${f(cx + 26)} ${f(dy + 12)}, ${f(cx + 42)} ${f(y0 + 3)}, ${f(cx + 56)} ${f(y0 + 3.5)}`,
-      fill: "none",
-      stroke: "stem",
-      strokeWidth: 1.25,
-    })
-
     // Left & right miniature dragonfly forewings + hindwings fanning out from the jewel thorax
     for (const side of [-1, 1]) {
       // Upper sculpted forewing
@@ -673,12 +664,6 @@ export function buildLibelle(opts: FrameBuildOptions): FramePaths {
 
   // Bottom winged jewel tail-clasp ornament (large cards)
   if (showBot) {
-    colorLayers.push({
-      d: `M ${f(cx - 42)} ${f(y1)} C ${f(cx - 24)} ${f(y1 - 6)}, ${f(cx - 12)} ${f(y1 + 6)}, ${f(cx)} ${f(y1 + 2)} C ${f(cx + 12)} ${f(y1 + 6)}, ${f(cx + 24)} ${f(y1 - 6)}, ${f(cx + 42)} ${f(y1)}`,
-      fill: "none",
-      stroke: "stem",
-      strokeWidth: 1.3,
-    })
     // Twin miniature tail-fins flanking bottom center
     colorLayers.push({
       d: leafShape(cx - 3, y1, -0.88, -0.42, 11),

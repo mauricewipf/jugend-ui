@@ -27,6 +27,7 @@ import {
   OrganicButton,
   OrganicCard,
   OrganicHeading,
+  OrganicTeaserCard,
 } from "./organic-frame"
 
 const PALETTE_IDS: PaletteId[] = [
@@ -204,6 +205,16 @@ export default function DraftsPage() {
                 {style.number} · {style.name}
               </a>
             ))}
+            <a
+              href="#draft-teaser"
+              style={{
+                backgroundColor: palette.surface,
+                borderColor: `${palette.stroke}35`,
+              }}
+              className="rounded-full border px-3 py-1 text-xs font-medium transition-opacity hover:opacity-80"
+            >
+              Teaser · Poster-Card
+            </a>
           </nav>
         </section>
 
@@ -742,6 +753,94 @@ export default function DraftsPage() {
               </div>
             </section>
           ))}
+
+          {/* Special Card Variant: Themeable Inline-SVG Teaser Poster Card (Option 1) */}
+          <section
+            id="draft-teaser"
+            style={{ borderColor: `${palette.stroke}28` }}
+            className="scroll-mt-20 space-y-8 border-t pt-12"
+          >
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  style={{ color: palette.mutedText }}
+                  className="text-xs font-semibold tracking-widest uppercase"
+                >
+                  Spezial-Variante · Card
+                </span>
+                <span
+                  style={{
+                    backgroundColor: palette.pillBg,
+                    color: palette.pillText,
+                    borderColor: `${palette.stroke}35`,
+                  }}
+                  className="rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+                >
+                  variant=&quot;teaser&quot; · Hochformat · 150:218 · Inline-SVG
+                </span>
+              </div>
+              <h2
+                className={cn(
+                  ambrosia.variable,
+                  "[font-family:var(--font-ambrosia),serif] text-3xl sm:text-4xl"
+                )}
+              >
+                Teaser — Illustrierte Schmetterlings-Poster-Card
+              </h2>
+              <p
+                style={{ color: palette.mutedText }}
+                className="max-w-3xl text-xs leading-relaxed sm:text-sm"
+              >
+                <strong>Option 1:</strong> Eine einzige themebare
+                Inline-SVG-Illustration mit semantischen Farb-Tokens statt 4
+                statischer Dateien — funktioniert automatisch in allen hellen
+                und dunklen Farbpaletten. Exklusiv als Hochformat-Variante für{" "}
+                <code>Card</code>.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div
+                style={{ color: palette.mutedText }}
+                className="text-xs font-medium tracking-wider uppercase"
+              >
+                Aktive Palette ({palette.label}) · verschiedene Größen
+              </div>
+              <div className="flex flex-wrap items-end gap-8">
+                <OrganicTeaserCard
+                  paletteId={paletteId}
+                  className="w-[180px] shrink-0"
+                >
+                  <OrganicHeading className="text-2xl">
+                    Frühling
+                  </OrganicHeading>
+                  <span
+                    style={{ color: palette.mutedText }}
+                    className="mt-1 block text-[11px]"
+                  >
+                    Kompakt · 180px
+                  </span>
+                </OrganicTeaserCard>
+
+                <OrganicTeaserCard
+                  paletteId={paletteId}
+                  className="w-[250px] shrink-0"
+                >
+                  <OrganicHeading className="text-4xl">
+                    Jugendstil
+                  </OrganicHeading>
+                  <span
+                    style={{ color: palette.mutedText }}
+                    className="mt-1.5 block text-xs leading-relaxed"
+                  >
+                    Groß · 250px
+                    <br />
+                    1895 · Wien
+                  </span>
+                </OrganicTeaserCard>
+              </div>
+            </div>
+          </section>
         </div>
       </main>
     </div>

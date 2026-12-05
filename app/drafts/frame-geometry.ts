@@ -12,7 +12,6 @@ export type DraftStyleId =
   | "synthese"
   | "iris"
   | "libelle"
-  | "peitschenhieb"
 
 export type PaletteId =
   | "koralle"
@@ -301,7 +300,7 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
     id: "asym_synthese",
     number: "1",
     name: "Asymmetrische Synthese",
-    badge: "Asymmetrisch · Geschlossen",
+    badge: 'variant="asymmetric" · Asymmetrisch · Geschlossen',
     tagline: "Pinsel-Asymmetrie + offene Schleifen + Iris-Blüten + Krone & Fächer",
     inspiration:
       "Kombiniert diagonalen Tusche-Schwung (oben links & unten rechts), offene Eckschlaufen (oben rechts & unten links), Wellenkrone oben, 5-Blatt-Fächer unten und grafische 3-Blatt-Irisblüten.",
@@ -312,7 +311,7 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
     id: "offene_kranz_synthese",
     number: "2",
     name: "Offene Kranz-Synthese",
-    badge: "Nach unten offen",
+    badge: 'variant="crown" · Nach unten offen',
     tagline: "Obere Schleifen-Rosetten, Muschelkrone & offene Peitschen-Füße",
     inspiration:
       "Vereint geschwungene obere Schleifen-Ecken, Blüten-Rosetten und Muschelkrone mit nach außen ausschwingenden offenen Füßen und weich nach unten ausfadendem Hintergrund.",
@@ -323,7 +322,7 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
     id: "synthese",
     number: "3",
     name: "Jugend-Synthese",
-    badge: "Symmetrisch · Geschlossen",
+    badge: 'variant="synthesis" (jugend) · Symmetrisch · Geschlossen',
     tagline: "Offene Eckschlaufen, Innen-Voluten, Wellenkrone & 5-Blatt-Fächer",
     inspiration:
       "Symmetrischer Jugendstil-Rahmen mit offenen Eckschlaufen, feinen Innen-Voluten, Wellenkrone mit Tropfenknospe oben und einem 5-Blatt-Fächer unten.",
@@ -334,7 +333,7 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
     id: "iris",
     number: "4",
     name: "Iris-Säulen",
-    badge: "Nach oben offen",
+    badge: 'variant="iris" · Nach oben offen',
     tagline: "Zwei Blumen-Stängel ohne Oberkante & geflochtener Wurzelbogen",
     inspiration:
       "Oben völlig offen mit sanft nach oben ausfadendem Hintergrund, seitlich blühende Iris-Säulen und unten ein verflochtener Wurzelbogen.",
@@ -345,23 +344,12 @@ export const DRAFT_STYLES: DraftStyleMeta[] = [
     id: "libelle",
     number: "5",
     name: "Libelle",
-    badge: "Juwelierkunst",
+    badge: 'variant="dragonfly" · Juwelierkunst',
     tagline: "Plique-à-jour Libellen-Krone, geäderte Flügel & Wellen-Buttons",
     inspiration:
       "Inspiriert von René Laliques berühmten Jugendstil-Broschen: plastische Libelle mit Korallen-Cabochon, Fühlern & fein geäderten Emaille-Flügeln auf dem Scheitelbogen sowie geschwungenen Flügel-Ecken.",
     responsiveNotes:
       "Große Cards tragen die komplette Libellen-Krone, Doppel-Flügelpaare und Schwanz-Juwel; kleine Kacheln schrumpfen auf zarte Einzelflügel und Buttons nutzen das flüssige Wellenband mit eingerollten Enden.",
-  },
-  {
-    id: "peitschenhieb",
-    number: "6",
-    name: "Peitschenhieb",
-    badge: "Klassisch · Voluten",
-    tagline: "Organischer Jugendstil-Schwung mit Voluten-Ecken",
-    inspiration:
-      "Fließende Jugendstil-S-Kurven statt harter Ecken mit geschwungenen Voluten-Ohren und symmetrischer Wellen-Krone.",
-    responsiveNotes:
-      "Bei großen Cards öffnet sich oben eine symmetrische Wellen-Krone und unten ein feiner Gegenschwung. Kompakt schrumpft der Rahmen auf schlanke Voluten-Ecken.",
   },
 ]
 
@@ -388,192 +376,6 @@ export interface FrameBuildOptions {
   forceSideFlourish?: boolean
 }
 
-const f = (n: number) => Number(n.toFixed(2))
-
-function computeFlags(opts: FrameBuildOptions) {
-  const { width, height, scale, forceTopCrest, forceSideFlourish } = opts
-  if (scale === "button") {
-    return {
-      hasTopCrest: false,
-      hasSideFlourish: false,
-      hasBottomCrest: false,
-    }
-  }
-  const hasTopCrest =
-    forceTopCrest !== undefined ? forceTopCrest : width >= 300 && height >= 120
-  const hasSideFlourish =
-    forceSideFlourish !== undefined
-      ? forceSideFlourish
-      : height >= 205 && width >= 250
-  const hasBottomCrest =
-    forceTopCrest !== undefined
-      ? forceTopCrest && height >= 180
-      : width >= 330 && height >= 190
-  return { hasTopCrest, hasSideFlourish, hasBottomCrest }
-}
-
-/**
- * Draft 02: "Peitschenhieb"
- * Inspired by reference sheet Row 1 Col 1 & Row 3 Col 1:
- * - Sweeping whiplash corner volutes with calligraphic ribbon thickness accents
- * - Large cards: expressive Art Nouveau wave-crest at top center & subtle swell at bottom center
- * - Small tiles / buttons: pure whiplash corner scrolls, unbroken connecting line
- */
-function buildPeitschenhieb(opts: FrameBuildOptions): FramePaths {
-  const { width: w, height: h, scale } = opts
-  const { hasTopCrest, hasBottomCrest } = computeFlags(opts)
-
-  const m = scale === "button" ? 5 : 11
-  const x0 = m
-  const x1 = Math.max(x0 + 28, w - m)
-  const y0 = m
-  const y1 = Math.max(y0 + 22, h - m)
-  const cx = (x0 + x1) / 2
-  const innerW = x1 - x0
-  const innerH = y1 - y0
-
-  const c =
-    scale === "button"
-      ? Math.min(13, innerH * 0.36, innerW * 0.16)
-      : Math.min(28, innerH * 0.25, innerW * 0.18)
-  const s = c * 0.36 // outward whiplash swell
-
-  // Main outer flowing frame path (rounded organic whiplash silhouette)
-  const main: string[] = []
-  main.push(`M ${f(x0 + c)} ${f(y0)}`)
-
-  // Top edge with responsive whiplash wave crest
-  const showTop = hasTopCrest && innerW >= 240
-  if (showTop) {
-    const cw = Math.min(68, innerW * 0.22)
-    const ch = Math.min(16, cw * 0.24)
-    main.push(`L ${f(cx - cw)} ${f(y0)}`)
-    main.push(
-      `C ${f(cx - cw * 0.65)} ${f(y0)}, ${f(cx - cw * 0.48)} ${f(y0 - ch)}, ${f(cx - cw * 0.24)} ${f(y0 - ch * 0.72)}`
-    )
-    main.push(
-      `C ${f(cx - cw * 0.1)} ${f(y0 - ch * 0.55)}, ${f(cx - cw * 0.08)} ${f(y0 - ch * 1.15)}, ${f(cx)} ${f(y0 - ch * 1.25)}`
-    )
-    main.push(
-      `C ${f(cx + cw * 0.08)} ${f(y0 - ch * 1.15)}, ${f(cx + cw * 0.1)} ${f(y0 - ch * 0.55)}, ${f(cx + cw * 0.24)} ${f(y0 - ch * 0.72)}`
-    )
-    main.push(
-      `C ${f(cx + cw * 0.48)} ${f(y0 - ch)}, ${f(cx + cw * 0.65)} ${f(y0)}, ${f(cx + cw)} ${f(y0)}`
-    )
-  }
-  main.push(`L ${f(x1 - c)} ${f(y0)}`)
-
-  // Top-right whiplash ear
-  main.push(
-    `C ${f(x1 - c * 0.35)} ${f(y0)}, ${f(x1 - c * 0.12)} ${f(y0 - s)}, ${f(x1 + s * 0.65)} ${f(y0 - s * 0.65)}`
-  )
-  main.push(
-    `C ${f(x1 + s * 1.15)} ${f(y0 - s * 0.18)}, ${f(x1 + s * 0.7)} ${f(y0 + c * 0.42)}, ${f(x1)} ${f(y0 + c * 0.68)}`
-  )
-  main.push(`C ${f(x1 - s * 0.2)} ${f(y0 + c * 0.78)}, ${f(x1)} ${f(y0 + c * 0.92)}, ${f(x1)} ${f(y0 + c * 1.15)}`)
-
-  // Right vertical rail
-  main.push(`L ${f(x1)} ${f(y1 - c * 1.05)}`)
-
-  // Bottom-right whiplash ear
-  main.push(
-    `C ${f(x1)} ${f(y1 - c * 0.4)}, ${f(x1 + s * 0.95)} ${f(y1 - s * 0.15)}, ${f(x1 + s * 0.55)} ${f(y1 + s * 0.6)}`
-  )
-  main.push(
-    `C ${f(x1 + s * 0.15)} ${f(y1 + s * 1.05)}, ${f(x1 - c * 0.4)} ${f(y1 + s * 0.35)}, ${f(x1 - c)} ${f(y1)}`
-  )
-
-  // Bottom edge with optional subtle companion dip
-  const showBot = hasBottomCrest && innerW >= 260
-  if (showBot) {
-    const bw = Math.min(48, innerW * 0.16)
-    const bh = 9
-    main.push(`L ${f(cx + bw)} ${f(y1)}`)
-    main.push(
-      `C ${f(cx + bw * 0.55)} ${f(y1)}, ${f(cx + bw * 0.35)} ${f(y1 + bh)}, ${f(cx)} ${f(y1 + bh * 0.45)}`
-    )
-    main.push(
-      `C ${f(cx - bw * 0.35)} ${f(y1 + bh)}, ${f(cx - bw * 0.55)} ${f(y1)}, ${f(cx - bw)} ${f(y1)}`
-    )
-  }
-  main.push(`L ${f(x0 + c)} ${f(y1)}`)
-
-  // Bottom-left whiplash ear
-  main.push(
-    `C ${f(x0 + c * 0.4)} ${f(y1 + s * 0.35)}, ${f(x0 - s * 0.15)} ${f(y1 + s * 1.05)}, ${f(x0 - s * 0.55)} ${f(y1 + s * 0.6)}`
-  )
-  main.push(
-    `C ${f(x0 - s * 0.95)} ${f(y1 - s * 0.15)}, ${f(x0)} ${f(y1 - c * 0.4)}, ${f(x0)} ${f(y1 - c * 1.05)}`
-  )
-
-  // Left vertical rail
-  main.push(`L ${f(x0)} ${f(y0 + c * 1.15)}`)
-
-  // Top-left whiplash ear
-  main.push(
-    `C ${f(x0)} ${f(y0 + c * 0.92)}, ${f(x0 + s * 0.2)} ${f(y0 + c * 0.78)}, ${f(x0)} ${f(y0 + c * 0.68)}`
-  )
-  main.push(
-    `C ${f(x0 - s * 0.7)} ${f(y0 + c * 0.42)}, ${f(x0 - s * 1.15)} ${f(y0 - s * 0.18)}, ${f(x0 - s * 0.65)} ${f(y0 - s * 0.65)}`
-  )
-  main.push(
-    `C ${f(x0 + c * 0.12)} ${f(y0 - s)}, ${f(x0 + c * 0.35)} ${f(y0)}, ${f(x0 + c)} ${f(y0)} Z`
-  )
-
-  // Inner calligraphic volute curls at all 4 corners (give lush Jugendstil motion)
-  const accentStrokes: string[] = []
-  const vc = c * 0.78
-  // TL volute curl
-  accentStrokes.push(
-    `M ${f(x0 + vc * 1.25)} ${f(y0 + 3.5)} C ${f(x0 + vc * 0.45)} ${f(y0 + 3.5)}, ${f(x0 + 3.5)} ${f(y0 + vc * 0.45)}, ${f(x0 + 3.5)} ${f(y0 + vc * 1.15)}`
-  )
-  accentStrokes.push(
-    `M ${f(x0 + vc * 0.72)} ${f(y0 + vc * 0.28)} C ${f(x0 + vc * 0.26)} ${f(y0 + vc * 0.2)}, ${f(x0 + vc * 0.18)} ${f(y0 + vc * 0.72)}, ${f(x0 + vc * 0.56)} ${f(y0 + vc * 0.68)} C ${f(x0 + vc * 0.76)} ${f(y0 + vc * 0.65)}, ${f(x0 + vc * 0.7)} ${f(y0 + vc * 0.42)}, ${f(x0 + vc * 0.5)} ${f(y0 + vc * 0.46)}`
-  )
-  // TR volute curl
-  accentStrokes.push(
-    `M ${f(x1 - vc * 1.25)} ${f(y0 + 3.5)} C ${f(x1 - vc * 0.45)} ${f(y0 + 3.5)}, ${f(x1 - 3.5)} ${f(y0 + vc * 0.45)}, ${f(x1 - 3.5)} ${f(y0 + vc * 1.15)}`
-  )
-  accentStrokes.push(
-    `M ${f(x1 - vc * 0.72)} ${f(y0 + vc * 0.28)} C ${f(x1 - vc * 0.26)} ${f(y0 + vc * 0.2)}, ${f(x1 - vc * 0.18)} ${f(y0 + vc * 0.72)}, ${f(x1 - vc * 0.56)} ${f(y0 + vc * 0.68)} C ${f(x1 - vc * 0.76)} ${f(y0 + vc * 0.65)}, ${f(x1 - vc * 0.7)} ${f(y0 + vc * 0.42)}, ${f(x1 - vc * 0.5)} ${f(y0 + vc * 0.46)}`
-  )
-  // BR volute curl
-  accentStrokes.push(
-    `M ${f(x1 - vc * 1.1)} ${f(y1 - 3.5)} C ${f(x1 - vc * 0.4)} ${f(y1 - 3.5)}, ${f(x1 - 3.5)} ${f(y1 - vc * 0.4)}, ${f(x1 - 3.5)} ${f(y1 - vc * 0.95)}`
-  )
-  // BL volute curl
-  accentStrokes.push(
-    `M ${f(x0 + vc * 1.1)} ${f(y1 - 3.5)} C ${f(x0 + vc * 0.4)} ${f(y1 - 3.5)}, ${f(x0 + 3.5)} ${f(y1 - vc * 0.4)}, ${f(x0 + 3.5)} ${f(y1 - vc * 0.95)}`
-  )
-
-  const accentFills: string[] = []
-  if (showTop) {
-    const cw = Math.min(68, innerW * 0.22)
-    const ch = Math.min(16, cw * 0.24)
-    // Inner ribbon scroll beneath top crest
-    accentStrokes.push(
-      `M ${f(cx - cw * 0.52)} ${f(y0 + 3.5)} C ${f(cx - cw * 0.25)} ${f(y0 + 3.5)}, ${f(cx - cw * 0.16)} ${f(y0 - ch * 0.25)}, ${f(cx)} ${f(y0 - ch * 0.52)} C ${f(cx + cw * 0.16)} ${f(y0 - ch * 0.25)}, ${f(cx + cw * 0.25)} ${f(y0 + 3.5)}, ${f(cx + cw * 0.52)} ${f(y0 + 3.5)}`
-    )
-    // Small calligraphic droplet in top crest
-    accentFills.push(
-      `M ${f(cx)} ${f(y0 - ch * 0.96)} C ${f(cx + 3.2)} ${f(y0 - ch * 0.52)}, ${f(cx + 2.8)} ${f(y0 - ch * 0.18)}, ${f(cx)} ${f(y0 - ch * 0.12)} C ${f(cx - 2.8)} ${f(y0 - ch * 0.18)}, ${f(cx - 3.2)} ${f(y0 - ch * 0.52)}, ${f(cx)} ${f(y0 - ch * 0.96)} Z`
-    )
-  }
-
-  const mainPath = main.join(" ")
-  return {
-    fillPath: mainPath,
-    primaryStrokes: [mainPath],
-    accentStrokes,
-    accentFills,
-    strokeWidth: scale === "button" ? 1.65 : 2.1,
-    accentStrokeWidth: scale === "button" ? 1.0 : 1.25,
-    hasTopCrest: showTop,
-    hasSideFlourish: false,
-    hasBottomCrest: showBot,
-  }
-}
-
 export function buildDraftFramePaths(
   style: DraftStyleId,
   opts: FrameBuildOptions
@@ -589,7 +391,5 @@ export function buildDraftFramePaths(
       return buildIris(opts)
     case "libelle":
       return buildLibelle(opts)
-    case "peitschenhieb":
-      return buildPeitschenhieb(opts)
   }
 }
