@@ -658,22 +658,27 @@ function ShowcaseInner() {
               <div className="space-y-5">
                 <div className="space-y-2.5">
                   <span className="text-xs text-[var(--jugend-muted)]">
-                    <code>variant=&quot;jugend&quot;</code> ·{" "}
-                    <code>variant=&quot;whiplash&quot;</code> (waves)
+                    <code>variant=&quot;jugend&quot;</code>
                   </span>
                   <Skeleton className="h-8 w-2/3" />
-                  <Skeleton className="h-24 w-full" />
+                  <Skeleton className="h-28 w-full" />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-xs text-[var(--jugend-muted)]">
+                    <code>variant=&quot;whiplash&quot;</code>
+                  </span>
+                  <Skeleton variant="whiplash" className="h-24 w-full" />
                 </div>
                 <div className="space-y-1.5">
                   <span className="text-xs text-[var(--jugend-muted)]">
                     <code>variant=&quot;canopy&quot;</code> ·{" "}
-                    <code>variant=&quot;iris&quot;</code> (scallops)
+                    <code>variant=&quot;iris&quot;</code>
                   </span>
                   <Skeleton variant="canopy" className="h-24 w-full" />
                 </div>
                 <div className="space-y-1.5">
                   <span className="text-xs text-[var(--jugend-muted)]">
-                    <code>variant=&quot;dragonfly&quot;</code> (diamonds)
+                    <code>variant=&quot;dragonfly&quot;</code>
                   </span>
                   <Skeleton variant="dragonfly" className="h-24 w-full" />
                 </div>
