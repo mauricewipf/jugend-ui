@@ -140,3 +140,22 @@
   --input: color-mix(in oklab, var(--jugend-ink) 28%, transparent);
   --ring: var(--jugend-stroke-accent);
 }
+
+@keyframes jugend-shimmer {
+  0% {
+    transform: translate3d(-75%, 75%, 0);
+  }
+  100% {
+    transform: translate3d(75%, -75%, 0);
+  }
+}
+
+@keyframes jugend-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

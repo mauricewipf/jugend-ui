@@ -7,9 +7,10 @@ import type { JugendFrameStyle } from "@/lib/jugend-frame/types"
 import { cn } from "@/lib/utils"
 
 export type SkeletonPattern = "damask" | "waves" | "scallops" | "diamonds" | "none"
+export type SkeletonAnimation = "shimmer" | "breathe" | "pulse" | "none"
 
 const patternedSkeletonBase =
-  "relative overflow-hidden rounded-md bg-[var(--jugend-pill-bg)] animate-pulse motion-reduce:animate-none"
+  "relative overflow-hidden rounded-md bg-[var(--jugend-pill-bg)]"
 
 const skeletonVariants = cva("shrink-0", {
   variants: {
@@ -347,27 +348,52 @@ function Skeleton({
   className,
   variant = "jugend",
   pattern,
+  animation,
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof skeletonVariants> & {
     pattern?: SkeletonPattern
+    animation?: SkeletonAnimation
   }) {
   const resolved = (variant ?? "jugend") as JugendFrameStyle | "default"
   const isOrganic = resolved !== "default"
   const resolvedPattern: SkeletonPattern = isOrganic
     ? (pattern ?? DEFAULT_PATTERN_BY_STYLE[resolved])
     : "none"
+  const resolvedAnimation: SkeletonAnimation = isOrganic
+    ? (animation ?? (resolved === "jugend" ? "shimmer" : "breathe"))
+    : (animation ?? "pulse")
+
+  const animationClass =
+    resolvedAnimation === "breathe"
+      ? "animate-[jugend-breathe_2.4s_ease-in-out_infinite] motion-reduce:animate-none"
+      : resolvedAnimation === "pulse" && isOrganic
+        ? "animate-pulse motion-reduce:animate-none"
+        : resolvedAnimation === "none"
+          ? "animate-none"
+          : undefined
 
   return (
     <div
       data-slot="skeleton"
       data-variant={resolved}
       data-pattern={isOrganic ? resolvedPattern : undefined}
-      className={cn(skeletonVariants({ variant: resolved }), className)}
+      data-animation={resolvedAnimation}
+      className={cn(
+        skeletonVariants({ variant: resolved }),
+        animationClass,
+        className
+      )}
       {...props}
     >
       {isOrganic && resolvedPattern !== "none" && (
         <SkeletonPatternFill pattern={resolvedPattern} />
+      )}
+      {isOrganic && resolvedAnimation === "shimmer" && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-1/2 bg-[linear-gradient(45deg,transparent_28%,color-mix(in_oklab,var(--jugend-surface)_62%,transparent)_50%,transparent_72%)] animate-[jugend-shimmer_2.8s_ease-in-out_infinite] motion-reduce:hidden"
+        />
       )}
     </div>
   )

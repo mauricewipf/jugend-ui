@@ -195,14 +195,32 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Art Nouveau skeleton placeholders with pulsing inline-SVG patterns (damask for jugend, waves for whiplash, scallops for canopy/iris, diamonds for dragonfly).",
+      "description": "Art Nouveau skeleton placeholders with inline-SVG patterns (shimmering damask for jugend; gently breathing waves, scallops, and diamonds for whiplash, canopy, iris, and dragonfly).",
       "registryDependencies": ["jugend-frame"],
       "files": [
         {
           "path": "components/ui/skeleton.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@keyframes jugend-shimmer": {
+          "0%": {
+            "transform": "translate3d(-75%, 75%, 0)"
+          },
+          "100%": {
+            "transform": "translate3d(75%, -75%, 0)"
+          }
+        },
+        "@keyframes jugend-breathe": {
+          "0%, 100%": {
+            "opacity": "1"
+          },
+          "50%": {
+            "opacity": "0.45"
+          }
+        }
+      }
     },
     {
       "name": "separator",
