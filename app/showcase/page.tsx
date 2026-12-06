@@ -654,20 +654,63 @@ function ShowcaseInner() {
             <Heading level={3} className="text-2xl">
               Skeleton
             </Heading>
-            <div className="max-w-xl space-y-5">
-              <div className="space-y-2.5">
-                <span className="text-xs text-[var(--jugend-muted)]">
-                  <code>variant=&quot;jugend&quot;</code>
-                </span>
-                <Skeleton className="h-8 w-2/3" />
-                <Skeleton className="h-24 w-full" />
+            <div className="grid items-start gap-8 lg:grid-cols-2">
+              <div className="space-y-5">
+                <div className="space-y-2.5">
+                  <span className="text-xs text-[var(--jugend-muted)]">
+                    <code>variant=&quot;jugend&quot;</code> ·{" "}
+                    <code>variant=&quot;whiplash&quot;</code> (waves)
+                  </span>
+                  <Skeleton className="h-8 w-2/3" />
+                  <Skeleton className="h-24 w-full" />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-xs text-[var(--jugend-muted)]">
+                    <code>variant=&quot;canopy&quot;</code> ·{" "}
+                    <code>variant=&quot;iris&quot;</code> (scallops)
+                  </span>
+                  <Skeleton variant="canopy" className="h-24 w-full" />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-xs text-[var(--jugend-muted)]">
+                    <code>variant=&quot;dragonfly&quot;</code> (diamonds)
+                  </span>
+                  <Skeleton variant="dragonfly" className="h-24 w-full" />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="text-xs text-[var(--jugend-muted)]">
+                    <code>variant=&quot;default&quot;</code>
+                  </span>
+                  <Skeleton variant="default" className="h-8 w-2/3" />
+                </div>
               </div>
-              <div className="space-y-1.5">
-                <span className="text-xs text-[var(--jugend-muted)]">
-                  <code>variant=&quot;default&quot;</code>
-                </span>
-                <Skeleton variant="default" className="h-8 w-2/3" />
-              </div>
+
+              <Card variant="jugend">
+                <CardMedia inset>
+                  <Skeleton className="aspect-video w-full rounded-none" />
+                </CardMedia>
+                <CardHeader>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle>Botanical Iris Plate</CardTitle>
+                    <Badge variant="secondary">Loading Media</Badge>
+                  </div>
+                  <CardDescription>
+                    Lithograph study · Vienna Secession, 1898
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="text-sm leading-relaxed">
+                  Use <code>&lt;Skeleton /&gt;</code> inside{" "}
+                  <code>&lt;CardMedia&gt;</code> as a patterned placeholder
+                  while artwork loads.
+                </CardContent>
+                <CardFooter className="gap-3">
+                  <Button variant="jugend" emphasized>
+                    <SparklesIcon className="size-4" />
+                    Inspect Plate
+                  </Button>
+                  <Button variant="jugend">Save</Button>
+                </CardFooter>
+              </Card>
             </div>
             <InstallSnippet name="skeleton" />
           </div>

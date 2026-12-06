@@ -195,7 +195,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Art Nouveau framed skeleton placeholder that adapts automatically to any width and height.",
+      "description": "Art Nouveau skeleton placeholders with pulsing inline-SVG patterns (waves for jugend/whiplash, scallops for canopy/iris, diamonds for dragonfly).",
       "registryDependencies": ["jugend-frame"],
       "files": [
         {
