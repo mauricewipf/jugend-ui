@@ -87,6 +87,23 @@ export function Example() {
         </p>
       </header>
 
+      {/* Release Video */}
+      <section className="mx-auto w-full max-w-4xl">
+        <Card variant="whiplash" className="p-4 sm:p-7">
+          <div className="overflow-hidden rounded-md border border-[var(--jugend-ink)]/20 bg-[var(--jugend-surface)]">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/jugend-ui-thumbnail.png"
+              className="block aspect-video w-full"
+            >
+              <source src="/jugend-ui-release.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </Card>
+      </section>
+
       {/* 4 Season Themes — Interactive Inline-SVG Teaser Cards */}
       <section className="space-y-6">
         <div className="space-y-1 text-center">

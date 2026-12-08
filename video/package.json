@@ -1,0 +1,33 @@
+{
+  "name": "jugend-ui-video",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts JugendUIRelease out/jugend-ui-release.mp4 --codec=h264 --crf=18",
+    "render:portrait": "remotion render src/index.ts JugendUIReleasePortrait out/jugend-ui-release-9x16.mp4 --codec=h264 --crf=18",
+    "render:thumbnail": "remotion still src/index.ts JugendUIThumbnail out/jugend-ui-thumbnail.png",
+    "still": "remotion still src/index.ts JugendUIRelease"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.286",
+    "@remotion/tailwind-v4": "^4.0.286",
+    "@remotion/transitions": "^4.0.286",
+    "@tailwindcss/postcss": "^4",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^0.563.0",
+    "radix-ui": "^1.4.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "^4.0.286",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

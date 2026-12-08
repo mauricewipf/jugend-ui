@@ -66,6 +66,7 @@ export function Example() {
 
 - **Ambrosia** ([Font Library](https://fontlibrary.org/en/font/ambrosia)) — OFL, bundled for `Heading` and framed display titles
 - **Procedural inline-SVG frames** — MIT-licensed with the code
+- **Release video soundtrack** — *The Language of Flowers – Romantic Neo-Classical Waltz* by MoonpetalMedia (Jaida Grace) via [Pixabay Music](https://pixabay.com/music/beautiful-plays-the-language-of-flowers-romantic-neo-classical-waltz-542830/) (Pixabay Content License)
 
 ## Contributing
 
