@@ -19,13 +19,12 @@ import { Heading } from "@/components/ui/heading"
 import { Separator } from "@/components/ui/separator"
 import { JUGEND_STYLES, JUGEND_THEMES } from "@/lib/jugend-frame"
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jugend-ui.vercel.app"
+const REGISTRY_REPO = "mauricewipf/jugend-ui"
 
 export default function LandingPage() {
   const { mode, toggleMode } = useJugendThemeState()
 
-  const installSnippet = `bunx shadcn@latest add ${SITE_URL}/r/card.json ${SITE_URL}/r/button.json`
+  const installSnippet = `bunx shadcn@latest add ${REGISTRY_REPO}/card ${REGISTRY_REPO}/button`
   const usageSnippet = `import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -36,7 +35,7 @@ export function Example() {
         <CardTitle>Secession Pavilion</CardTitle>
       </CardHeader>
       <CardContent>
-        <Button variant="dragonfly" emphasized>Explore</Button>
+        <Button variant="whiplash" emphasized>Explore</Button>
       </CardContent>
     </Card>
   )
@@ -200,7 +199,7 @@ export function Example() {
                 <CardTitle>Secession Pavilion</CardTitle>
               </CardHeader>
               <CardContent>
-                <Button variant="dragonfly" emphasized>
+                <Button variant="whiplash" emphasized>
                   Explore
                 </Button>
               </CardContent>

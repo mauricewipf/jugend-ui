@@ -8,7 +8,7 @@ import {
   type FrameScale,
   type JugendFrameStyle,
 } from "@/lib/jugend-frame"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 export interface ElementSize {
   width: number

@@ -140,15 +140,23 @@
           "--input": "color-mix(in oklab, var(--jugend-ink) 28%, transparent)",
           "--ring": "var(--jugend-stroke-accent)"
         }
-      }
+      },
+      "dependencies": [
+        "cn"
+      ]
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
       "description": "Art Nouveau button with 5 procedural inline-SVG organic frame styles (jugend default, whiplash, canopy, iris, dragonfly) and emphasized state.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/button.tsx",
@@ -161,8 +169,14 @@
       "type": "registry:ui",
       "title": "Button Group",
       "description": "Unified Art Nouveau inline-SVG framed button group with flat inner segments, fine ink dividers, and emphasized active state.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame", "button"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame",
+        "mauricewipf/jugend-ui/button"
+      ],
       "files": [
         {
           "path": "components/ui/button-group.tsx",
@@ -175,7 +189,9 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Art Nouveau card with 5 procedural inline-SVG organic frame styles plus themeable butterfly teaser poster card.",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/card.tsx",
@@ -189,6 +205,9 @@
           "path": "lib/jugend-frame/teaser-paths.ts",
           "type": "registry:lib"
         }
+      ],
+      "dependencies": [
+        "cn"
       ]
     },
     {
@@ -196,8 +215,13 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Art Nouveau inline-SVG framed badge with optional emphasized styling.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/badge.tsx",
@@ -210,7 +234,9 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "Art Nouveau skeleton placeholders with inline-SVG patterns (shimmering damask for jugend; gently breathing waves, scallops, and diamonds for whiplash, canopy, iris, and dragonfly).",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/skeleton.tsx",
@@ -234,15 +260,23 @@
             "opacity": "0.45"
           }
         }
-      }
+      },
+      "dependencies": [
+        "cn"
+      ]
     },
     {
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
       "description": "Art Nouveau inline-SVG dividers: jugend (finial bud), canopy (fleuron medallion), iris (botanical stalk with blooms & buds), and dragonfly (straight rule with dragonfly jewel).",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/separator.tsx",
@@ -255,7 +289,9 @@
       "type": "registry:ui",
       "title": "Heading",
       "description": "Jugendstil display heading using the Ambrosia OFL font with optional flourish ornament and framed plaque.",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/heading-jugend.tsx",
@@ -279,6 +315,9 @@
           "type": "registry:file",
           "target": "~/assets/fonts/ambrosia/OFL.txt"
         }
+      ],
+      "dependencies": [
+        "cn"
       ]
     },
     {
@@ -286,8 +325,13 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Art Nouveau tabs with framed active trigger and procedural framed content panel.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/tabs.tsx",
@@ -300,8 +344,14 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "Art Nouveau accordion enclosed in a unified outer procedural frame (defaults to iris; supports all 5 organic frame styles).",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/accordion.tsx",
@@ -314,8 +364,14 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "Art Nouveau breadcrumb trail with organic stem-and-bud separators.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/breadcrumb.tsx",
@@ -328,8 +384,13 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Art Nouveau pagination with emphasized procedural frame on the active page.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/pagination.tsx",
@@ -342,12 +403,17 @@
       "type": "registry:ui",
       "title": "Alert",
       "description": "Art Nouveau framed alert callout with default and destructive tones.",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/alert.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "cn"
       ]
     },
     {
@@ -355,8 +421,14 @@
       "type": "registry:ui",
       "title": "Alert Dialog",
       "description": "Art Nouveau framed confirmation alert dialog.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame", "button"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame",
+        "mauricewipf/jugend-ui/button"
+      ],
       "files": [
         {
           "path": "components/ui/alert-dialog.tsx",
@@ -369,8 +441,14 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "Art Nouveau framed modal dialog.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/dialog.tsx",
@@ -383,8 +461,14 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "Art Nouveau framed slide-over drawer sheet.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/sheet.tsx",
@@ -397,8 +481,14 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "Art Nouveau framed contextual dropdown menu.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/dropdown-menu.tsx",
@@ -411,8 +501,13 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Art Nouveau framed floating popover.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/popover.tsx",
@@ -425,8 +520,13 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "Art Nouveau framed inline-SVG tooltip.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/tooltip.tsx",
@@ -439,8 +539,13 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "Art Nouveau circular botanical halo medallion avatar.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/avatar.tsx",
@@ -453,8 +558,13 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "Art Nouveau procedural inline-SVG gauge progress bar.",
-      "dependencies": ["radix-ui"],
-      "registryDependencies": ["jugend-frame"],
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/progress.tsx",
@@ -467,12 +577,17 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "Art Nouveau framed responsive table with horizontal scroll container.",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/table.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "cn"
       ]
     },
     {
@@ -480,12 +595,17 @@
       "type": "registry:ui",
       "title": "Blockquote",
       "description": "Art Nouveau framed blockquote with organic quote ornament.",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/blockquote.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "cn"
       ]
     },
     {
@@ -493,12 +613,17 @@
       "type": "registry:ui",
       "title": "Empty",
       "description": "Art Nouveau framed empty state container.",
-      "registryDependencies": ["jugend-frame"],
+      "registryDependencies": [
+        "mauricewipf/jugend-ui/jugend-frame"
+      ],
       "files": [
         {
           "path": "components/ui/empty.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "cn"
       ]
     }
   ]

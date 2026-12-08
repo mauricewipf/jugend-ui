@@ -5,7 +5,7 @@ import { Slot } from "radix-ui"
 import * as React from "react"
 
 import { isJugendFrameStyle, type JugendFrameStyle } from "@/lib/jugend-frame"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 import { JugendFrameOverlay } from "./jugend-frame"
 

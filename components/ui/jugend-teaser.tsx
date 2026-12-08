@@ -4,7 +4,7 @@ import {
   TEASER_SVG_PATHS,
   type TeaserPathRole,
 } from "@/lib/jugend-frame/teaser-paths"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 interface TeaserPathStyle {
   fill: string

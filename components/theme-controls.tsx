@@ -8,7 +8,7 @@ import {
   type JugendMode,
   type JugendThemeId,
 } from "@/lib/jugend-frame"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 function isThemeId(value: string | null | undefined): value is JugendThemeId {
   return (

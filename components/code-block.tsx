@@ -3,7 +3,7 @@
 import * as React from "react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 type CodeBlockProps = {
   code: string

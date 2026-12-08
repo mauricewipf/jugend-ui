@@ -6,7 +6,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { ambrosia } from "@/lib/fonts/ambrosia"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 import { JugendFrameOverlay } from "./jugend-frame"
 

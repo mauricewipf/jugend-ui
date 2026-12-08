@@ -6,7 +6,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 import { JugendFrameOverlay } from "./jugend-frame"
 

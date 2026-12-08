@@ -168,13 +168,12 @@ import {
 } from "@/lib/jugend-frame"
 import { mediums } from "@/lib/showcase-content"
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jugend-ui.vercel.app"
+const REGISTRY_REPO = "mauricewipf/jugend-ui"
 
 function InstallSnippet({ name }: { name: string }) {
   return (
     <CodeBlock
-      code={`bunx shadcn@latest add ${SITE_URL}/r/${name}.json`}
+      code={`bunx shadcn@latest add ${REGISTRY_REPO}/${name}`}
       className="text-xs"
     />
   )

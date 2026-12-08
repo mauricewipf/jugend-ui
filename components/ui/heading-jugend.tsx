@@ -6,7 +6,7 @@
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 

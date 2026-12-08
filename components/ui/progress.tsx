@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Progress as ProgressPrimitive } from "radix-ui"
 import * as React from "react"
 
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 import { JugendFrameOverlay, useElementSize } from "./jugend-frame"
 

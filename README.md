@@ -26,8 +26,8 @@ bun install && bun dev
 ## Install a component
 
 ```bash
-bunx shadcn@latest add https://jugend-ui.vercel.app/r/card.json
-bunx shadcn@latest add https://jugend-ui.vercel.app/r/button.json
+bunx shadcn@latest add mauricewipf/jugend-ui/card
+bunx shadcn@latest add mauricewipf/jugend-ui/button
 ```
 
 Installing any component automatically pulls `jugend-frame` and injects the CSS theme tokens into your stylesheet.

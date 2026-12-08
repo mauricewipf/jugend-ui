@@ -5,7 +5,7 @@ import { Avatar as AvatarPrimitive } from "radix-ui"
 import * as React from "react"
 
 import { ambrosia } from "@/lib/fonts/ambrosia"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 type AvatarVariant = NonNullable<VariantProps<typeof avatarVariants>["variant"]>
 

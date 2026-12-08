@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
 import type { JugendFrameStyle } from "@/lib/jugend-frame/types"
-import { cn } from "@/lib/utils"
+import { cn } from "cn"
 
 export type SkeletonPattern = "damask" | "waves" | "scallops" | "diamonds" | "none"
 export type SkeletonAnimation = "shimmer" | "breathe" | "pulse" | "none"
