@@ -65,6 +65,16 @@ function IrisProgressOverlay({
   const barW = x1 - x0
 
   const barH = y1 - y0
+  const rightRadius = Math.min(6, barH * 0.4)
+  const frameD = [
+    `M ${f(x0)} ${f(y0)}`,
+    `L ${f(x1 - rightRadius)} ${f(y0)}`,
+    `Q ${f(x1)} ${f(y0)} ${f(x1)} ${f(y0 + rightRadius)}`,
+    `L ${f(x1)} ${f(y1 - rightRadius)}`,
+    `Q ${f(x1)} ${f(y1)} ${f(x1 - rightRadius)} ${f(y1)}`,
+    `L ${f(x0)} ${f(y1)} Z`,
+  ].join(" ")
+
   const leftBloomH = barH * 1.47
   const leftBloomCenterSz = leftBloomH / 1.25
   const leftBloomSideSz = (leftBloomH * 0.92) / (0.88 * 1.25)
@@ -86,12 +96,9 @@ function IrisProgressOverlay({
         measured ? "opacity-100" : "opacity-0"
       )}
     >
-      {/* Clean rectangular botanical frame (no corner volutes) */}
-      <rect
-        x={x0}
-        y={y0}
-        width={barW}
-        height={barH}
+      {/* Clean botanical frame with softly rounded right end */}
+      <path
+        d={frameD}
         fill="none"
         stroke="var(--jugend-ink)"
         strokeWidth={1.35}
@@ -194,7 +201,7 @@ function Progress({
         className={cn(progressVariants({ variant: "iris" }), className)}
         {...props}
       >
-        <div className="absolute inset-y-[12px] left-[12px] right-[4px] z-10 overflow-hidden bg-[var(--jugend-pill-bg)]/60">
+        <div className="absolute inset-y-[12px] left-[12px] right-[4px] z-10 overflow-hidden rounded-r-[6px] bg-[var(--jugend-pill-bg)]/60">
           <ProgressPrimitive.Indicator
             data-slot="progress-indicator"
             className="relative h-full transition-[width] duration-300 motion-reduce:transition-none"

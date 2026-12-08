@@ -724,6 +724,25 @@ function ShowcaseInner() {
             </Heading>
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-4">
+                <label
+                  htmlFor="progress-demo-slider"
+                  className="w-36 shrink-0 text-xs text-[var(--jugend-muted)]"
+                >
+                  Demo
+                </label>
+                <div className="min-w-0 flex-1 max-w-xl">
+                  <input
+                    id="progress-demo-slider"
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={demoProgress}
+                    onChange={(e) => setDemoProgress(Number(e.target.value))}
+                    className="h-1.5 w-full cursor-pointer accent-[var(--jugend-petal-primary)]"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
                 <span className="w-36 shrink-0 text-xs text-[var(--jugend-muted)]">
                   <code>variant=&quot;jugend&quot;</code>
                 </span>
@@ -745,23 +764,6 @@ function ShowcaseInner() {
                     <span>{demoProgress}%</span>
                   </div>
                   <Progress variant="iris" value={demoProgress} />
-                  <div className="flex items-center gap-3 pt-1">
-                    <label
-                      htmlFor="progress-demo-slider"
-                      className="text-xs text-[var(--jugend-muted)]"
-                    >
-                      Demo
-                    </label>
-                    <input
-                      id="progress-demo-slider"
-                      type="range"
-                      min={0}
-                      max={100}
-                      value={demoProgress}
-                      onChange={(e) => setDemoProgress(Number(e.target.value))}
-                      className="h-1.5 flex-1 cursor-pointer accent-[var(--jugend-petal-primary)]"
-                    />
-                  </div>
                 </div>
               </div>
             </div>
