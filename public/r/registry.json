@@ -157,6 +157,20 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Unified Art Nouveau inline-SVG framed button group with flat inner segments, fine ink dividers, and emphasized active state.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["jugend-frame", "button"],
+      "files": [
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",

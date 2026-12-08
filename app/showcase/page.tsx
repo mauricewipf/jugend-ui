@@ -63,6 +63,11 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import {
+  ButtonGroup,
+  ButtonGroupSeparator,
+  ButtonGroupText,
+} from "@/components/ui/button-group"
+import {
   Card,
   CardContent,
   CardDescription,
@@ -221,6 +226,9 @@ function ShowcaseInner() {
   const { theme, mode, setTheme, toggleMode } = useJugendThemeState(queryTheme)
   const [showBookmarks, setShowBookmarks] = React.useState(true)
   const [showNotes, setShowNotes] = React.useState(false)
+  const [activeGroupView, setActiveGroupView] = React.useState<
+    "gallery" | "plates" | "archive"
+  >("gallery")
 
   const handleThemeChange = (next: JugendThemeId) => {
     setTheme(next)
@@ -380,7 +388,7 @@ function ShowcaseInner() {
               ))}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <span className="w-36 text-xs text-[var(--jugend-muted)]">
-                  <code>shadcn defaults</code>
+                  <code>variant=&quot;default&quot;</code>
                 </span>
                 <Button variant="default">Default</Button>
                 <Button variant="secondary">Secondary</Button>
@@ -390,6 +398,80 @@ function ShowcaseInner() {
               </div>
             </div>
             <InstallSnippet name="button" />
+          </div>
+
+          {/* Button Group */}
+          <div className="space-y-5 pt-4">
+            <div className="space-y-1">
+              <Heading level={3} className="text-2xl">
+                Button Group
+              </Heading>
+              <p className="max-w-2xl text-sm text-[var(--jugend-muted)]">
+                A single unified Jugend frame encloses flat inner segments with
+                fine ink hairlines and an emphasized fill for the active
+                selection.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="w-36 text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;jugend&quot;</code>
+                </span>
+                <ButtonGroup aria-label="View mode">
+                  {(
+                    [
+                      { id: "gallery", label: "Gallery" },
+                      { id: "plates", label: "Plates" },
+                      { id: "archive", label: "Archive" },
+                    ] as const
+                  ).map((item) => (
+                    <Button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={activeGroupView === item.id}
+                      onClick={() => setActiveGroupView(item.id)}
+                    >
+                      {item.label}
+                    </Button>
+                  ))}
+                </ButtonGroup>
+
+                <ButtonGroup aria-label="Archive actions">
+                  <ButtonGroupText>Folio:</ButtonGroupText>
+                  <Button type="button" size="icon" aria-label="Bookmark">
+                    <BookmarkIcon className="size-4" />
+                  </Button>
+                  <ButtonGroupSeparator />
+                  <Button type="button" size="icon" aria-label="Download">
+                    <DownloadIcon className="size-4" />
+                  </Button>
+                  <ButtonGroupSeparator />
+                  <Button type="button" size="icon" aria-label="Archive">
+                    <ArchiveIcon className="size-4" />
+                  </Button>
+                </ButtonGroup>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <span className="w-36 text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;default&quot;</code>
+                </span>
+                <ButtonGroup variant="default" aria-label="Default shadcn group">
+                  <Button variant="outline" size="sm">
+                    Prev
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Today
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Next
+                  </Button>
+                </ButtonGroup>
+              </div>
+            </div>
+
+            <InstallSnippet name="button-group" />
           </div>
         </section>
 

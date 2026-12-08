@@ -109,6 +109,8 @@ export interface JugendFrameOverlayProps {
   forceTopCrest?: boolean
   /** Render fill behind content (-z-10) and strokes/ornaments above content (z-20) so full-bleed CardMedia sits cleanly inside the frame */
   splitLayers?: boolean
+  /** Omit inner accent strokes (e.g. when ButtonGroup renders corner accents on the active item instead) */
+  hideAccentStrokes?: boolean
   /** Optional explicit width/height if caller already measures the container */
   width?: number
   height?: number
@@ -135,6 +137,7 @@ export function JugendFrameOverlay({
   hovered = false,
   forceTopCrest,
   splitLayers = false,
+  hideAccentStrokes = false,
   width: propWidth,
   height: propHeight,
   measured: propMeasured,
@@ -309,7 +312,7 @@ export function JugendFrameOverlay({
           className="transition-[fill] duration-200 motion-reduce:transition-none"
         />
 
-        {accentStrokeElements}
+        {!hideAccentStrokes && accentStrokeElements}
         {!splitLayers && foregroundElements}
       </svg>
       {splitLayers && (
