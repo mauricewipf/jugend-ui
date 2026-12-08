@@ -4,6 +4,8 @@ Art Nouveau / Jugendstil UI components built on shadcn/ui. Free. Open Source.
 
 [Live site](https://jugend-ui.vercel.app) · [Component gallery](https://jugend-ui.vercel.app/showcase)
 
+https://github.com/user-attachments/assets/bb690ee9-4450-4a96-a456-c5f0bef31a81
+
 ![Jugend UI showcase](./public/readme-showcase.png)
 
 ## Features
