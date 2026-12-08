@@ -1,6 +1,6 @@
 {
   "name": "jugend-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "description": "Art Nouveau / Jugendstil UI components built on shadcn/ui. Procedural inline-SVG organic frames and 4 Light/Dark CSS token themes.",
   "author": "Maurice Wipf",
