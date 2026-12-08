@@ -1,6 +1,6 @@
 import React from "react"
 import { AbsoluteFill } from "remotion"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -21,44 +21,49 @@ export const JugendUIThumbnail: React.FC = () => {
       <JugendTheme
         theme="spring"
         mode="light"
-        className="w-full h-full bg-[var(--jugend-bg)] text-[var(--jugend-text)] flex items-center justify-center p-9"
+        className="w-full h-full bg-[var(--jugend-bg)] text-[var(--jugend-text)] flex items-center justify-center p-8"
       >
         {/* Outer Whiplash Frame */}
         <div className="relative isolate w-full h-full flex items-center justify-between px-14 py-10">
           <JugendFrameOverlay frameStyle="whiplash" scale="card" splitLayers />
 
-          {/* Left: Hero Brand & Value Prop */}
-          <div className="relative z-10 flex flex-col items-start max-w-[650px]">
-            <div className="flex items-center gap-3 mb-5">
+          {/* Left: Art Nouveau Hero Brand & Value Prop */}
+          <div className="relative z-10 flex flex-col items-start max-w-[650px] pb-3">
+            <div className="flex items-center gap-3 mb-4">
               <Badge variant="whiplash" emphasized className="text-xs px-4 py-1">
                 <Sparkles className="size-3.5 mr-1.5" />
-                Release v0.3.0
+                Art Nouveau · Jugendstil UI
               </Badge>
               <Badge variant="iris" className="text-xs px-4 py-1">
-                22 Components · MIT
+                Free &amp; Open Source
               </Badge>
             </div>
 
-            <h1 className="font-display text-[112px] leading-[0.95] tracking-wide text-[var(--jugend-ink)]">
+            <h1 className="font-display text-[122px] leading-[0.94] tracking-wide text-[var(--jugend-ink)]">
               jugend-ui
             </h1>
 
-            <p className="mt-4 text-[21px] leading-relaxed text-[var(--jugend-muted)] max-w-[560px]">
-              Art Nouveau / Jugendstil UI components built on{" "}
+            <p className="mt-4 text-[21px] leading-relaxed text-[var(--jugend-muted)] max-w-[575px]">
+              Whiplash curves, botanical SVG frames, and seasonal Light &amp;
+              Dark palettes built on{" "}
               <span className="text-[var(--jugend-ink)] font-bold">
                 shadcn/ui
               </span>
-              . Procedural inline-SVG frames &amp; 4 Light/Dark themes.
+              .
             </p>
 
-            {/* Bottom Row: CTA + 4 Season Theme Swatches */}
-            <div className="mt-7 flex items-center gap-6">
-              <Button variant="dragonfly" size="xl" emphasized className="text-sm px-7">
+            {/* Bottom Row: Positioned cleanly above X's bottom-left card badge */}
+            <div className="mt-7 flex items-center gap-5">
+              <Button
+                variant="dragonfly"
+                size="xl"
+                emphasized
+                className="text-sm px-7"
+              >
                 jugend-ui.vercel.app
-                <ArrowRight className="size-4 ml-1" />
               </Button>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 {JUGEND_THEMES.map((t) => (
                   <div
                     key={t.id}
@@ -79,25 +84,27 @@ export const JugendUIThumbnail: React.FC = () => {
           </div>
 
           {/* Right: Scoped Dark Mode Butterfly Teaser Poster for Instant Light/Dark Contrast */}
-          <div className="relative z-10 flex items-center justify-center pr-2">
+          <div className="relative z-10 flex items-center justify-center pr-1">
             <JugendTheme
               theme="autumn"
               mode="dark"
               className="rounded-2xl bg-[var(--jugend-bg)] p-4 shadow-xl border border-[var(--jugend-ink)]/25"
             >
-              <Card variant="teaser" className="w-[275px]">
-                <CardHeader>
+              <Card variant="teaser" className="w-[280px]">
+                <CardHeader className="pr-4">
                   <p className="text-[9px] uppercase tracking-[0.12em] text-[var(--jugend-muted)] font-bold">
-                    AUTUMN THEME
+                    AUTUMN
                   </p>
                   <CardTitle
-                    style={{ fontSize: 22, lineHeight: 1.15 }}
+                    style={{ fontSize: 23, lineHeight: 1.15 }}
                     className="mt-1.5"
                   >
-                    Mucha Bordeaux
+                    Mucha
+                    <br />
+                    Bordeaux
                   </CardTitle>
-                  <CardDescription className="text-[10px] mt-2 leading-relaxed pr-2">
-                    5 organic SVG frame styles &amp; live CSS tokens.
+                  <CardDescription className="text-[10px] mt-2 leading-relaxed">
+                    Organic SVG frames &amp; CSS palettes.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="mt-4">

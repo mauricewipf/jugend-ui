@@ -26,17 +26,24 @@ export const metadata: Metadata = {
   description:
     "Art Nouveau / Jugendstil UI components. Free. Open Source. Copy-paste shadcn/ui components with decorative SVG frames.",
   openGraph: {
-    title: "Jugend UI",
+    title: "Jugend UI — Art Nouveau / Jugendstil UI for React & shadcn/ui",
     description:
-      "Art Nouveau / Jugendstil UI components. Free. Open Source.",
-    images: ["/readme-showcase.png"],
+      "Whiplash curves, botanical inline-SVG frames, and seasonal Light & Dark palettes built on shadcn/ui. Free & Open Source.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "jugend-ui — Art Nouveau / Jugendstil UI components built on shadcn/ui",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jugend UI",
+    title: "Jugend UI — Art Nouveau / Jugendstil UI for React & shadcn/ui",
     description:
-      "Art Nouveau / Jugendstil UI components. Free. Open Source.",
-    images: ["/readme-showcase.png"],
+      "Whiplash curves, botanical inline-SVG frames, and seasonal Light & Dark palettes built on shadcn/ui. Free & Open Source.",
+    images: ["/og-image.png"],
   },
 };
 
