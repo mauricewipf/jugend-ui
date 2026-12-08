@@ -229,6 +229,7 @@ function ShowcaseInner() {
   const [activeGroupView, setActiveGroupView] = React.useState<
     "gallery" | "plates" | "archive"
   >("gallery")
+  const [demoProgress, setDemoProgress] = React.useState(72)
 
   const handleThemeChange = (next: JugendThemeId) => {
     setTheme(next)
@@ -513,11 +514,11 @@ function ShowcaseInner() {
                 corner volutes.
               </CardContent>
               <CardFooter className="gap-3">
-                <Button variant="jugend" emphasized>
+                <Button variant="dragonfly" emphasized>
                   <SparklesIcon className="size-4" />
                   Inspect Plate
                 </Button>
-                <Button variant="jugend">Save</Button>
+                <Button variant="whiplash">Save</Button>
               </CardFooter>
             </Card>
 
@@ -547,11 +548,11 @@ function ShowcaseInner() {
                 cards.
               </CardContent>
               <CardFooter className="gap-3">
-                <Button variant="jugend" emphasized>
+                <Button variant="dragonfly" emphasized>
                   <SparklesIcon className="size-4" />
                   Inspect Plate
                 </Button>
-                <Button variant="jugend">Save</Button>
+                <Button variant="whiplash">Save</Button>
               </CardFooter>
             </Card>
           </div>
@@ -683,7 +684,7 @@ function ShowcaseInner() {
                   pavilion.
                 </AlertDescription>
                 <AlertAction>
-                  <Button size="sm" emphasized>
+                  <Button variant="iris" size="sm" emphasized>
                     Reserve Pass
                   </Button>
                 </AlertAction>
@@ -721,12 +722,48 @@ function ShowcaseInner() {
             <Heading level={3} className="text-2xl">
               Progress
             </Heading>
-            <div className="max-w-xl space-y-2">
-              <div className="flex justify-between text-xs text-[var(--jugend-muted)]">
-                <span>Catalogue Restoration</span>
-                <span>72%</span>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="w-36 shrink-0 text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;jugend&quot;</code>
+                </span>
+                <div className="min-w-0 flex-1 max-w-xl space-y-2">
+                  <div className="flex justify-between text-xs text-[var(--jugend-muted)]">
+                    <span>Catalogue Restoration</span>
+                    <span>{demoProgress}%</span>
+                  </div>
+                  <Progress variant="jugend" value={demoProgress} />
+                </div>
               </div>
-              <Progress value={72} />
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="w-36 shrink-0 text-xs text-[var(--jugend-muted)]">
+                  <code>variant=&quot;iris&quot;</code>
+                </span>
+                <div className="min-w-0 flex-1 max-w-xl space-y-2">
+                  <div className="flex justify-between text-xs text-[var(--jugend-muted)]">
+                    <span>Botanical Plates</span>
+                    <span>{demoProgress}%</span>
+                  </div>
+                  <Progress variant="iris" value={demoProgress} />
+                  <div className="flex items-center gap-3 pt-1">
+                    <label
+                      htmlFor="progress-demo-slider"
+                      className="text-xs text-[var(--jugend-muted)]"
+                    >
+                      Demo
+                    </label>
+                    <input
+                      id="progress-demo-slider"
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={demoProgress}
+                      onChange={(e) => setDemoProgress(Number(e.target.value))}
+                      className="h-1.5 flex-1 cursor-pointer accent-[var(--jugend-petal-primary)]"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
             <InstallSnippet name="progress" />
           </div>
