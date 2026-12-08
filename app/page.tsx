@@ -13,6 +13,7 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
+  CardMedia,
   CardTitle,
 } from "@/components/ui/card"
 import { Heading } from "@/components/ui/heading"
@@ -88,19 +89,29 @@ export function Example() {
       </header>
 
       {/* Release Video */}
-      <section className="mx-auto w-full max-w-4xl">
-        <Card variant="whiplash" className="p-4 sm:p-7">
-          <div className="overflow-hidden rounded-md border border-[var(--jugend-ink)]/20 bg-[var(--jugend-surface)]">
+      <section className="mx-auto w-full max-w-3xl">
+        <Card variant="jugend" size="default">
+          <CardMedia inset>
             <video
               controls
               playsInline
               preload="metadata"
-              poster="/jugend-ui-thumbnail.png"
-              className="block aspect-video w-full"
+              poster="/jugend-ui-video-poster.png"
+              className="block aspect-video w-full object-cover"
             >
               <source src="/jugend-ui-release.mp4" type="video/mp4" />
             </video>
-          </div>
+          </CardMedia>
+          <CardHeader>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle>Release Showcase</CardTitle>
+              <Badge variant="secondary">v0.3.0 · 30s</Badge>
+            </div>
+            <CardDescription>
+              Procedural organic SVG frames, botanical flourishes, and four
+              seasonal Light &amp; Dark palettes in motion.
+            </CardDescription>
+          </CardHeader>
         </Card>
       </section>
 
