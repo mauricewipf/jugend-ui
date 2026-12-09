@@ -96,10 +96,10 @@ export function Example() {
               controls
               playsInline
               preload="metadata"
-              poster="/jugend-ui-video-poster.png"
-              className="block aspect-video w-full object-cover"
+              poster="/jugend-ui-thumbnail.png"
+              className="block aspect-video w-full bg-[#f7f2e7] object-contain"
             >
-              <source src="/jugend-ui-release.mp4" type="video/mp4" />
+              <source src="/2026-12-09_jugend-ui-release.mp4" type="video/mp4" />
             </video>
           </CardMedia>
           <CardHeader>

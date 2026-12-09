@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts JugendUIRelease out/jugend-ui-release.mp4 --codec=h264 --crf=18",
-    "render:portrait": "remotion render src/index.ts JugendUIReleasePortrait out/jugend-ui-release-9x16.mp4 --codec=h264 --crf=18",
-    "render:thumbnail": "remotion still src/index.ts JugendUIThumbnail out/jugend-ui-thumbnail.png",
+    "render": "remotion render src/index.ts JugendUIRelease out/$(date +%Y-%m-%d)_jugend-ui-release.mp4 --codec=h264 --crf=18",
+    "render:portrait": "remotion render src/index.ts JugendUIReleasePortrait out/$(date +%Y-%m-%d)_jugend-ui-release-9x16.mp4 --codec=h264 --crf=18",
+    "render:thumbnail": "remotion still src/index.ts JugendUIThumbnail out/$(date +%Y-%m-%d)_jugend-ui-thumbnail.png",
     "still": "remotion still src/index.ts JugendUIRelease"
   },
   "dependencies": {

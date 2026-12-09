@@ -2,8 +2,10 @@ import React from "react"
 import {
   AbsoluteFill,
   Easing,
+  Img,
   interpolate,
   spring,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion"
@@ -13,17 +15,112 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { JugendFrameOverlay } from "@/components/ui/jugend-frame"
 import { JugendTheme } from "@/components/ui/jugend-theme"
+import { JUGEND_THEMES } from "@/lib/jugend-frame"
 
 export const SceneIntro: React.FC = () => {
   const frame = useCurrentFrame()
   const { fps, width, height } = useVideoConfig()
   const isPortrait = height > width
 
-  // Phase 1 (0–78): Sterile monochrome "every web app looks the same" (~2.6s)
-  const hookOpacity = interpolate(frame, [0, 12], [0, 1], {
+  // Frame 0 serves as the video cover thumbnail:
+  // - Landscape (16:9): uses jugend-ui-thumbnail.png (with the dark Teaser Card)
+  // - Portrait (9:16): native large cover without Teaser Card so typography stays bold on mobile
+  if (frame === 0) {
+    if (isPortrait) {
+      return (
+        <AbsoluteFill className="isolate">
+          <JugendTheme
+            theme="spring"
+            mode="light"
+            className="w-full h-full bg-[var(--jugend-bg)] text-[var(--jugend-text)] flex items-center justify-center px-12 py-24"
+          >
+            <div className="relative isolate w-full max-w-[940px] flex flex-col items-center justify-center px-14 py-28 text-center">
+              <JugendFrameOverlay
+                frameStyle="whiplash"
+                scale="card"
+                splitLayers
+              />
+
+              <div className="relative z-10 flex flex-col items-center">
+                <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
+                  <Badge
+                    variant="whiplash"
+                    emphasized
+                    className="text-base px-6 py-1.5"
+                  >
+                    <Sparkles className="size-4 mr-1.5" />
+                    Art Nouveau · Jugendstil UI
+                  </Badge>
+                  <Badge variant="iris" className="text-base px-6 py-1.5">
+                    Free &amp; Open Source
+                  </Badge>
+                </div>
+
+                <h1 className="font-display text-[154px] leading-[0.95] tracking-wide text-[var(--jugend-ink)]">
+                  jugend-ui
+                </h1>
+
+                <p className="mt-8 text-[28px] leading-relaxed text-[var(--jugend-muted)] max-w-[740px]">
+                  Whiplash curves, botanical SVG frames, and seasonal Light
+                  &amp; Dark palettes built on{" "}
+                  <span className="text-[var(--jugend-ink)] font-bold">
+                    shadcn/ui
+                  </span>
+                  .
+                </p>
+
+                <div className="mt-12 flex flex-col items-center gap-7">
+                  <Button
+                    variant="dragonfly"
+                    size="xxl"
+                    emphasized
+                    className="text-xl px-12 py-4"
+                  >
+                    jugend-ui.vercel.app
+                  </Button>
+
+                  <div className="flex items-center gap-3.5">
+                    {JUGEND_THEMES.map((t) => (
+                      <div
+                        key={t.id}
+                        className="flex items-center -space-x-1.5 rounded-full border border-[var(--jugend-ink)]/20 bg-[var(--jugend-surface)] px-3 py-1.5"
+                      >
+                        <span
+                          className="size-5 rounded-full border border-black/15"
+                          style={{ backgroundColor: t.swatches.light[2] }}
+                        />
+                        <span
+                          className="size-5 rounded-full border border-black/15"
+                          style={{ backgroundColor: t.swatches.dark[0] }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </JugendTheme>
+        </AbsoluteFill>
+      )
+    }
+
+    return (
+      <AbsoluteFill className="isolate bg-[#f7f2e7] flex items-center justify-center">
+        <Img
+          src={staticFile("images/jugend-ui-thumbnail.png")}
+          className="w-full h-full object-contain"
+        />
+      </AbsoluteFill>
+    )
+  }
+
+  // Phase 1 (1–78): Sterile monochrome "every web app looks the same" (~2.6s)
+  const hookOpacity = interpolate(frame, [1, 13], [0, 1], {
+    extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   })
-  const hookY = interpolate(frame, [0, 16], [18, 0], {
+  const hookY = interpolate(frame, [1, 17], [18, 0], {
+    extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   })
