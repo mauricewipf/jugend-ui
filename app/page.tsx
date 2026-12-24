@@ -26,6 +26,22 @@ export default function LandingPage() {
   const { mode, toggleMode } = useJugendThemeState()
 
   const installSnippet = `bunx shadcn@latest add ${REGISTRY_REPO}/card ${REGISTRY_REPO}/button`
+  const standaloneBuildSnippet = `bun run build:standalone`
+  const standaloneHtmlSnippet = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mauricewipf/jugend-ui@v0.4.0/dist/jugend-ui.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/mauricewipf/jugend-ui@v0.4.0/dist/jugend-ui.min.js" defer></script>
+
+<body data-jugend-theme="spring" data-jugend-mode="light">
+  <article class="card" data-jugend-frame="dragonfly">
+    <div class="card-header">
+      <h3 class="card-title">Secession Pavilion</h3>
+    </div>
+    <div class="card-content">
+      <button class="btn btn-emphasized" data-jugend-frame="whiplash">
+        Explore
+      </button>
+    </div>
+  </article>
+</body>`
   const usageSnippet = `import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -232,6 +248,36 @@ export function Example() {
                 </Button>
               </CardContent>
             </Card>
+          </div>
+        </div>
+
+        <Separator />
+
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <Heading level={2} className="text-3xl">
+              Standalone HTML (No React)
+            </Heading>
+            <Badge variant="whiplash" emphasized>
+              CSS + Vanilla JS
+            </Badge>
+          </div>
+          <p className="text-sm leading-relaxed text-[var(--jugend-muted)]">
+            Need Jugend UI in plain HTML, PHP, WordPress, or any non-React
+            stack? Build the standalone bundle once into <code>dist/</code>{" "}
+            (<code>jugend-ui.min.css</code>, <code>jugend-ui.min.js</code> &amp;
+            Ambrosia font) and drop it in like Bootstrap or DaisyUI — including
+            all 4 Light/Dark themes, procedural SVG frames, and pure-CSS
+            Accordion &amp; Tabs.
+          </p>
+          <CodeBlock code={standaloneBuildSnippet} />
+          <CodeBlock code={standaloneHtmlSnippet} />
+          <div className="pt-2">
+            <Button variant="whiplash" emphasized asChild>
+              <a href="/showcase/standalone">
+                Open Standalone HTML Gallery →
+              </a>
+            </Button>
           </div>
         </div>
       </section>

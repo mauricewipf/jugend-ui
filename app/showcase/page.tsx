@@ -253,12 +253,21 @@ function ShowcaseInner() {
               Component Gallery
             </Heading>
           </div>
-          <ThemeSwitcherBar
-            theme={theme}
-            mode={mode}
-            onThemeChange={handleThemeChange}
-            onModeToggle={toggleMode}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={`/showcase/standalone?theme=${theme}`}
+              data-testid="standalone-gallery-link"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--jugend-ink)]/30 bg-[var(--jugend-surface)] px-3 text-xs font-medium text-[var(--jugend-text)] transition-colors hover:bg-[var(--jugend-surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jugend-stroke-accent)]"
+            >
+              <span>Standalone HTML →</span>
+            </a>
+            <ThemeSwitcherBar
+              theme={theme}
+              mode={mode}
+              onThemeChange={handleThemeChange}
+              onModeToggle={toggleMode}
+            />
+          </div>
         </div>
       </header>
 

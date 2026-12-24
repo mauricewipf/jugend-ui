@@ -1,0 +1,1854 @@
+/* ============================================================================
+ * Jugend UI — Standalone CSS Library
+ * Art Nouveau / Jugendstil UI components with procedural SVG frames.
+ * ============================================================================ */
+
+/* ============================================================================
+ * Jugend UI — 4 Curated Light/Dark Art Nouveau Themes
+ * Uses CSS light-dark() + color-scheme so nested themes & modes inherit cleanly.
+ * Default (:root) is "spring" (Mucha Koralle / Salbei · Bunt).
+ * ============================================================================ */
+
+:root {
+  color-scheme: light;
+}
+
+.dark,
+[data-jugend-mode="dark"] {
+  color-scheme: dark;
+}
+
+[data-jugend-mode="light"] {
+  color-scheme: light;
+}
+
+/* 1. SPRING — Mucha Koralle (Light) + Salbei · Bunt (Dark) [Default] */
+:root,
+[data-jugend-theme="spring"] {
+  --jugend-bg: light-dark(#f7f2e7, #48574a);
+  --jugend-surface: light-dark(#fffdf7, #556657);
+  --jugend-surface-hover: light-dark(#f9f1e1, #607262);
+  --jugend-ink: light-dark(#2b3f3b, #eae2b7);
+  --jugend-stroke-accent: light-dark(#77a195, #93bea8);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #e56c38 45%, transparent),
+    color-mix(in oklab, #eb8254 28%, transparent)
+  );
+  --jugend-text: light-dark(#22312e, #f7f3dc);
+  --jugend-muted: light-dark(#4d5f59, #e4e2cc);
+  --jugend-pill-bg: light-dark(#e6efea, #435245);
+  --jugend-pill-text: light-dark(#253d37, #efe7bf);
+  --jugend-stem: light-dark(#739e92, #88b69f);
+  --jugend-leaf: light-dark(#a3c4b8, #6e9883);
+  --jugend-petal-primary: light-dark(#e56c38, #ea8152);
+  --jugend-petal-secondary: light-dark(#f6d3aa, #f7dfb6);
+  --jugend-center: light-dark(#e4ac3e, #f0c55a);
+  --jugend-emphasized-bg: light-dark(#e6efea, #435245);
+  --jugend-emphasized-hover: light-dark(#d8e6df, #4e5f50);
+  --jugend-destructive: light-dark(#b93829, #f07b6b);
+}
+
+/* 2. SUMMER — Atelier Pergament (Light) + Nacht Bernstein (Dark) */
+[data-jugend-theme="summer"] {
+  --jugend-bg: light-dark(#f3ede0, #251e16);
+  --jugend-surface: light-dark(#fcf8ee, #31281e);
+  --jugend-surface-hover: light-dark(#f5ecd9, #3b3024);
+  --jugend-ink: light-dark(#3c342a, #ebd5a0);
+  --jugend-stroke-accent: light-dark(#7c8d6a, #8fa072);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #d4733d 45%, transparent),
+    color-mix(in oklab, #e2834a 28%, transparent)
+  );
+  --jugend-text: light-dark(#29231b, #f6ebd4);
+  --jugend-muted: light-dark(#5c5041, #cbbba0);
+  --jugend-pill-bg: light-dark(#ebe4d3, #2a2219);
+  --jugend-pill-text: light-dark(#3b3328, #eedab0);
+  --jugend-stem: light-dark(#7e916b, #8fa072);
+  --jugend-leaf: light-dark(#aec099, #6e7f56);
+  --jugend-petal-primary: light-dark(#d9743f, #e2834a);
+  --jugend-petal-secondary: light-dark(#f3dab0, #f3d396);
+  --jugend-center: light-dark(#e4b144, #f2c44f);
+  --jugend-emphasized-bg: light-dark(#ebe4d3, #3c3124);
+  --jugend-emphasized-hover: light-dark(#e1d8c2, #473a2b);
+  --jugend-destructive: light-dark(#b93829, #f07b6b);
+}
+
+/* 3. AUTUMN — Autumn (Light) + Mucha Bordeaux (Dark) */
+[data-jugend-theme="autumn"] {
+  --jugend-bg: light-dark(#fdfbf7, #4b2b2a);
+  --jugend-surface: light-dark(#fcf4e3, #593533);
+  --jugend-surface-hover: light-dark(#f7e9cc, #653d3a);
+  --jugend-ink: light-dark(#6a4a1e, #eed9a8);
+  --jugend-stroke-accent: light-dark(#c29236, #b88b6b);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #e2b859 45%, transparent),
+    color-mix(in oklab, #e78c5e 28%, transparent)
+  );
+  --jugend-text: light-dark(#2c1e0f, #f8edd9);
+  --jugend-muted: light-dark(#644c2d, #e0cbb4);
+  --jugend-pill-bg: light-dark(#f3e3c3, #422524);
+  --jugend-pill-text: light-dark(#4e3616, #f2dfba);
+  --jugend-stem: light-dark(#8b7e4f, #8ca692);
+  --jugend-leaf: light-dark(#b7a974, #708a76);
+  --jugend-petal-primary: light-dark(#cf6a37, #e78c5e);
+  --jugend-petal-secondary: light-dark(#f2d79c, #f6dfb2);
+  --jugend-center: light-dark(#d99a2e, #f2c864);
+  --jugend-emphasized-bg: light-dark(#f3e3c3, #422524);
+  --jugend-emphasized-hover: light-dark(#ead5ad, #502e2d);
+  --jugend-destructive: light-dark(#b93829, #f58677);
+}
+
+/* 4. WINTER — Winter (Light) + Mitternacht Pfau (Dark) */
+[data-jugend-theme="winter"] {
+  --jugend-bg: light-dark(#f8fbfd, #1e383f);
+  --jugend-surface: light-dark(#eff7fc, #26454e);
+  --jugend-surface-hover: light-dark(#e1f0f9, #2f535d);
+  --jugend-ink: light-dark(#295477, #e7d7a5);
+  --jugend-stroke-accent: light-dark(#5f96bd, #5da59e);
+  --jugend-accent-fill: light-dark(
+    color-mix(in oklab, #89badb 45%, transparent),
+    color-mix(in oklab, #e58756 28%, transparent)
+  );
+  --jugend-text: light-dark(#13273b, #f4eedb);
+  --jugend-muted: light-dark(#405d75, #c7dbd9);
+  --jugend-pill-bg: light-dark(#dcecf7, #1a3138);
+  --jugend-pill-text: light-dark(#1c3d5a, #ebdcae);
+  --jugend-stem: light-dark(#5c8fb5, #569d96);
+  --jugend-leaf: light-dark(#9ec2dd, #3e7c78);
+  --jugend-petal-primary: light-dark(#d97c6c, #e58756);
+  --jugend-petal-secondary: light-dark(#ebf4fb, #f6e2b4);
+  --jugend-center: light-dark(#e5ba5a, #f0c352);
+  --jugend-emphasized-bg: light-dark(#dcecf7, #1a3138);
+  --jugend-emphasized-hover: light-dark(#cce2f2, #234049);
+  --jugend-destructive: light-dark(#b93829, #f07b6b);
+}
+
+/* Map shadcn/ui base tokens to active Jugend theme tokens */
+:root,
+[data-jugend-theme] {
+  --background: var(--jugend-bg);
+  --foreground: var(--jugend-text);
+  --card: var(--jugend-surface);
+  --card-foreground: var(--jugend-text);
+  --popover: var(--jugend-surface);
+  --popover-foreground: var(--jugend-text);
+  --primary: var(--jugend-ink);
+  --primary-foreground: var(--jugend-surface);
+  --secondary: var(--jugend-pill-bg);
+  --secondary-foreground: var(--jugend-pill-text);
+  --muted: var(--jugend-pill-bg);
+  --muted-foreground: var(--jugend-muted);
+  --accent: var(--jugend-pill-bg);
+  --accent-foreground: var(--jugend-pill-text);
+  --destructive: var(--jugend-destructive);
+  --border: color-mix(in oklab, var(--jugend-ink) 24%, transparent);
+  --input: color-mix(in oklab, var(--jugend-ink) 28%, transparent);
+  --ring: var(--jugend-stroke-accent);
+}
+
+@keyframes jugend-shimmer {
+  0% {
+    transform: translate3d(-75%, 75%, 0);
+  }
+  100% {
+    transform: translate3d(75%, -75%, 0);
+  }
+}
+
+@keyframes jugend-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@font-face {
+  font-family: "Ambrosia";
+  src: url("./fonts/ambrosia-medium.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fonts/opendyslexic-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fonts/opendyslexic-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fonts/opendyslexic-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fonts/opendyslexic-latin-700-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --font-ambrosia: "Ambrosia", Georgia, "Times New Roman", serif;
+  --font-sans: "OpenDyslexic", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ============================================================================
+ * Global Base Styles
+ * ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--jugend-bg);
+  color: var(--jugend-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================================
+ * Procedural Frame Overlay SVGs
+ * ============================================================================ */
+
+.jugend-frame-svg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.jugend-frame-svg.is-measured {
+  opacity: 1;
+}
+
+.jugend-frame-bg {
+  z-index: -10;
+}
+
+.jugend-frame-fg {
+  z-index: 20;
+}
+
+.jugend-frame-fill {
+  transition: fill 200ms ease;
+}
+
+[data-jugend-frame]:not([data-jugend-frame="none"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* ============================================================================
+ * Button (.btn)
+ * ============================================================================ */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--jugend-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  overflow: visible;
+  outline: none;
+  transition: transform 150ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--jugend-stroke-accent);
+  outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.btn svg:not([data-jugend-svg]) {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.btn-emphasized,
+.btn[data-jugend-emphasized],
+.btn[data-emphasized="true"] {
+  font-weight: 600;
+}
+
+.btn-xs {
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  gap: 0.25rem;
+}
+
+.btn-sm {
+  min-height: 2rem;
+  padding: 0 1rem;
+  font-size: 0.8rem;
+  gap: 0.25rem;
+}
+
+.btn-lg {
+  min-height: 2.75rem;
+  padding: 0 1.75rem;
+  font-size: 0.875rem;
+}
+
+.btn-xl {
+  min-height: 3rem;
+  padding: 0 2rem;
+  font-size: 0.925rem;
+  gap: 0.5rem;
+}
+
+.btn-xxl {
+  min-height: 3.25rem;
+  padding: 0 2.25rem;
+  font-size: 1rem;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+}
+
+.btn-icon-sm {
+  width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0;
+}
+
+.btn-icon-lg {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+/* ============================================================================
+ * Button Group (.btn-group)
+ * ============================================================================ */
+
+.btn-group {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px;
+  overflow: visible;
+  color: var(--jugend-text);
+}
+
+.btn-group-vertical {
+  flex-direction: column;
+}
+
+.btn-group > .btn {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--jugend-text);
+  transform: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-group > .btn.btn-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+
+.btn-group > .btn > [data-jugend-svg] {
+  display: none;
+}
+
+.btn-group > .btn:hover {
+  transform: none;
+  background-color: var(--jugend-surface-hover);
+}
+
+.btn-group > .btn:active {
+  transform: none;
+}
+
+.btn-group > .btn:focus-visible {
+  z-index: 10;
+  outline: 2px solid var(--jugend-stroke-accent);
+  outline-offset: -2px;
+}
+
+.btn-group > .btn[aria-pressed="true"],
+.btn-group > .btn[data-active="true"],
+.btn-group > .btn.active,
+.btn-group > .btn.btn-emphasized,
+.btn-group > .btn[data-emphasized="true"] {
+  background-color: var(--jugend-emphasized-bg);
+  font-weight: 600;
+}
+
+.btn-group > .btn[aria-pressed="true"]:hover,
+.btn-group > .btn[data-active="true"]:hover,
+.btn-group > .btn.active:hover,
+.btn-group > .btn.btn-emphasized:hover,
+.btn-group > .btn[data-emphasized="true"]:hover {
+  background-color: var(--jugend-emphasized-hover);
+}
+
+.btn-group:not(.btn-group-vertical) > .btn + .btn {
+  border-left: 1px solid color-mix(in oklab, var(--jugend-ink) 20%, transparent);
+}
+
+.btn-group-vertical > .btn + .btn {
+  border-top: 1px solid color-mix(in oklab, var(--jugend-ink) 20%, transparent);
+}
+
+.btn-group-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--jugend-muted);
+  user-select: none;
+}
+
+.jugend-btn-group-accents {
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
+  transition: left 200ms ease-out, top 200ms ease-out, width 200ms ease-out,
+    height 200ms ease-out;
+}
+
+/* ============================================================================
+ * Card (.card)
+ * ============================================================================ */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 2rem;
+  overflow: visible;
+  background: transparent;
+  color: var(--jugend-text);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 2.5rem 2.75rem;
+  }
+}
+
+.card > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
+
+.card[data-jugend-frame="canopy"] {
+  padding-top: 2.75rem;
+}
+@media (min-width: 640px) {
+  .card[data-jugend-frame="canopy"] {
+    padding-top: 3.5rem;
+  }
+}
+
+.card[data-jugend-frame="iris"] {
+  padding-bottom: 2.5rem;
+}
+@media (min-width: 640px) {
+  .card[data-jugend-frame="iris"] {
+    padding-bottom: 3rem;
+  }
+}
+
+.card[data-jugend-frame="dragonfly"] {
+  padding-top: 2.5rem;
+}
+@media (min-width: 640px) {
+  .card[data-jugend-frame="dragonfly"] {
+    padding-top: 3rem;
+  }
+}
+
+.card-sm {
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.card-sm[data-jugend-frame="canopy"],
+.card-sm[data-jugend-frame="dragonfly"] {
+  padding-top: 1.5rem;
+}
+
+.card-sm[data-jugend-frame="iris"] {
+  padding-bottom: 1.5rem;
+}
+
+.card-header {
+  display: grid;
+  grid-auto-rows: min-content;
+  align-items: start;
+  gap: 0.25rem;
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-ambrosia);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  color: var(--jugend-text);
+}
+
+.card-sm .card-title {
+  font-size: 1.25rem;
+}
+
+.card-description {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--jugend-muted);
+}
+
+.card-content {
+  min-width: 0;
+}
+
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.card-media {
+  overflow: hidden;
+  margin: -1.25rem -1.25rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--jugend-ink) 20%, transparent);
+}
+
+@media (min-width: 640px) {
+  .card-media {
+    margin: -1.75rem -2rem 0;
+  }
+}
+
+.card-sm .card-media {
+  margin: -0.5rem -0.75rem 0;
+}
+
+.card-media-inset {
+  margin: 0;
+  border-radius: 0.375rem;
+  border: 1px solid color-mix(in oklab, var(--jugend-ink) 20%, transparent);
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Teaser Card */
+.card-teaser {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 150 / 218;
+  padding: 1.5rem 34% 1.5rem 14%;
+  gap: 0.75rem;
+  overflow: visible;
+  background: transparent;
+  color: var(--jugend-text);
+  transition: transform 200ms ease;
+}
+
+.card-teaser:hover {
+  transform: translateY(-2px);
+}
+
+.jugend-teaser-svg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  width: 100%;
+  height: 100%;
+}
+
+.jugend-teaser-surface {
+  transition: fill 200ms ease;
+}
+
+.card-teaser:hover .jugend-teaser-surface {
+  fill: var(--jugend-surface-hover);
+}
+
+/* ============================================================================
+ * Badge (.badge)
+ * ============================================================================ */
+
+.badge {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 1.75rem;
+  padding: 0.25rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--jugend-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.375;
+  text-align: center;
+  text-decoration: none;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.badge-emphasized,
+.badge[data-jugend-emphasized],
+.badge[data-emphasized="true"] {
+  font-weight: 600;
+}
+
+.badge svg:not([data-jugend-svg]) {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+ * Alert (.alert)
+ * ============================================================================ */
+
+.alert {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 0.25rem 0.875rem;
+  width: 100%;
+  min-width: 0;
+  padding: 1.5rem 1.75rem;
+  overflow: visible;
+  background: transparent;
+  color: var(--jugend-text);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .alert {
+    padding: 1.5rem 2rem;
+  }
+}
+
+.alert:has(> svg:not([data-jugend-svg])) {
+  grid-template-columns: auto 1fr;
+}
+
+.alert > *:not([data-jugend-svg]) {
+  position: relative;
+  z-index: 10;
+}
+
+.alert > svg:not([data-jugend-svg]) {
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(2px);
+  color: currentColor;
+}
+
+.alert:has(> svg:not([data-jugend-svg])) .alert-title,
+.alert:has(> svg:not([data-jugend-svg])) .alert-description,
+.alert:has(> svg:not([data-jugend-svg])) .alert-action {
+  grid-column-start: 2;
+}
+
+.alert-destructive {
+  color: var(--jugend-destructive);
+}
+
+.alert-title {
+  margin: 0;
+  font-family: var(--font-ambrosia);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.alert-description {
+  margin: 0;
+  color: var(--jugend-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.alert-destructive .alert-description {
+  color: var(--jugend-destructive);
+  opacity: 0.9;
+}
+
+.alert-action {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ============================================================================
+ * Blockquote (.blockquote)
+ * ============================================================================ */
+
+.blockquote {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-width: 0;
+  padding: 1.75rem 2rem;
+  overflow: visible;
+  background: transparent;
+  color: var(--jugend-text);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 640px) {
+  .blockquote {
+    padding: 2rem 2.5rem;
+    font-size: 1rem;
+  }
+}
+
+.blockquote > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
+
+.blockquote[data-jugend-frame="canopy"],
+.blockquote[data-jugend-frame="dragonfly"] {
+  padding-top: 2.5rem;
+}
+
+.blockquote[data-jugend-frame="iris"] {
+  padding-bottom: 2.25rem;
+}
+
+.jugend-quote-ornament {
+  position: relative;
+  z-index: 10;
+  display: block;
+  width: 1.75rem;
+  height: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--jugend-petal-primary);
+  opacity: 0.85;
+}
+
+.blockquote-text {
+  font-style: italic;
+}
+
+.blockquote-author {
+  margin-top: 0.75rem;
+  font-style: normal;
+  font-family: var(--font-ambrosia);
+  font-size: 1.125rem;
+  letter-spacing: 0.025em;
+  color: var(--jugend-muted);
+}
+
+/* ============================================================================
+ * Heading (.heading)
+ * ============================================================================ */
+
+.heading {
+  margin: 0;
+  font-family: var(--font-ambrosia);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.15;
+  color: var(--jugend-text);
+}
+
+:where(h1).heading,
+.heading-1 {
+  font-size: 3rem;
+}
+:where(h2).heading,
+.heading-2 {
+  font-size: 2.25rem;
+}
+:where(h3).heading,
+.heading-3 {
+  font-size: 1.875rem;
+}
+:where(h4).heading,
+.heading-4 {
+  font-size: 1.5rem;
+}
+:where(h5).heading,
+.heading-5 {
+  font-size: 1.25rem;
+}
+:where(h6).heading,
+.heading-6 {
+  font-size: 1.125rem;
+}
+
+.heading-whiplash {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+}
+
+.jugend-heading-flourish {
+  width: 100%;
+  min-width: 7rem;
+  height: 1rem;
+  display: block;
+}
+
+.heading-dragonfly {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.75rem 2rem;
+  text-align: center;
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  .heading-dragonfly {
+    padding: 0.875rem 2.75rem;
+  }
+}
+
+/* ============================================================================
+ * Empty State (.empty)
+ * ============================================================================ */
+
+.empty {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  overflow: visible;
+  color: var(--jugend-text);
+}
+
+@media (min-width: 640px) {
+  .empty {
+    padding: 3rem;
+  }
+}
+
+.empty > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
+
+.empty-media {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.25rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--jugend-ink) 30%, transparent);
+  background-color: var(--jugend-pill-bg);
+  color: var(--jugend-ink);
+}
+
+.empty-media svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.empty-title {
+  margin: 0;
+  font-family: var(--font-ambrosia);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+.empty-description {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--jugend-muted);
+}
+
+.empty-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+/* ============================================================================
+ * Table (.table-wrap / .table)
+ * ============================================================================ */
+
+.table-wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1.75rem 1.5rem;
+  overflow: visible;
+  color: var(--jugend-text);
+}
+
+@media (min-width: 640px) {
+  .table-wrap {
+    padding: 2.25rem;
+  }
+}
+
+.table-wrap > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  caption-side: bottom;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.table thead {
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 55%, transparent);
+}
+
+.table thead tr {
+  border-bottom: 2px solid color-mix(in oklab, var(--jugend-ink) 30%, transparent);
+}
+
+.table th {
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  font-family: var(--font-ambrosia);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: var(--jugend-text);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid color-mix(in oklab, var(--jugend-ink) 15%, transparent);
+  transition: background-color 150ms ease;
+}
+
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 40%, transparent);
+}
+
+.table td {
+  padding: 0.625rem 0.875rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table tfoot {
+  border-top: 1px solid color-mix(in oklab, var(--jugend-ink) 25%, transparent);
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 45%, transparent);
+  font-weight: 500;
+}
+
+.table caption {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--jugend-muted);
+}
+
+/* ============================================================================
+ * Avatar (.avatar)
+ * ============================================================================ */
+
+.avatar {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.75rem;
+  height: 3.75rem;
+  font-size: 1.125rem;
+  user-select: none;
+  overflow: visible;
+  color: var(--jugend-text);
+}
+
+.avatar-sm {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+.avatar-lg {
+  width: 5rem;
+  height: 5rem;
+  font-size: 1.5rem;
+}
+
+.avatar-xl {
+  width: 6rem;
+  height: 6rem;
+  font-size: 1.875rem;
+}
+
+.avatar-img,
+.avatar > img {
+  position: absolute;
+  inset: 12.5%;
+  z-index: 1;
+  width: 75%;
+  height: 75%;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  position: absolute;
+  inset: 12.5%;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75%;
+  height: 75%;
+  border-radius: 9999px;
+  background-color: var(--jugend-pill-bg);
+  color: var(--jugend-pill-text);
+  font-family: var(--font-ambrosia);
+  letter-spacing: 0.025em;
+}
+
+.jugend-avatar-ring {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.avatar-group {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-group > .avatar + .avatar {
+  margin-left: -0.625rem;
+}
+
+/* ============================================================================
+ * Progress (.progress)
+ * ============================================================================ */
+
+.progress {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 1.5rem;
+  overflow: visible;
+  background: transparent;
+}
+
+.progress-track {
+  position: absolute;
+  inset: 4px;
+  z-index: 10;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 60%, transparent);
+}
+
+.progress-iris,
+.progress[data-variant="iris"] {
+  height: 2.5rem;
+}
+
+.progress-iris .progress-track,
+.progress[data-variant="iris"] .progress-track {
+  top: 12px;
+  bottom: 12px;
+  left: 12px;
+  right: 4px;
+  border-radius: 0 6px 6px 0;
+}
+
+.progress-indicator {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--jugend-stem),
+    var(--jugend-petal-primary)
+  );
+  transition: width 300ms ease;
+}
+
+/* ============================================================================
+ * Separator (.separator)
+ * ============================================================================ */
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--jugend-stem);
+}
+
+.separator-canopy,
+.separator[data-variant="canopy"] {
+  gap: 0.75rem;
+  height: 1.5rem;
+}
+
+.separator-iris,
+.separator[data-variant="iris"] {
+  position: relative;
+  height: 2.5rem;
+}
+
+.separator-dragonfly,
+.separator[data-variant="dragonfly"] {
+  gap: 0;
+  height: 2.75rem;
+}
+
+.separator-vertical,
+.separator[aria-orientation="vertical"] {
+  flex-direction: column;
+  width: 1.25rem;
+  height: 100%;
+  align-self: stretch;
+}
+
+.separator-vertical.separator-canopy {
+  width: 1.5rem;
+}
+.separator-vertical.separator-iris {
+  width: 2.5rem;
+}
+.separator-vertical.separator-dragonfly {
+  width: 2.75rem;
+}
+
+.jugend-sep-line {
+  flex: 1;
+  height: 1.5px;
+  opacity: 0.85;
+}
+
+.jugend-sep-line-start {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--jugend-stem),
+    var(--jugend-ink)
+  );
+}
+
+.jugend-sep-line-end {
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--jugend-stem),
+    var(--jugend-ink)
+  );
+}
+
+.separator-vertical .jugend-sep-line,
+.separator[aria-orientation="vertical"] .jugend-sep-line {
+  width: 1.5px;
+  height: auto;
+}
+
+.separator-vertical .jugend-sep-line-start,
+.separator[aria-orientation="vertical"] .jugend-sep-line-start {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--jugend-stem),
+    var(--jugend-ink)
+  );
+}
+
+.separator-vertical .jugend-sep-line-end,
+.separator[aria-orientation="vertical"] .jugend-sep-line-end {
+  background: linear-gradient(
+    to top,
+    transparent,
+    var(--jugend-stem),
+    var(--jugend-ink)
+  );
+}
+
+.jugend-sep-medallion {
+  flex-shrink: 0;
+}
+
+.jugend-sep-finial {
+  width: 2.25rem;
+  height: 0.875rem;
+}
+
+.jugend-sep-fleuron {
+  width: 4rem;
+  height: 1.25rem;
+}
+
+.separator-vertical .jugend-sep-medallion,
+.separator[aria-orientation="vertical"] .jugend-sep-medallion {
+  transform: rotate(90deg);
+}
+
+.jugend-separator-iris-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jugend-sep-dragonfly-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.jugend-sep-dragonfly-line {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.75px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--jugend-ink),
+    transparent
+  );
+}
+
+.jugend-sep-dragonfly-svg {
+  position: relative;
+  z-index: 10;
+  width: 92px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.separator-vertical .jugend-sep-dragonfly-line,
+.separator[aria-orientation="vertical"] .jugend-sep-dragonfly-line {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: auto;
+  width: 1.75px;
+  height: auto;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--jugend-ink),
+    transparent
+  );
+}
+
+.separator-vertical .jugend-sep-dragonfly-svg,
+.separator[aria-orientation="vertical"] .jugend-sep-dragonfly-svg {
+  transform: rotate(90deg);
+}
+
+/* ============================================================================
+ * Skeleton (.skeleton)
+ * ============================================================================ */
+
+@keyframes jugend-shimmer {
+  0% {
+    transform: translate(-35%, -35%);
+  }
+  100% {
+    transform: translate(35%, 35%);
+  }
+}
+
+@keyframes jugend-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background-color: var(--jugend-pill-bg);
+  flex-shrink: 0;
+}
+
+.skeleton[data-animation="breathe"] {
+  animation: jugend-breathe 2.4s ease-in-out infinite;
+}
+
+.skeleton[data-animation="pulse"] {
+  animation: jugend-breathe 1.6s ease-in-out infinite;
+}
+
+.jugend-skeleton-svg {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jugend-skeleton-shimmer {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    45deg,
+    transparent 28%,
+    color-mix(in oklab, var(--jugend-surface) 62%, transparent) 50%,
+    transparent 72%
+  );
+  animation: jugend-shimmer 2.8s ease-in-out infinite;
+}
+
+/* ============================================================================
+ * Breadcrumb (.breadcrumb)
+ * ============================================================================ */
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--jugend-text);
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 0.25rem;
+  color: var(--jugend-muted);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 150ms ease;
+}
+
+.breadcrumb-link:hover {
+  color: var(--jugend-text);
+  text-decoration: underline;
+}
+
+.breadcrumb-link:focus-visible {
+  outline: 2px solid var(--jugend-stroke-accent);
+  outline-offset: 2px;
+}
+
+.breadcrumb-page {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 0.25rem;
+  font-weight: 500;
+  color: var(--jugend-text);
+}
+
+.breadcrumb-separator {
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumb-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.jugend-organic-arrow {
+  width: 1.125rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  color: var(--jugend-stem);
+}
+
+.jugend-organic-arrow-left {
+  transform: scaleX(-1);
+}
+
+.jugend-ellipsis-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--jugend-stem);
+}
+
+.jugend-ellipsis-dots > span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.jugend-ellipsis-dots > .jugend-ellipsis-center {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--jugend-petal-primary);
+}
+
+/* ============================================================================
+ * Pagination (.pagination)
+ * ============================================================================ */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.pagination-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--jugend-text);
+}
+
+.pagination-link,
+.pagination-prev,
+.pagination-next {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  color: var(--jugend-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.pagination-prev,
+.pagination-next {
+  padding: 0 0.875rem;
+}
+
+.pagination-link:hover,
+.pagination-prev:hover,
+.pagination-next:hover {
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 60%, transparent);
+  color: var(--jugend-text);
+}
+
+.pagination-link[aria-current="page"],
+.pagination-link.active {
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  font-weight: 600;
+  color: var(--jugend-text);
+}
+
+.pagination-link:focus-visible,
+.pagination-prev:focus-visible,
+.pagination-next:focus-visible {
+  outline: 2px solid var(--jugend-stroke-accent);
+  outline-offset: 2px;
+}
+
+.pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* ============================================================================
+ * Pure-CSS Accordion (.accordion using <details> / <summary>)
+ * ============================================================================ */
+
+.accordion {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  padding: 1.5rem 2rem;
+  overflow: visible;
+  color: var(--jugend-text);
+}
+
+@media (min-width: 640px) {
+  .accordion {
+    padding: 2rem 2.75rem;
+  }
+}
+
+.accordion > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
+
+.accordion-item {
+  border-bottom: 1px solid color-mix(in oklab, var(--jugend-ink) 18%, transparent);
+  padding: 0 0.375rem;
+  transition: background-color 150ms ease;
+}
+
+.accordion-item:last-of-type {
+  border-bottom: 0;
+}
+
+.accordion-item[open] {
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 35%, transparent);
+}
+
+.accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0.75rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-ambrosia);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: var(--jugend-text);
+  outline: none;
+}
+
+.accordion-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 2px solid var(--jugend-stroke-accent);
+  outline-offset: 2px;
+}
+
+.jugend-disclosure-icon {
+  pointer-events: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--jugend-ink);
+  transition: transform 200ms ease;
+}
+
+.accordion-item[open] > .accordion-trigger .jugend-disclosure-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  padding-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--jugend-muted);
+}
+
+/* ============================================================================
+ * Pure-CSS Tabs (.tabs using <input type="radio"> + :checked)
+ * ============================================================================ */
+
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.375rem;
+  width: 100%;
+  min-width: 0;
+  color: var(--jugend-text);
+}
+
+.tab-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tab-trigger {
+  order: 1;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0.375rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--jugend-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.tab-trigger:hover {
+  color: var(--jugend-text);
+  background-color: color-mix(in oklab, var(--jugend-pill-bg) 50%, transparent);
+}
+
+.tab-trigger > [data-jugend-svg] {
+  visibility: hidden;
+}
+
+.tab-input:checked + .tab-trigger {
+  border-radius: 0;
+  background: transparent;
+  color: var(--jugend-text);
+  font-weight: 600;
+}
+
+.tab-input:checked + .tab-trigger > [data-jugend-svg] {
+  visibility: visible;
+}
+
+.tab-input:focus-visible + .tab-trigger {
+  outline: 2px solid var(--jugend-stroke-accent);
+  outline-offset: 2px;
+}
+
+.tab-content {
+  order: 2;
+  display: none;
+  flex-basis: 100%;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.25rem;
+  padding: 1.75rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--jugend-text);
+}
+
+@media (min-width: 640px) {
+  .tab-content {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.tab-content > *:not(svg) {
+  position: relative;
+  z-index: 10;
+}
+
+.tab-input:checked + .tab-trigger + .tab-content {
+  display: block;
+}
+
+/* ============================================================================
+ * Reduced Motion
+ * ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .jugend-frame-svg,
+  .jugend-frame-fill,
+  .btn,
+  .card-teaser,
+  .jugend-teaser-surface,
+  .progress-indicator,
+  .jugend-disclosure-icon,
+  .jugend-btn-group-accents {
+    transition: none;
+    transform: none;
+  }
+  .skeleton[data-animation="breathe"],
+  .skeleton[data-animation="pulse"],
+  .jugend-skeleton-shimmer {
+    animation: none;
+  }
+  .jugend-skeleton-shimmer {
+    display: none;
+  }
+}
