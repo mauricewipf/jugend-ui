@@ -2079,8 +2079,18 @@
     return null;
   }
   var frameStates = new WeakMap;
+  var internallyRemovedNodes = new WeakSet;
   var resizeCallbacks = new WeakMap;
   var sharedResizeObserver = null;
+  function removeInternalNode(node) {
+    if (!node)
+      return;
+    internallyRemovedNodes.add(node);
+    node.remove();
+  }
+  function isJugendInjectedNode(node) {
+    return node instanceof Element && (node.hasAttribute("data-jugend-svg") || node.hasAttribute("data-jugend-ornament"));
+  }
   function getResizeObserver() {
     if (typeof window === "undefined" || typeof ResizeObserver === "undefined") {
       return null;
@@ -2166,8 +2176,8 @@
     let state = frameStates.get(el);
     if (!config) {
       if (state) {
-        state.bgSvg?.remove();
-        state.fgSvg?.remove();
+        removeInternalNode(state.bgSvg);
+        removeInternalNode(state.fgSvg);
         state.bgSvg = null;
         state.fgSvg = null;
       }
@@ -2207,7 +2217,7 @@
     const rect = el.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1)
       return;
-    if (!force && state.bgSvg && Math.abs(state.width - rect.width) < 0.5 && Math.abs(state.height - rect.height) < 0.5) {
+    if (!force && state.bgSvg && state.bgSvg.isConnected && (!config.splitLayers || Boolean(state.fgSvg?.isConnected)) && Math.abs(state.width - rect.width) < 0.5 && Math.abs(state.height - rect.height) < 0.5) {
       return;
     }
     state.width = rect.width;
@@ -2296,7 +2306,7 @@
       state.fgSvg.classList.add("is-measured");
     } else {
       if (state.fgSvg) {
-        state.fgSvg.remove();
+        removeInternalNode(state.fgSvg);
         state.fgSvg = null;
       }
       appendForegroundPaths(state.bgSvg, paths);
@@ -2834,7 +2844,7 @@
     const activeEl = container.querySelector(ACTIVE_BTN_SELECTOR);
     let overlay = container.querySelector(':scope > [data-jugend-ornament="btn-group-accents"]');
     if (!activeEl) {
-      overlay?.remove();
+      removeInternalNode(overlay);
       return;
     }
     const cBox = container.getBoundingClientRect();
@@ -2947,14 +2957,23 @@
       return;
     }
     mutationObserver = new MutationObserver((records) => {
+      const targetsToReenhance = new Set;
       for (const rec of records) {
         if (rec.type === "childList") {
           for (const node of rec.addedNodes) {
             if (node instanceof HTMLElement) {
-              if (node.hasAttribute("data-jugend-svg") || node.hasAttribute("data-jugend-ornament")) {
+              if (isJugendInjectedNode(node)) {
                 continue;
               }
               scan(node);
+            }
+          }
+          if (rec.removedNodes.length > 0 && rec.target instanceof HTMLElement && rec.target.isConnected && rec.target.matches(ENHANCE_SELECTOR)) {
+            for (const removed of rec.removedNodes) {
+              if (isJugendInjectedNode(removed) && !internallyRemovedNodes.has(removed)) {
+                targetsToReenhance.add(rec.target);
+                break;
+              }
             }
           }
         } else if (rec.type === "attributes" && rec.target instanceof HTMLElement) {
@@ -2965,8 +2984,13 @@
           if (target.classList.contains("btn") && target.parentElement?.classList.contains("btn-group")) {
             updateButtonGroupAccents(target.parentElement);
           } else if (target.matches(ENHANCE_SELECTOR)) {
-            enhanceElement(target, true);
+            targetsToReenhance.add(target);
           }
+        }
+      }
+      for (const target of targetsToReenhance) {
+        if (target.isConnected) {
+          enhanceElement(target, true);
         }
       }
     });

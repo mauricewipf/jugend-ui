@@ -312,8 +312,23 @@ interface FrameState {
 }
 
 const frameStates = new WeakMap<HTMLElement, FrameState>()
+const internallyRemovedNodes = new WeakSet<Element>()
 const resizeCallbacks = new WeakMap<Element, () => void>()
 let sharedResizeObserver: ResizeObserver | null = null
+
+function removeInternalNode(node: Element | null | undefined): void {
+  if (!node) return
+  internallyRemovedNodes.add(node)
+  node.remove()
+}
+
+function isJugendInjectedNode(node: Node): node is Element {
+  return (
+    node instanceof Element &&
+    (node.hasAttribute("data-jugend-svg") ||
+      node.hasAttribute("data-jugend-ornament"))
+  )
+}
 
 function getResizeObserver(): ResizeObserver | null {
   if (typeof window === "undefined" || typeof ResizeObserver === "undefined") {
@@ -421,8 +436,8 @@ function renderFrame(el: HTMLElement, force = false): void {
 
   if (!config) {
     if (state) {
-      state.bgSvg?.remove()
-      state.fgSvg?.remove()
+      removeInternalNode(state.bgSvg)
+      removeInternalNode(state.fgSvg)
       state.bgSvg = null
       state.fgSvg = null
     }
@@ -466,6 +481,8 @@ function renderFrame(el: HTMLElement, force = false): void {
   if (
     !force &&
     state.bgSvg &&
+    state.bgSvg.isConnected &&
+    (!config.splitLayers || Boolean(state.fgSvg?.isConnected)) &&
     Math.abs(state.width - rect.width) < 0.5 &&
     Math.abs(state.height - rect.height) < 0.5
   ) {
@@ -568,7 +585,7 @@ function renderFrame(el: HTMLElement, force = false): void {
     state.fgSvg.classList.add("is-measured")
   } else {
     if (state.fgSvg) {
-      state.fgSvg.remove()
+      removeInternalNode(state.fgSvg)
       state.fgSvg = null
     }
     appendForegroundPaths(state.bgSvg, paths)
@@ -1220,7 +1237,7 @@ function updateButtonGroupAccents(container: HTMLElement): void {
   )
 
   if (!activeEl) {
-    overlay?.remove()
+    removeInternalNode(overlay)
     return
   }
 
@@ -1366,14 +1383,33 @@ function startMutationObserver(): void {
   }
 
   mutationObserver = new MutationObserver((records) => {
+    const targetsToReenhance = new Set<HTMLElement>()
+
     for (const rec of records) {
       if (rec.type === "childList") {
         for (const node of rec.addedNodes) {
           if (node instanceof HTMLElement) {
-            if (node.hasAttribute("data-jugend-svg") || node.hasAttribute("data-jugend-ornament")) {
+            if (isJugendInjectedNode(node)) {
               continue
             }
             scan(node)
+          }
+        }
+
+        if (
+          rec.removedNodes.length > 0 &&
+          rec.target instanceof HTMLElement &&
+          rec.target.isConnected &&
+          rec.target.matches(ENHANCE_SELECTOR)
+        ) {
+          for (const removed of rec.removedNodes) {
+            if (
+              isJugendInjectedNode(removed) &&
+              !internallyRemovedNodes.has(removed)
+            ) {
+              targetsToReenhance.add(rec.target)
+              break
+            }
           }
         }
       } else if (rec.type === "attributes" && rec.target instanceof HTMLElement) {
@@ -1387,8 +1423,14 @@ function startMutationObserver(): void {
         ) {
           updateButtonGroupAccents(target.parentElement)
         } else if (target.matches(ENHANCE_SELECTOR)) {
-          enhanceElement(target, true)
+          targetsToReenhance.add(target)
         }
+      }
+    }
+
+    for (const target of targetsToReenhance) {
+      if (target.isConnected) {
+        enhanceElement(target, true)
       }
     }
   })

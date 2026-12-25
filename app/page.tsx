@@ -27,8 +27,8 @@ export default function LandingPage() {
 
   const installSnippet = `bunx shadcn@latest add ${REGISTRY_REPO}/card ${REGISTRY_REPO}/button`
   const standaloneBuildSnippet = `bun run build:standalone`
-  const standaloneHtmlSnippet = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mauricewipf/jugend-ui@v0.4.0/dist/jugend-ui.min.css" />
-<script src="https://cdn.jsdelivr.net/gh/mauricewipf/jugend-ui@v0.4.0/dist/jugend-ui.min.js" defer></script>
+  const standaloneHtmlSnippet = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mauricewipf/jugend-ui@v0.4.1/dist/jugend-ui.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/mauricewipf/jugend-ui@v0.4.1/dist/jugend-ui.min.js" defer></script>
 
 <body data-jugend-theme="spring" data-jugend-mode="light">
   <article class="card" data-jugend-frame="dragonfly">
